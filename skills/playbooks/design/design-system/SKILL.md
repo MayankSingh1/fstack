@@ -105,6 +105,7 @@ component checklist results, contrast results, and a docs page per foundation.
 1. Agree the team model (solo, centralized, or federated) and name an owner.
 2. Draft about 5 product-specific principles. Each one is a short title plus one sentence.
 3. Check each principle against real user needs.
+4. Back each principle with a UX law and 2–3 concrete rules: run `/ux-laws principles`.
 
 **Output:** principles and owner, recorded where the docs will live.
 

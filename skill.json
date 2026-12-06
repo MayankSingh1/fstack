@@ -16,7 +16,8 @@
     "code-review",
     "shipping",
     "design-system",
-    "cursor-plugin"
+    "cursor-plugin",
+    "ux-laws"
   ],
   "platforms": [
     "cursor",
@@ -107,7 +108,8 @@
       "skills/helpers/typescript-best-practices/SKILL.md",
       "skills/helpers/no-comments/SKILL.md",
       "skills/helpers/technical-writing/SKILL.md",
-      "skills/helpers/bro/SKILL.md"
+      "skills/helpers/bro/SKILL.md",
+      "skills/helpers/ux-laws/SKILL.md"
     ]
   }
 }

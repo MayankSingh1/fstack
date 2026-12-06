@@ -140,6 +140,7 @@ If no role file exists, use the current model for all work.
 | Historical rationale needed | `/why-this-design` |
 | Teaching/explanation requested | `/teach` |
 | Multi-perspective feedback | `/critique` |
+| UX laws, psychology behind a design, "why does this feel hard", too many options, touch targets, slow-feeling UI, dark patterns | `/ux-laws` |
 | Accessibility check | `/a11y` |
 | AI-generated text needs cleanup | `/unslop` |
 | Long/autonomous work | `/show-me-your-work` |
