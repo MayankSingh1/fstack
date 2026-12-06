@@ -551,7 +551,7 @@ fstack/
     │   │   ├── user-flows-ia/
     │   │   ├── wireframe-to-hifi/
     │   │   ├── design-critique/
-    │   │   ├── design-system/
+    │   │   ├── design-system/          # SKILL.md + references/ + templates/
     │   │   └── ux-copy/
     │   ├── frontend/
     │   │   ├── figma-to-code/
@@ -678,7 +678,7 @@ These skills are fstack originals for design/frontend work:
 | `user-flows-ia` | Navigation and information architecture |
 | `wireframe-to-hifi` | Sketches to polished designs |
 | `design-critique` | Multi-perspective design feedback |
-| `design-system` | Design tokens and components |
+| `design-system` | Build, audit, or extend a design system: tokens, color, type, spacing, grids, theming, components, docs. Ships starter `tokens.json` / `tokens.css` |
 | `ux-copy` | UI text and microcopy |
 | `figma-to-code` | Implement designs from Figma |
 | `visual-parity` | Match design exactly |
