@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found: fstack" description="This page does not exist. Go back to the fstack home page or browse the skills catalog." noindex>
+  <section class="nf wrap">
+    <p class="eyebrow">404</p>
+    <h1 class="heading-2">This page does not exist</h1>
+    <p class="body-3 msg">The link may be old, or the skill may have been renamed. Try the catalog, or start from the home page.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/skills">Browse skills <Icon name="arrow-right" size={16} class="nudge" /></a>
+      <a class="btn btn-secondary" href="/">Go home</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-top: var(--s-900); padding-bottom: var(--s-700); max-width: 728px; }
+  h1 { margin: 0; }
+  .msg { margin: var(--s-200) 0 0; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-100); margin-top: var(--s-400); }
+</style>

@@ -1,17 +1,24 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
 import { repoUrl, npmUrl, pkg } from '../lib/skills';
 
-interface Props { title?: string; description?: string; active?: 'home' | 'docs' | 'skills'; forceDark?: boolean }
+interface Props { title?: string; description?: string; active?: 'home' | 'docs' | 'skills'; forceDark?: boolean; noindex?: boolean }
 const {
-  title = 'fstack — Design & frontend skills for AI coding agents',
-  description = 'fstack is an open-source pack of agent skills for designers and frontend developers. One sticky router picks the right playbook and refuses to call work done without evidence. Works in Claude Code, Cursor, Codex and more.',
+  title = 'fstack: design and frontend skills for AI coding agents',
+  description = 'fstack is a free, open source pack of agent skills for designers and frontend developers. One router picks the right playbook, works it step by step, and shows evidence before calling it done. Works in Claude Code, Cursor, Codex and more.',
   active,
   forceDark = false,
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og-image.png', Astro.site);
+const links = [
+  { href: '/skills', label: 'Skills', key: 'skills' },
+  { href: '/docs', label: 'Docs', key: 'docs' },
+  { href: '/#faq', label: 'FAQ', key: 'faq' },
+];
 ---
 <!doctype html>
 <html lang="en" data-theme={forceDark ? 'dark' : undefined} class:list={[{ 'force-dark': forceDark }]}>
@@ -20,10 +27,10 @@ const og = new URL('/og-image.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#17130e" />
-    <meta name="keywords" content="fstack, flash stack, agent skills, SKILL.md, claude code skills, cursor skills, codex skills, figma to code, accessibility audit, design system, ux copy, frontend workflow, AI coding agent" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="fstack" />
     <meta property="og:title" content={title} />
@@ -38,107 +45,178 @@ const og = new URL('/og-image.png', Astro.site);
     <meta name="twitter:image" content={og} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <script is:inline>
-      var r = document.documentElement; if (!r.classList.contains('force-dark')) { try { var t = localStorage.getItem('theme'); if (t) r.dataset.theme = t; } catch (e) {} }
+      var r = document.documentElement; r.classList.add('js');
+      if (!r.classList.contains('force-dark')) { try { var t = localStorage.getItem('theme'); if (t) r.dataset.theme = t; } catch (e) {} }
     </script>
+    <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="nav">
-      <div class="nav-inner">
-        <div class="pill pill-left">
-          <a class="brand" href="/" aria-label="fstack home"><Logo /><span>fstack</span></a>
-          <nav aria-label="Primary">
-            <a href="/skills" aria-current={active === 'skills' ? 'page' : undefined}>Skills</a>
-            <a href="/docs" aria-current={active === 'docs' ? 'page' : undefined}>Docs</a>
-            <a href="/#roles" class="hide-md">For your role</a>
-            <a href="/#faq" class="hide-md">FAQ</a>
-          </nav>
-        </div>
-        <div class="pill pill-right">
-          {!forceDark && <button class="theme" type="button" aria-label="Toggle dark mode">
-            <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <a class="skip button-sm" href="#main">Skip to content</a>
+    <header class="nav" data-nav>
+      <div class="bar">
+        <a class="brand title-3" href="/" aria-label="fstack home"><Logo size={24} /><span>fstack</span></a>
+        <nav class="links" aria-label="Primary">
+          {links.map((l) => <a class="title-4" href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>)}
+        </nav>
+        <div class="tools">
+          {!forceDark && <button class="icon-btn theme" type="button" aria-label="Toggle dark mode">
+            <Icon name="sun" size={18} class="i-sun" /><Icon name="moon" size={18} class="i-moon" />
           </button>}
-          <a href={repoUrl} class="star" aria-label="Star fstack on GitHub">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            <span class="hide-sm">Leave a star</span>
-          </a>
-          <a href="/#install" class="cta-btn">Install</a>
+          <a class="icon-btn" href={repoUrl} aria-label="fstack on GitHub"><Icon name="github-logo" size={18} /></a>
+          <a href="/#install" class="btn btn-primary button-sm install">Install</a>
+          <button class="icon-btn menu" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu" data-menu-toggle>
+            <span class="burger" aria-hidden="true"><i></i><i></i></span>
+          </button>
         </div>
       </div>
     </header>
+    <div class="panel" id="menu-panel" data-menu hidden>
+      <nav aria-label="Mobile">
+        <a class="heading-4" href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+        {links.map((l) => <a class="heading-4" href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>)}
+        <a class="heading-4" href={repoUrl}>GitHub</a>
+        <a class="heading-4" href="/#install">Install</a>
+      </nav>
+    </div>
     <main id="main"><slot /></main>
     <footer class="foot">
       <div class="wrap foot-inner">
         <div class="foot-brand">
-          <a class="brand" href="/"><Logo size={22} /><span>fstack</span></a>
-          <p>Flash stack. Agent skills for designers and frontend developers. MIT licensed, v{pkg.version}.</p>
+          <a class="brand title-3" href="/"><Logo size={24} /><span>fstack</span></a>
+          <p class="body-6">Agent skills for designers and frontend developers. MIT licensed, version {pkg.version}.</p>
         </div>
         <nav aria-label="Footer" class="foot-links">
-          <div><h2>Product</h2><a href="/docs">Docs</a><a href="/skills">Skills catalog</a><a href="/#install">Install</a></div>
-          <div><h2>Project</h2><a href={repoUrl}>GitHub</a><a href={npmUrl}>npm</a><a href={`${repoUrl}/issues`}>Issues</a></div>
-          <div><h2>Credits</h2><a href="https://flaviocopes.com/pstack/">Modeled on pstack</a><a href={`${repoUrl}/blob/main/README.md#license`}>License</a></div>
+          <div><h2 class="caption-4">Product</h2><a class="body-6" href="/docs">Docs</a><a class="body-6" href="/skills">Skills catalog</a><a class="body-6" href="/#install">Install</a></div>
+          <div><h2 class="caption-4">Project</h2><a class="body-6" href={repoUrl}>GitHub</a><a class="body-6" href={npmUrl}>npm</a><a class="body-6" href={`${repoUrl}/issues`}>Issues</a></div>
+          <div><h2 class="caption-4">Legal</h2><a class="body-6" href={`${repoUrl}/blob/main/LICENSE`}>License</a><a class="body-6" href={`${repoUrl}/blob/main/SECURITY.md`}>Security</a><a class="body-6" href="https://flaviocopes.com/pstack/">Credits: pstack</a></div>
         </nav>
       </div>
     </footer>
     <script>
-      const btn = document.querySelector<HTMLButtonElement>('.theme');
-      btn?.addEventListener('click', () => {
-        const root = document.documentElement;
+      const root = document.documentElement;
+      document.querySelector<HTMLButtonElement>('.theme')?.addEventListener('click', () => {
         const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         const next = dark ? 'light' : 'dark';
         root.dataset.theme = next;
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
+
+      // Copy buttons
       document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
         b.addEventListener('click', async () => {
-          const text = b.dataset.copy || '';
-          try { await navigator.clipboard.writeText(text); } catch (e) { return; }
           const label = b.querySelector('.copy-label');
+          try { await navigator.clipboard.writeText(b.dataset.copy || ''); } catch (e) {
+            if (label) label.textContent = 'Select and copy';
+            return;
+          }
           b.classList.add('copied');
           if (label) label.textContent = 'Copied';
           setTimeout(() => { b.classList.remove('copied'); if (label) label.textContent = 'Copy'; }, 1600);
         });
       });
+
+      // Mobile menu
+      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const panel = document.querySelector<HTMLElement>('[data-menu]');
+      const setOpen = (open: boolean) => {
+        if (!toggle || !panel) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        root.classList.toggle('menu-open', open);
+        if (open) { panel.hidden = false; requestAnimationFrame(() => panel.classList.add('open')); }
+        else { panel.classList.remove('open'); setTimeout(() => { if (!panel.classList.contains('open')) panel.hidden = true; }, 500); }
+      };
+      toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setOpen(false); toggle?.focus(); } });
+
+      // Scroll reveals: once per element
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        reveals.forEach((el) => io.observe(el));
+      } else reveals.forEach((el) => el.classList.add('in'));
     </script>
   </body>
 </html>
 
 <style>
-  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; z-index: 100; }
-  .skip:focus { left: 8px; }
-  .nav { position: sticky; top: 0; z-index: 50; padding: 12px var(--gutter) 0; pointer-events: none; }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 1440px; margin: 0 auto; }
-  .pill { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--bg-raised) 72%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg-raised) 60%, transparent), 0 4px 18px -8px rgba(2, 7, 10, .18); min-width: 0; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 8px; font-weight: 600; font-size: 18px; letter-spacing: -0.04em; text-decoration: none; }
-  nav[aria-label='Primary'] { display: flex; align-items: center; gap: 2px; }
-  nav[aria-label='Primary'] a, .theme, .star { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 15px; color: var(--ink-2); background: none; border: 0; cursor: pointer; white-space: nowrap; }
-  nav[aria-label='Primary'] a:hover, .theme:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
-  nav[aria-label='Primary'] a[aria-current='page'] { color: var(--ink); font-weight: 500; }
-  .theme { padding: 0 10px; }
-  .star { background: var(--bg-raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); margin: 0 4px; }
-  .star:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
-  .cta-btn { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: var(--bg); text-decoration: none; font-size: 15px; font-weight: 500; }
-  .cta-btn:hover { opacity: .88; }
-  @media (max-width: 900px) { nav[aria-label='Primary'] a.hide-md { display: none; } }
-  .i-moon { display: none; }
-  :global(:root[data-theme='dark']) .i-sun { display: none; }
-  :global(:root[data-theme='dark']) .i-moon { display: block; }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .i-sun { display: none; }
-    :global(:root:not([data-theme='light'])) .i-moon { display: block; }
-  }
-  @media (max-width: 560px) { .hide-sm { display: none; } nav[aria-label='Primary'] a, .theme, .star { padding: 0 8px; } .brand span { display: none; } .pill { padding: 4px; } }
+  main { padding-top: 96px; }
+  .skip { position: absolute; left: -999px; top: var(--s-75); background: var(--ink); color: var(--bg); padding: var(--s-75) var(--s-100); border-radius: var(--r-lg); z-index: 100; }
+  .skip:focus { left: var(--s-75); }
 
-  .foot { border-top: 1px solid var(--line); padding: 56px 0 64px; margin-top: 40px; }
-  .foot-inner { display: flex; gap: 48px; justify-content: space-between; flex-wrap: wrap; }
+  .nav { position: fixed; top: var(--s-200); left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding: 0 var(--s-200); pointer-events: none; }
+  .bar {
+    pointer-events: auto; display: flex; align-items: center; gap: var(--s-300);
+    padding: var(--s-75) var(--s-75) var(--s-75) var(--s-200);
+    border-radius: var(--r-2xl);
+    background: var(--nav-bg);
+    backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .brand { display: inline-flex; align-items: center; gap: var(--s-75); text-decoration: none; font-weight: 600; }
+  .links { display: flex; gap: var(--s-50); }
+  .links a { padding: var(--s-75) var(--s-100); border-radius: var(--r-lg); text-decoration: none; color: var(--ink-2); transition: color .3s var(--ease), background-color .3s var(--ease); }
+  .links a:hover { color: var(--ink); background: var(--bg-sunk); }
+  .links a[aria-current='page'] { color: var(--ink); background: var(--bg-sunk); }
+  .tools { display: flex; align-items: center; gap: var(--s-50); }
+  .icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-lg); border: 0; background: none; color: var(--ink-2); cursor: pointer; text-decoration: none; transition: color .3s var(--ease), background-color .3s var(--ease), transform .5s var(--ease); }
+  .icon-btn:hover { color: var(--ink); background: var(--bg-sunk); }
+  .icon-btn:active { transform: scale(0.98); }
+  .install { margin-left: var(--s-50); }
+  .theme :global(.i-moon) { display: none; }
+  :global(:root[data-theme='dark']) :global(.i-sun) { display: none; }
+  :global(:root[data-theme='dark']) :global(.i-moon) { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) :global(.i-sun) { display: none; }
+    :global(:root:not([data-theme='light'])) :global(.i-moon) { display: block; }
+  }
+
+  .menu { display: none; }
+  .burger { position: relative; width: 18px; height: 12px; }
+  .burger i { position: absolute; left: 0; width: 18px; height: 1.5px; border-radius: var(--r-full); background: currentColor; transition: transform .5s var(--ease); }
+  .burger i:first-child { top: 2px; }
+  .burger i:last-child { top: 8px; }
+  :global(.menu-open) .burger i:first-child { transform: translateY(3px) rotate(45deg); }
+  :global(.menu-open) .burger i:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+  .panel { position: fixed; inset: 0; z-index: 55; background: var(--panel-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); padding: 112px var(--s-300) var(--s-600); opacity: 0; transition: opacity .3s var(--ease); }
+  .panel:global(.open) { opacity: 1; }
+  .panel nav { display: flex; flex-direction: column; gap: var(--s-200); }
+  .panel a { text-decoration: none; color: var(--ink-2); opacity: 0; transform: translateY(var(--s-300)); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .panel a[aria-current='page'] { color: var(--ink); }
+  .panel:global(.open) a { opacity: 1; transform: none; }
+  .panel:global(.open) a:nth-child(1) { transition-delay: 0ms; }
+  .panel:global(.open) a:nth-child(2) { transition-delay: 60ms; }
+  .panel:global(.open) a:nth-child(3) { transition-delay: 120ms; }
+  .panel:global(.open) a:nth-child(4) { transition-delay: 180ms; }
+  .panel:global(.open) a:nth-child(5) { transition-delay: 240ms; }
+  .panel:global(.open) a:nth-child(6) { transition-delay: 300ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .panel a { transform: none; transition: opacity .3s var(--ease); transition-delay: 0ms !important; }
+    .burger i { transition: none; }
+  }
+
+  @media (max-width: 767px) {
+    .nav { top: var(--s-100); }
+    .bar { width: 100%; justify-content: space-between; gap: var(--s-100); padding-left: var(--s-100); }
+    .links { display: none; }
+    .menu { display: inline-grid; }
+    .tools > a.icon-btn { display: none; }
+  }
+  @media (min-width: 768px) { .panel { display: none; } }
+
+  .foot { border-top: 1px solid var(--line); padding: var(--s-700) 0 var(--s-800); margin-top: var(--s-900); }
+  .foot-inner { display: flex; gap: var(--s-600); justify-content: space-between; flex-wrap: wrap; }
   .foot-brand { max-width: 320px; }
-  .foot-brand p { color: var(--ink-3); font-size: 14.5px; margin: 12px 0 0; }
-  .foot-links { display: flex; gap: clamp(32px, 6vw, 72px); flex-wrap: wrap; }
-  .foot-links div { display: flex; flex-direction: column; gap: 8px; }
-  .foot-links h2 { font: 500 12.5px var(--font-mono); color: var(--ink-3); margin: 0 0 4px; }
-  .foot-links a { text-decoration: none; font-size: 15px; color: var(--ink-2); }
+  .foot-brand p { color: var(--ink-3); margin: var(--s-100) 0 0; }
+  .foot-links { display: flex; gap: var(--s-700); flex-wrap: wrap; }
+  .foot-links div { display: flex; flex-direction: column; gap: var(--s-75); }
+  .foot-links h2 { font-family: var(--font-mono); color: var(--ink-3); margin: 0 0 var(--s-50); }
+  .foot-links a { text-decoration: none; color: var(--ink-2); transition: color .3s var(--ease); }
   .foot-links a:hover { color: var(--ink); }
 </style>
