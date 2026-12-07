@@ -28,6 +28,7 @@ Tokens → Core components → Compound components → Patterns → Templates �
 - To find the standard name, check component galleries and the Open UI project.
 - Use the **same name in Figma, code, and docs**. Component props should match the Figma properties too.
 - Write names in PascalCase in code (`IconButton`) and Title Case in Figma (`Icon Button`).
+- Product-specific modules with no standard name, and decisions about merging, splitting, or making a variant: see `pattern-definition.md`.
 
 ### Scalability
 
@@ -59,6 +60,7 @@ The Button uses almost every foundation: color, type, spacing, sizing, radius, i
 
 | Axis | Button example |
 |------|----------------|
+| **purpose** (first) | Trigger the single most important action in its context |
 | **size** | `sm` 32px, `md` 40px, `lg` 48px |
 | **variant** (type) | `primary`, `secondary`, `ghost`, `danger` |
 | **state** | `default`, `hover`, `focus`, `pressed`, `disabled`, `loading` |

@@ -63,6 +63,8 @@ Never design anything that tricks users into an action they didn't mean to take.
 - A hidden cancel flow.
 - "Confirmshaming" copy, such as "No thanks, I hate saving money".
 
+For a full review of manipulation and behavior shaping, run `/ux-laws ethics <feature>`.
+
 Rules:
 - Every choice has a clear, equally visible way to decline or dismiss.
 - Prices and commitments are shown before the user commits.
@@ -83,6 +85,20 @@ Templates help because they make screens fast to assemble, keep layouts consiste
 3. **Add detailed templates** for typical content blocks, such as a table page, form page, settings page, or step-by-step flow.
 4. Give each template a **mobile and a desktop version**.
 5. Build templates in design first and test them on real use cases. Code them gradually afterward.
+
+---
+
+### Composition rules
+
+Well-made modules can still add up to an incoherent page. Set rules for how modules combine:
+- How many **loud** modules a page may have; for example, one hero and at most one promo per screen. See the loudness scale in `pattern-definition.md` §5.
+- Each module's **role in the journey** and its place in the page hierarchy.
+- Use the density presets (`spacing-and-layout.md`) to signal importance: spacious for high-impact sections, compact for supporting ones.
+- Allow custom sections on high-impact pages rather than forcing reuse that weakens them.
+
+### Test modules with users
+
+Print the modules on cards. Have participants arrange them, annotate them, and talk through them, instead of completing linear tasks. Look for modules people ignore or misread, such as a step wizard taken for optional tabs.
 
 ---
 

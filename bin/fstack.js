@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const PACKAGE_ROOT = path.resolve(__dirname, '..');
 const SKILLS_SOURCE = path.join(PACKAGE_ROOT, 'skills');
 
