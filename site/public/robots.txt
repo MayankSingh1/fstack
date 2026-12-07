@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fstack-skills.vercel.app/sitemap-index.xml

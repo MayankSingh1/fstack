@@ -36,6 +36,7 @@ Maps your question to the right fstack skill, playbook, or principle.
 |-------|-----|
 | Does this match the design? | **Visual Parity** playbook |
 | Is this accessible? | `/a11y` or **Accessibility Audit** playbook |
+| Which UX law applies? Why does this feel hard? | `/ux-laws` |
 | Does this work on mobile? | **Responsive & Cross-Browser** playbook |
 | Can I verify this feature? | `/create-verification-skill` |
 

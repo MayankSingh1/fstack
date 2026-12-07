@@ -30,13 +30,13 @@ Covers the flow from research and design through frontend build, review, raising
 
 ## What is fstack?
 
-fstack is a collection of **65 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
+fstack is a collection of **66 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
 
 | Feature | Description |
 |---------|-------------|
 | **Sticky Router** | One command (`/flash-mode`) that understands your intent and picks the right workflow |
 | **31 Playbooks** | Step-by-step workflows for design, frontend, shipping, and session management |
-| **26 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
+| **27 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
 | **7 Principles** | Guardrails that keep your work consistent and high-quality |
 
 ### Who is this for?
@@ -109,7 +109,7 @@ fstack help          # Show help
 ### Manual Installation
 
 ```bash
-git clone https://github.com/fstack-plugin/fstack.git
+git clone https://github.com/MayankSingh1/fstack.git
 cp -r fstack/skills/ ~/.cursor/skills/fstack/  # or your platform's path
 ```
 
@@ -206,13 +206,13 @@ After `/flash-mode` is invoked:
 
 ## Skills Reference
 
-fstack includes **65 skills** organized into four categories:
+fstack includes **66 skills** organized into four categories:
 
 | Category | Count | Description |
 |----------|-------|-------------|
 | [Flash Mode](#flash-mode-router) | 1 | The main router |
 | [Playbooks](#playbooks) | 31 | Multi-step workflows |
-| [Helpers](#helpers) | 26 | Quick-access tools |
+| [Helpers](#helpers) | 27 | Quick-access tools |
 | [Principles](#principles) | 7 | Automatic guardrails |
 
 ---
@@ -344,6 +344,7 @@ Tools for feedback and quality checks.
 | Unslop | `/unslop` | Remove AI-generated fluff from text — makes copy crisp and direct |
 | Blast Radius | `/blast-radius` | What could this change break — identifies dependencies and risks |
 | No Comments | `/no-comments` | Clean up unnecessary code comments — removes obvious/redundant ones |
+| UX Laws | `/ux-laws` | Explain, review, or decide with the Laws of UX (Jon Yablonski) — Fitts, Hick, Jakob, Miller, Postel, Peak–End and more, plus an ethics check |
 
 #### Architecture & Comparison Helpers
 
@@ -551,7 +552,7 @@ fstack/
     │   │   ├── user-flows-ia/
     │   │   ├── wireframe-to-hifi/
     │   │   ├── design-critique/
-    │   │   ├── design-system/
+    │   │   ├── design-system/          # SKILL.md + references/ + templates/
     │   │   └── ux-copy/
     │   ├── frontend/
     │   │   ├── figma-to-code/
@@ -578,7 +579,7 @@ fstack/
     │   ├── autopilot-full/
     │   ├── autopilot-stack/
     │   └── authoring-a-skill/
-    └── helpers/                        # 26 helper skills
+    └── helpers/                        # 27 helper skills
         ├── how-ui/
         ├── why-this-design/
         ├── teach/
@@ -599,6 +600,7 @@ fstack/
         ├── technical-writing/
         ├── typescript-best-practices/
         ├── bro/
+        ├── ux-laws/                    # SKILL.md + laws/ (10) + guides/ (ethics, principles)
         ├── changelog-notetaker/
         ├── setup-fstack/
         ├── create-verification-skill/
@@ -678,7 +680,7 @@ These skills are fstack originals for design/frontend work:
 | `user-flows-ia` | Navigation and information architecture |
 | `wireframe-to-hifi` | Sketches to polished designs |
 | `design-critique` | Multi-perspective design feedback |
-| `design-system` | Design tokens and components |
+| `design-system` | Build, audit, or extend a design system: tokens, color, type, spacing, grids, theming, components, docs. Ships starter `tokens.json` / `tokens.css` |
 | `ux-copy` | UI text and microcopy |
 | `figma-to-code` | Implement designs from Figma |
 | `visual-parity` | Match design exactly |
@@ -694,7 +696,7 @@ These skills are fstack originals for design/frontend work:
 | Aspect | pstack | fstack |
 |--------|--------|--------|
 | Focus | Full engineering workflow | Design + frontend focus |
-| Skills | 30+ skills | 65 skills |
+| Skills | 30+ skills | 66 skills |
 | Router | `/poteto-mode` | `/flash-mode` |
 | Review | `/interrogate` | `/critique` |
 | Investigation | `/how`, `/why` | `/how-ui`, `/why-this-design` |
@@ -725,3 +727,4 @@ MIT
 
 - Inspired by [pstack](https://flaviocopes.com/pstack/) by Lauren Tan ([@poteto](https://x.com/poteto))
 - Article: [A deep dive into pstack](https://flaviocopes.com/pstack/) by Flavio Copes
+- UX laws content (`/ux-laws`) is a summary of, and fully credited to, [Laws of UX](https://lawsofux.com) by **Jon Yablonski** — *Laws of UX: Using Psychology to Design Better Products & Services* (O'Reilly Media, 2020). Get the book for the full treatment.

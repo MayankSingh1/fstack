@@ -220,6 +220,7 @@ helpers=(
     "skills/helpers/no-comments/SKILL.md"
     "skills/helpers/technical-writing/SKILL.md"
     "skills/helpers/bro/SKILL.md"
+    "skills/helpers/ux-laws/SKILL.md"
 )
 
 for helper in "${helpers[@]}"; do
@@ -323,6 +324,53 @@ done
 
 echo ""
 echo "Changelog step: $changelog_pass passed, $changelog_fail missing"
+echo ""
+
+# Check UX laws content (consistency for every law file)
+echo "Checking UX laws..."
+echo "--------------------------------"
+
+UX_DIR="skills/helpers/ux-laws"
+ux_required_sections=("## The rule" "## Why it works" "## Use it when" "## How to apply" "## Watch out" "## Review questions" "## Example" "## Related laws")
+ux_count=0
+
+if [[ -d "$UX_DIR/laws" ]]; then
+    for law in "$UX_DIR"/laws/[0-9]*.md; do
+        [[ -f "$law" ]] || continue
+        ((ux_count++))
+        law_ok=1
+        law_name=$(basename "$law")
+        if ! grep -q "^> Source:.*Jon Yablonski" "$law"; then
+            echo -e "${RED}ERROR${NC}: $law missing '> Source:' credit line naming Jon Yablonski"
+            ((ERRORS++)); law_ok=0
+        fi
+        for section in "${ux_required_sections[@]}"; do
+            if ! grep -qx "$section" "$law"; then
+                echo -e "${RED}ERROR${NC}: $law missing section '$section'"
+                ((ERRORS++)); law_ok=0
+            fi
+        done
+        if ! grep -q "laws/$law_name" "$UX_DIR/SKILL.md"; then
+            echo -e "${RED}ERROR${NC}: $law_name not listed in the $UX_DIR/SKILL.md law index"
+            ((ERRORS++)); law_ok=0
+        fi
+        [[ $law_ok -eq 1 ]] && echo -e "${GREEN}✓${NC} $law"
+    done
+    for guide in "$UX_DIR"/guides/*.md; do
+        [[ -f "$guide" ]] || continue
+        if grep -q "^> Source:.*Jon Yablonski" "$guide"; then
+            echo -e "${GREEN}✓${NC} $guide"
+        else
+            echo -e "${RED}ERROR${NC}: $guide missing '> Source:' credit line naming Jon Yablonski"
+            ((ERRORS++))
+        fi
+    done
+    echo "UX laws: $ux_count law files checked"
+else
+    echo -e "${RED}✗${NC} $UX_DIR/laws (MISSING)"
+    ((ERRORS++))
+fi
+
 echo ""
 
 # Check supporting files

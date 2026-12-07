@@ -1,0 +1,215 @@
+/*
+ * Starter design tokens (mirrors tokens.json).
+ * Tier 1 primitives: raw values. Never use them directly in components.
+ * Tier 2 semantic: what components use. Same names in every theme.
+ * Swap the palette for your brand; keep the semantic names.
+ */
+
+:root {
+  /* ── Primitives: color ── */
+  --primary-50: #F0F1FE;
+  --primary-100: #DDE0FD;
+  --primary-200: #B8BEF9;
+  --primary-300: #8691F3;
+  --primary-400: #5364EA;
+  --primary-500: #2941E0;
+  --primary-600: #1F35C1;
+  --primary-700: #1D2C9A;
+  --primary-800: #18206D;
+  --primary-900: #101441;
+
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F9F9FB;
+  --neutral-100: #F0F1F5;
+  --neutral-200: #DEE1E7;
+  --neutral-300: #C5C9D3;
+  --neutral-400: #9A9FAC;
+  --neutral-500: #747A8B;
+  --neutral-600: #5B6071;
+  --neutral-700: #424757;
+  --neutral-800: #282C39;
+  --neutral-900: #131620;
+
+  --red-50: #FEF1F0;
+  --red-100: #FDE0DD;
+  --red-300: #F38C86;
+  --red-500: #E42B25;
+  --red-600: #C51E1B;
+  --red-700: #9E1A1A;
+  --red-800: #6F1517;
+
+  --green-50: #EEFCF2;
+  --green-100: #D5F6E0;
+  --green-300: #79D89D;
+  --green-500: #29A35C;
+  --green-600: #188648;
+  --green-700: #126E3B;
+  --green-800: #0F522E;
+
+  --amber-50: #FEFBEB;
+  --amber-100: #FEF3CD;
+  --amber-300: #F8CE59;
+  --amber-500: #E4950C;
+  --amber-600: #B6690C;
+  --amber-700: #904B0E;
+  --amber-800: #70360F;
+
+  /* ── Primitives: spacing (4px base) ── */
+  --space-0: 0rem;
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+  --space-32: 8rem; /* 128px */
+
+  /* ── Primitives: radius ── */
+  --radius-none: 0rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* ── Typography ── */
+  --font-family-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-xs: 0.75rem; /* 12px */
+  --line-height-xs: 1rem; /* 16px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --line-height-sm: 1.25rem; /* 20px */
+  --font-size-md: 1rem; /* 16px */
+  --line-height-md: 1.5rem; /* 24px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --line-height-lg: 1.75rem; /* 28px */
+  --font-size-heading-xs: 1.25rem; /* 20px */
+  --line-height-heading-xs: 1.75rem; /* 28px */
+  --font-size-heading-sm: 1.5rem; /* 24px */
+  --line-height-heading-sm: 2rem; /* 32px */
+  --font-size-heading-md: 1.75rem; /* 28px */
+  --line-height-heading-md: 2.25rem; /* 36px */
+  --font-size-heading-lg: 2rem; /* 32px */
+  --line-height-heading-lg: 2.5rem; /* 40px */
+  --font-size-heading-xl: 2.5rem; /* 40px */
+  --line-height-heading-xl: 3rem; /* 48px */
+  --font-size-heading-2xl: 3rem; /* 48px */
+  --line-height-heading-2xl: 3.5rem; /* 56px */
+
+  /* ── Elevation ── */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px 0 rgb(19 22 32 / 0.06), 0 1px 3px 0 rgb(19 22 32 / 0.10);
+  --shadow-2: 0 4px 8px -2px rgb(19 22 32 / 0.10), 0 2px 4px -2px rgb(19 22 32 / 0.06);
+  --shadow-3: 0 12px 24px -4px rgb(19 22 32 / 0.14), 0 4px 8px -4px rgb(19 22 32 / 0.08);
+
+  /* ── Motion ── */
+  --motion-duration-fast: 100ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 300ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── Component sizes ── */
+  --size-control-sm: 2rem; /* 32px */
+  --size-control-md: 2.5rem; /* 40px */
+  --size-control-lg: 3rem; /* 48px */
+}
+
+/* ── Semantic: light (default) ── */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg-default: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-50);
+  --color-bg-muted: var(--neutral-100);
+  --color-border-default: var(--neutral-200);
+  --color-border-strong: var(--neutral-500);
+  --color-text-default: var(--neutral-900);
+  --color-text-subtle: var(--neutral-600);
+  --color-text-disabled: var(--neutral-400);
+  --color-text-accent: var(--primary-600);
+  --color-text-on-action: var(--neutral-0);
+  --color-action-primary: var(--primary-600);
+  --color-action-primary-hover: var(--primary-700);
+  --color-action-primary-pressed: var(--primary-800);
+  --color-focus-ring: var(--primary-500);
+  --color-danger-text: var(--red-700);
+  --color-danger-bg: var(--red-50);
+  --color-danger-solid: var(--red-600);
+  --color-success-text: var(--green-700);
+  --color-success-bg: var(--green-50);
+  --color-warning-text: var(--amber-800);
+  --color-warning-bg: var(--amber-50);
+}
+
+/* ── Semantic: dark (same names, different references) ── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-default: var(--neutral-900);
+  --color-bg-subtle: var(--neutral-800);
+  --color-bg-muted: var(--neutral-700);
+  --color-border-default: var(--neutral-700);
+  --color-border-strong: var(--neutral-500);
+  --color-text-default: var(--neutral-50);
+  --color-text-subtle: var(--neutral-400);
+  --color-text-disabled: var(--neutral-600);
+  --color-text-accent: var(--primary-300);
+  --color-text-on-action: var(--neutral-900);
+  --color-action-primary: var(--primary-300);
+  --color-action-primary-hover: var(--primary-200);
+  --color-action-primary-pressed: var(--primary-100);
+  --color-focus-ring: var(--primary-300);
+  --color-danger-text: var(--red-300);
+  --color-danger-bg: var(--red-800);
+  --color-danger-solid: var(--red-300);
+  --color-success-text: var(--green-300);
+  --color-success-bg: var(--green-800);
+  --color-warning-text: var(--amber-300);
+  --color-warning-bg: var(--amber-800);
+}
+
+/* Follow the OS setting unless a theme is forced */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg-default: var(--neutral-900);
+    --color-bg-subtle: var(--neutral-800);
+    --color-bg-muted: var(--neutral-700);
+    --color-border-default: var(--neutral-700);
+    --color-border-strong: var(--neutral-500);
+    --color-text-default: var(--neutral-50);
+    --color-text-subtle: var(--neutral-400);
+    --color-text-disabled: var(--neutral-600);
+    --color-text-accent: var(--primary-300);
+    --color-text-on-action: var(--neutral-900);
+    --color-action-primary: var(--primary-300);
+    --color-action-primary-hover: var(--primary-200);
+    --color-action-primary-pressed: var(--primary-100);
+    --color-focus-ring: var(--primary-300);
+    --color-danger-text: var(--red-300);
+    --color-danger-bg: var(--red-800);
+    --color-danger-solid: var(--red-300);
+    --color-success-text: var(--green-300);
+    --color-success-bg: var(--green-800);
+    --color-warning-text: var(--amber-300);
+    --color-warning-bg: var(--amber-800);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+}

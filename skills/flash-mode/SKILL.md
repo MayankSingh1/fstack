@@ -52,7 +52,7 @@ Match the user's request to the most appropriate playbook:
 | User flows, navigation, site structure | **User Flows & Information Architecture** |
 | Sketches, wireframes, mockups, high-fidelity | **Wireframe to Hi-Fi** |
 | Review this design, feedback on design | **Design Critique** |
-| Design tokens, components, design system | **Design System** |
+| Design system, design tokens, color palette, type scale, spacing, grids, dark mode / theming, component library, audit UI consistency | **Design System** |
 | Microcopy, labels, error messages, UX writing | **UX Copy** |
 | Quick sketch to settle a decision | **Prototype** |
 
@@ -140,6 +140,7 @@ If no role file exists, use the current model for all work.
 | Historical rationale needed | `/why-this-design` |
 | Teaching/explanation requested | `/teach` |
 | Multi-perspective feedback | `/critique` |
+| UX laws, psychology behind a design, "why does this feel hard", too many options, touch targets, slow-feeling UI, dark patterns | `/ux-laws` |
 | Accessibility check | `/a11y` |
 | AI-generated text needs cleanup | `/unslop` |
 | Long/autonomous work | `/show-me-your-work` |

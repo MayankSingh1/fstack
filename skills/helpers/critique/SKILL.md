@@ -35,6 +35,7 @@ Performs multi-perspective critique on designs or code. Gathers feedback from di
 | **Edge Cases** | Empty, error, loading, overflow states |
 | **Performance** | Will this be fast to load/render? |
 | **Mobile** | Works on touch? Thumb-reachable? |
+| **UX laws** | Which psychology laws does it break or follow? Run `/ux-laws review` for evidence-backed findings |
 
 ### Code Critique Perspectives
 
