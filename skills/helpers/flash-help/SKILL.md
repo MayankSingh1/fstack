@@ -37,6 +37,11 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Does this match the design? | **Visual Parity** playbook |
 | Is this accessible? | `/a11y` or **Accessibility Audit** playbook |
 | Which UX law applies? Why does this feel hard? | `/ux-laws` |
+| How will this feel? Which psychology concept applies? | `/ux-psychology` |
+| Will the first impression land? | **First Impression Audit** playbook |
+| Do errors, waits and successes feel right? | **Emotional Moments** playbook |
+| Is our chatbot persona honest and well judged? | **Conversational Agent Design** playbook |
+| Will people keep using this, without dark patterns? | **Long-Term Experience** playbook |
 | Does this work on mobile? | **Responsive & Cross-Browser** playbook |
 | Can I verify this feature? | `/create-verification-skill` |
 
@@ -117,6 +122,7 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Command | Purpose |
 |---------|---------|
 | `/critique` | Multi-reviewer feedback |
+| `/ux-psychology` | Involvement, affect and aesthetics audit with fixes |
 | `/a11y` | Quick accessibility check |
 | `/unslop` | Remove AI-generated fluff |
 | `/blast-radius` | What could this change break |
@@ -169,6 +175,10 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Design Critique | Get design feedback |
 | Design System | Tokens, components, design system |
 | UX Copy | Microcopy, labels, error messages |
+| First Impression Audit | Landing page, onboarding, first launch |
+| Emotional Moments | Errors, waits, success, data loss, empty states |
+| Conversational Agent Design | Chatbot or assistant persona and conversation |
+| Long-Term Experience | Retention and repeat use without dark patterns |
 
 ### Frontend Playbooks
 

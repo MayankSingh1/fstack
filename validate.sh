@@ -189,6 +189,57 @@ fi
 
 echo ""
 
+# Check UX psychology content (consistency for every concept file)
+echo "Checking UX psychology..."
+echo "--------------------------------"
+
+UXP_DIR="skills/helpers/ux-psychology"
+uxp_required_sections=("## The rule" "## Why it works" "## Use it when" "## How to apply" "## Watch out" "## Review questions" "## Example" "## Related concepts")
+uxp_count=0
+
+if [[ -d "$UXP_DIR/concepts" ]]; then
+    for concept in "$UXP_DIR"/concepts/[0-9]*.md; do
+        [[ -f "$concept" ]] || continue
+        ((uxp_count++))
+        concept_ok=1
+        concept_name=$(basename "$concept")
+        if ! grep -q "^> Source:.*Phil Turner" "$concept"; then
+            echo -e "${RED}ERROR${NC}: $concept missing '> Source:' credit line naming Phil Turner"
+            ((ERRORS++)); concept_ok=0
+        fi
+        if ! grep -qE "^\*\*Evidence:\*\* (strong|mixed|speculative)" "$concept"; then
+            echo -e "${RED}ERROR${NC}: $concept missing '**Evidence:** strong|mixed|speculative' line"
+            ((ERRORS++)); concept_ok=0
+        fi
+        for section in "${uxp_required_sections[@]}"; do
+            if ! grep -qx "$section" "$concept"; then
+                echo -e "${RED}ERROR${NC}: $concept missing section '$section'"
+                ((ERRORS++)); concept_ok=0
+            fi
+        done
+        if ! grep -q "concepts/$concept_name" "$UXP_DIR/SKILL.md"; then
+            echo -e "${RED}ERROR${NC}: $concept_name not listed in the $UXP_DIR/SKILL.md concept index"
+            ((ERRORS++)); concept_ok=0
+        fi
+        [[ $concept_ok -eq 1 ]] && echo -e "${GREEN}✓${NC} $concept"
+    done
+    for extra in "$UXP_DIR"/guides/*.md "$UXP_DIR"/checklists/*.md; do
+        [[ -f "$extra" ]] || continue
+        if grep -q "^> Source:.*Phil Turner" "$extra"; then
+            echo -e "${GREEN}✓${NC} $extra"
+        else
+            echo -e "${RED}ERROR${NC}: $extra missing '> Source:' credit line naming Phil Turner"
+            ((ERRORS++))
+        fi
+    done
+    echo "UX psychology: $uxp_count concept files checked"
+else
+    echo -e "${RED}✗${NC} $UXP_DIR/concepts (MISSING)"
+    ((ERRORS++))
+fi
+
+echo ""
+
 # Check supporting files
 echo "Checking supporting files..."
 echo "--------------------------------"

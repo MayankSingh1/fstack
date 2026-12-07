@@ -54,6 +54,10 @@ Match the user's request to the most appropriate playbook:
 | Review this design, feedback on design | **Design Critique** |
 | Design system, design tokens, color palette, type scale, spacing, grids, dark mode / theming, component library, audit UI consistency | **Design System** |
 | Microcopy, labels, error messages, UX writing | **UX Copy** |
+| Landing page, onboarding, first launch, store page, "first impression", high bounce | **First Impression Audit** |
+| Error, wait, success, data loss, empty states, notifications, "feels stressful" | **Emotional Moments** |
+| Chatbot, voice assistant, AI agent persona, bot name or avatar, "too human" | **Conversational Agent Design** |
+| Retention, repeat use, personalization, redesign affecting existing users, feeds | **Long-Term Experience** |
 | Quick sketch to settle a decision | **Prototype** |
 
 ### Frontend Playbooks
@@ -141,6 +145,7 @@ If no role file exists, use the current model for all work.
 | Teaching/explanation requested | `/teach` |
 | Multi-perspective feedback | `/critique` |
 | UX laws, psychology behind a design, "why does this feel hard", too many options, touch targets, slow-feeling UI, dark patterns | `/ux-laws` |
+| How will this feel, emotional design, halo effect, mood, attachment, flow, anthropomorphism, uncanny valley, idle use | `/ux-psychology` |
 | Accessibility check | `/a11y` |
 | AI-generated text needs cleanup | `/unslop` |
 | Long/autonomous work | `/show-me-your-work` |

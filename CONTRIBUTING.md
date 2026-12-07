@@ -143,7 +143,7 @@ disable-model-invocation: true
 A skill that isn't registered won't install, route, or appear on the website. Tick every box:
 
 - [ ] `skill.json`: add the path under the right type (and the right group, for playbooks)
-- [ ] `validate.sh`: add the path to the matching array (`design_playbooks`, `helpers`, `principles`, …)
+- [ ] `validate.sh`: nothing to add for paths; it reads the skill lists from `skill.json`. Add a content check only if the skill has its own file format (like `ux-laws` and `ux-psychology`)
 - [ ] `skills/flash-mode/SKILL.md`: add a routing row so the router can find it
 - [ ] `skills/flash-mode/principles-index.md`: principles only
 - [ ] `skills/helpers/flash-help/SKILL.md`: add a "which skill do I use?" row

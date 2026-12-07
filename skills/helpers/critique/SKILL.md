@@ -36,6 +36,7 @@ Performs multi-perspective critique on designs or code. Gathers feedback from di
 | **Performance** | Will this be fast to load/render? |
 | **Mobile** | Works on touch? Thumb-reachable? |
 | **UX laws** | Which psychology laws does it break or follow? Run `/ux-laws review` for evidence-backed findings |
+| **UX psychology** | How will it feel over time: first impression, emotional moments, persona, attachment? Run `/ux-psychology review` |
 
 ### Code Critique Perspectives
 

@@ -34,6 +34,7 @@ PLAYBOOK: Design Critique
 □ Step 3: Gather multi-perspective feedback
   └─ Calls: /critique (multi-reviewer analysis)
   └─ Calls: /ux-laws review (cite the psychology behind each issue)
+  └─ Calls: /ux-psychology review (how it feels: first impression, emotion, persona, long-term use)
   └─ Consider: user perspective, business needs, technical feasibility
   └─ Look for: usability issues, consistency problems, missed states
 

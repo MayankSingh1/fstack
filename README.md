@@ -31,13 +31,13 @@ Covers the flow from research and design through frontend build, review, raising
 
 ## What is fstack?
 
-fstack is a collection of **66 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
+fstack is a collection of **71 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
 
 | Feature | Description |
 |---------|-------------|
 | **Sticky Router** | One command (`/flash-mode`) that understands your intent and picks the right workflow |
-| **31 Playbooks** | Step-by-step workflows for design, frontend, shipping, and session management |
-| **27 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
+| **35 Playbooks** | Step-by-step workflows for design, frontend, shipping, and session management |
+| **28 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
 | **7 Principles** | Guardrails that keep your work consistent and high-quality |
 
 ### Who is this for?
@@ -207,13 +207,13 @@ After `/flash-mode` is invoked:
 
 ## Skills Reference
 
-fstack includes **66 skills** organized into four categories:
+fstack includes **71 skills** organized into four categories:
 
 | Category | Count | Description |
 |----------|-------|-------------|
 | [Flash Mode](#flash-mode-router) | 1 | The main router |
-| [Playbooks](#playbooks) | 31 | Multi-step workflows |
-| [Helpers](#helpers) | 27 | Quick-access tools |
+| [Playbooks](#playbooks) | 35 | Multi-step workflows |
+| [Helpers](#helpers) | 28 | Quick-access tools |
 | [Principles](#principles) | 7 | Automatic guardrails |
 
 ---
@@ -265,6 +265,10 @@ Workflows for design research, user flows, and visual design.
 | Design Critique | "review this design", "feedback" | Multi-perspective design feedback — usability, accessibility, visual, brand |
 | Design System | "tokens", "components", "design system" | Create and maintain design systems — variables, components, documentation |
 | UX Copy | "microcopy", "labels", "error messages" | Write effective UI text — clear, concise, helpful, inclusive |
+| First Impression Audit | "landing page", "onboarding", "first impression" | Audit and fix the first seconds: 5-second test, appeal and halo, grouping, promise vs first session |
+| Emotional Moments | "error states", "waits", "feels stressful" | Map and fix errors, waits, loss, success and notifications against a named product mood |
+| Conversational Agent Design | "chatbot", "assistant persona", "too human" | Set how human an agent seems, avoid the uncanny valley, state limits and disclose automation |
+| Long-Term Experience | "retention", "repeat use", "redesign" | Familiarity, personalization, attachment, flow and idle use, behind an ethics gate |
 
 #### Frontend Playbooks
 
@@ -346,6 +350,7 @@ Tools for feedback and quality checks.
 | Blast Radius | `/blast-radius` | What could this change break — identifies dependencies and risks |
 | No Comments | `/no-comments` | Clean up unnecessary code comments — removes obvious/redundant ones |
 | UX Laws | `/ux-laws` | Explain, review, or decide with the Laws of UX (Jon Yablonski) — Fitts, Hick, Jakob, Miller, Postel, Peak–End and more, plus an ethics check |
+| UX Psychology | `/ux-psychology` | Audit and fix how a product feels with Phil Turner's involvement, affect and aesthetics framework: 17 concepts, a "when X, apply Y" trigger table, a full checklist and an ethics guide |
 
 #### Architecture & Comparison Helpers
 
@@ -545,7 +550,7 @@ fstack/
     │   ├── smallest-change/
     │   ├── states-are-design/
     │   └── design-system-consistency/
-    ├── playbooks/                      # 31 playbook skills
+    ├── playbooks/                      # 35 playbook skills
     │   ├── investigation/
     │   ├── prototype/
     │   ├── design/
@@ -554,7 +559,11 @@ fstack/
     │   │   ├── wireframe-to-hifi/
     │   │   ├── design-critique/
     │   │   ├── design-system/          # SKILL.md + references/ + templates/
-    │   │   └── ux-copy/
+    │   │   ├── ux-copy/
+    │   │   ├── first-impression-audit/
+    │   │   ├── emotional-moments/
+    │   │   ├── conversational-agent-design/
+    │   │   └── long-term-experience/
     │   ├── frontend/
     │   │   ├── figma-to-code/
     │   │   ├── visual-parity/
@@ -580,7 +589,7 @@ fstack/
     │   ├── autopilot-full/
     │   ├── autopilot-stack/
     │   └── authoring-a-skill/
-    └── helpers/                        # 27 helper skills
+    └── helpers/                        # 28 helper skills
         ├── how-ui/
         ├── why-this-design/
         ├── teach/
@@ -602,6 +611,7 @@ fstack/
         ├── typescript-best-practices/
         ├── bro/
         ├── ux-laws/                    # SKILL.md + laws/ (10) + guides/ (ethics, principles)
+        ├── ux-psychology/              # SKILL.md + concepts/ (17) + checklists/ + guides/ (ethics)
         ├── changelog-notetaker/
         ├── setup-fstack/
         ├── create-verification-skill/
@@ -683,6 +693,10 @@ These skills are fstack originals for design/frontend work:
 | `design-critique` | Multi-perspective design feedback |
 | `design-system` | Build, audit, or extend a design system: purpose and principles, brand feel, tokens, color, type, spacing, grids, theming, pattern definition and naming, components, docs, buy-in and governance. Ships starter `tokens.json` / `tokens.css` |
 | `ux-copy` | UI text and microcopy |
+| `first-impression-audit` | Audit and fix landing pages, onboarding and first launch |
+| `emotional-moments` | Errors, waits, success, loss and notifications |
+| `conversational-agent-design` | Chatbot and assistant persona, honesty and repair |
+| `long-term-experience` | Retention and repeat use without dark patterns |
 | `figma-to-code` | Implement designs from Figma |
 | `visual-parity` | Match design exactly |
 | `accessibility-audit` | Full WCAG 2.2 AA audit |
@@ -697,7 +711,7 @@ These skills are fstack originals for design/frontend work:
 | Aspect | pstack | fstack |
 |--------|--------|--------|
 | Focus | Full engineering workflow | Design + frontend focus |
-| Skills | 30+ skills | 66 skills |
+| Skills | 30+ skills | 71 skills |
 | Router | `/poteto-mode` | `/flash-mode` |
 | Review | `/interrogate` | `/critique` |
 | Investigation | `/how`, `/why` | `/how-ui`, `/why-this-design` |
@@ -737,3 +751,4 @@ Releases and changelog notes: [GitHub Releases](https://github.com/MayankSingh1/
 - Inspired by [pstack](https://flaviocopes.com/pstack/) by Lauren Tan ([@poteto](https://x.com/poteto))
 - Article: [A deep dive into pstack](https://flaviocopes.com/pstack/) by Flavio Copes
 - UX laws content (`/ux-laws`) is a summary of, and fully credited to, [Laws of UX](https://lawsofux.com) by **Jon Yablonski** — *Laws of UX: Using Psychology to Design Better Products & Services* (O'Reilly Media, 2020). Get the book for the full treatment.
+- UX psychology content (`/ux-psychology` and the First Impression Audit, Emotional Moments, Conversational Agent Design and Long-Term Experience playbooks) summarizes and applies, in our own words, **Phil Turner** — *A Psychology of User Experience: Involvement, Affect and Aesthetics* (Springer, 2017). Original researchers are credited in each concept file. Read the book for the full arguments.
