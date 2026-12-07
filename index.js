@@ -2,7 +2,7 @@
  * fstack - Agent skills for designers & frontend developers
  * 
  * This package is primarily used via CLI:
- *   npx fstack init --platform cursor
+ *   npx fstack-skills init --platform cursor
  * 
  * But can also be used programmatically to get skill paths.
  */
