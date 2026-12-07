@@ -680,7 +680,7 @@ These skills are fstack originals for design/frontend work:
 | `user-flows-ia` | Navigation and information architecture |
 | `wireframe-to-hifi` | Sketches to polished designs |
 | `design-critique` | Multi-perspective design feedback |
-| `design-system` | Build, audit, or extend a design system: tokens, color, type, spacing, grids, theming, components, docs. Ships starter `tokens.json` / `tokens.css` |
+| `design-system` | Build, audit, or extend a design system: purpose and principles, brand feel, tokens, color, type, spacing, grids, theming, pattern definition and naming, components, docs, buy-in and governance. Ships starter `tokens.json` / `tokens.css` |
 | `ux-copy` | UI text and microcopy |
 | `figma-to-code` | Implement designs from Figma |
 | `visual-parity` | Match design exactly |

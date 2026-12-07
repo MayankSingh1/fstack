@@ -62,6 +62,16 @@ Related things sit closer together than unrelated things (the proximity principl
 - **Element-first:** the element has a fixed height, and padding fills the rest. Use this for buttons, inputs, selects, and chips. Control heights are tokens: `size-control-sm 32`, `md 40`, `lg 48`.
 - **Content-first:** the padding is fixed, and the height follows the content. Use this for cards, alerts, and list items.
 
+### Density presets
+
+Tie heading contrast and padding together so a section's importance is easy to read:
+
+| Preset | Heading vs body | Padding | Use for |
+|--------|-----------------|---------|---------|
+| Spacious | Large ratio (e.g. `heading-xl` over `text-md`) | `space-12`+ | Promo and high-impact sections |
+| Regular | Medium ratio | `space-6`–`space-8` | Most sections (default) |
+| Compact | Heading barely larger than body | `space-3`–`space-4` | Supporting modules, dense data |
+
 ### Figma tips
 
 - Set the *Big nudge* (Shift + arrow) to **8px** in Preferences → Nudge amount.
@@ -207,3 +217,5 @@ Higher levels have a larger blur and offset and a lower opacity. In dark mode, s
 | `motion-ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Elements leaving |
 
 Always respect `prefers-reduced-motion`: cut the movement and keep only the fades.
+
+For which motion to use where, and how it should feel, see `brand-feel.md` §5.

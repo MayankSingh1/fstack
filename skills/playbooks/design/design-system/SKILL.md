@@ -1,12 +1,18 @@
 ---
 name: design-system
-description: "Build, audit, or extend a design system: tokens, color palette, type scale, spacing, grids, light/dark theming, components, patterns, documentation, and governance — in Figma and in code. Use for 'design system', 'design tokens', 'color palette', 'type scale', 'spacing system', 'grid', 'dark mode', 'theming', 'component library', 'audit UI consistency', or 'set up Figma variables'."
+description: "Build, audit, or extend a design system: tokens, color palette, type scale, spacing, grids, light/dark theming, components, patterns, documentation, and governance — in Figma and in code. Use for 'design system', 'design tokens', 'color palette', 'type scale', 'spacing system', 'grid', 'dark mode', 'theming', 'component library', 'audit UI consistency', 'set up Figma variables', 'brand feel', 'naming components', 'pattern library', or 'design system buy-in'."
 disable-model-invocation: true
 ---
 
 # Design System
 
 A design system is a product's shared rules made reusable: **tokens** (named values), **foundations** (color, type, spacing, layout), **components**, **patterns**, and the **documentation** that ties them together. Each one lives in Figma and in code, under the same names.
+
+A design language has two kinds of pattern:
+- **Functional patterns** are the modules people act through, such as buttons, cards, and menus. They are defined by their purpose.
+- **Perceptual patterns** are the feel: color, type, shape, motion, and voice, and how they combine.
+
+Products in the same field mostly differ in the second kind. Treat both as part of the system.
 
 This playbook takes you from "should we have one?" to a documented, themed, tested system. It also covers small jobs, like adding one token or one component. Detailed guidance lives in `references/`; open only the file the current phase needs.
 
@@ -52,7 +58,7 @@ PLAYBOOK: Design System
 □ Phase 1: Intake & scope
   └─ Calls: /how-ui (to see what exists in code)
 □ Phase 2: Audit (existing products, or before changing anything)
-□ Phase 3: Principles
+□ Phase 3: Principles & personality
 □ Phase 4: Token architecture
 □ Phase 5: Color
 □ Phase 6: Typography
@@ -82,10 +88,13 @@ component checklist results, contrast results, and a docs page per foundation.
    - Who uses it?
    - Which platforms does it cover?
    - What budget and time are available?
-3. Size the effort, then choose an approach: **adopt**, **adapt**, or **create**.
-4. Confirm the mode with the user before building.
+3. Write the **purpose sentence and ethos words** (§2).
+4. Size the effort, then choose an approach: **adopt**, **adapt**, or **create**.
+5. Record the **system profile**: strict ↔ loose, modular ↔ integrated, centralized ↔ distributed (§4).
+6. If you need support from decision makers, make the business case (§6).
+7. Confirm the mode with the user before building.
 
-**Output:** a short scope note with goals, platforms, approach, mode, and what's out of scope.
+**Output:** a short scope note with purpose, goals, platforms, approach, system profile, mode, and what's out of scope.
 
 ## Phase 2: Audit
 
@@ -94,20 +103,21 @@ component checklist results, contrast results, and a docs page per foundation.
 1. Collect from large to small: flows → pages → sections → components → styles.
 2. Count the duplicates: grays, font sizes, spacing values, button styles. Use the grep commands in the reference for code.
 3. Run the audit checklist.
-4. Write the findings in three buckets: **UI**, **process**, **technical**.
+4. Write the findings in three buckets: **UI**, **process**, **technical**. Include *why* duplicates happen here.
 
 **Output:** an inventory with counts, and a prioritized list of what to fix first.
 
-## Phase 3: Principles
+## Phase 3: Principles & personality
 
-→ `references/intake-and-audit.md` §4–5
+→ `references/intake-and-audit.md` §4–5, `references/brand-feel.md` §1–4
 
-1. Agree the team model (solo, centralized, or federated) and name an owner.
-2. Draft about 5 product-specific principles. Each one is a short title plus one sentence.
-3. Check each principle against real user needs.
-4. Back each principle with a UX law and 2–3 concrete rules: run `/ux-laws principles`.
+1. Agree the team model and the systems team's role (curator or producer), and name an owner.
+2. Draft about 5 product-specific principles. Rank them, pair each with a real example, and phrase each one as a question you can ask in a review.
+3. Back each principle with a UX law and 2–3 concrete rules: run `/ux-laws principles`.
+4. Define the personality as "X, but not Y" traits. For a new brand, explore 2–3 style-tile directions.
+5. Agree on the signature patterns (about 10, each with its role) and 1–3 signature moments.
 
-**Output:** principles and owner, recorded where the docs will live.
+**Output:** principles, personality traits, signature patterns, and an owner, recorded where the docs will live.
 
 ## Phase 4: Token architecture
 
@@ -126,7 +136,9 @@ component checklist results, contrast results, and a docs page per foundation.
 
 ## Phase 5: Color
 
-→ `references/color.md`
+→ `references/color.md` (for usage by role, see `references/brand-feel.md` §5)
+
+In Phases 5–7, decide what each style is **for** before setting its values.
 
 1. Pick the roles: primary, neutral, danger, warning, success, and an optional accent.
 2. Build 50–900 scales with the HSL recipe:
@@ -163,15 +175,21 @@ component checklist results, contrast results, and a docs page per foundation.
 1. Set a 4px base on a soft grid, with a non-linear scale and numeric names (`space-4` = 16px).
 2. Write usage rules for small, medium, and large spacing, inside components vs between them.
 3. Set breakpoints, and a grid per breakpoint: columns, margin, gutter, fluid or fixed.
-4. Add scales for radius (about 6 steps), elevation (3–5 levels), and motion (durations and easing, with reduced motion respected).
-5. Save the grids as Figma layout-grid styles, and bind auto-layout padding and gap to spacing variables.
+4. Add scales for radius (about 6 steps), elevation (3–5 levels), and motion (durations and easing, with reduced motion respected). Define what motion is used for and how it should feel in `brand-feel.md` §5.
+5. Set the density presets: spacious, regular, compact.
+6. Save the grids as Figma layout-grid styles, and bind auto-layout padding and gap to spacing variables.
 
 ## Phase 8: Components
 
-→ `references/components.md`
+→ `references/pattern-definition.md`, then `references/components.md`
 
+0. **Define the patterns before building them.**
+   - Map key behaviors to journey stages and give every module a one-line purpose.
+   - Run the purpose-grouping workshop. Decide merge, split, or variant with the structure tests.
+   - Name custom modules by purpose, and place each on the loudness scale.
 1. Build in order: core components first (Button), then other core pieces, then compound ones. Follow the build order in the reference.
 2. For each component, define these axes before drawing:
+   - purpose
    - size
    - variant
    - state
@@ -189,17 +207,19 @@ component checklist results, contrast results, and a docs page per foundation.
 
 1. List the recurring problems: loading, empty, error, validation, destructive confirmation, search and filter.
 2. For each one: research, audit your own product, design one solution, and document it.
-3. No dark patterns: every choice has a clear way to decline.
-4. Build templates for the most common page types (mobile and desktop), then fill them with real content to make pages. Test those pages in light and dark.
+3. No dark patterns: every choice has a clear way to decline. For a full check, run `/ux-laws ethics`.
+4. Build templates for the most common page types (mobile and desktop). Set composition rules: how many loud modules a page may have, and each module's role.
+5. Fill the templates with real content to make pages. Test those pages in light and dark, and test the modules with users using cards.
 
 ## Phase 10: Documentation
 
 → `references/documentation.md`
 
-1. Pick the doc type for your stage. The default is Figma pages plus Storybook.
+1. Pick the doc type for your stage. The default is Figma pages plus Storybook. Write the content before choosing tooling.
 2. Set up the site structure: Get started, What's new, Principles, Foundations, Tokens, Components.
 3. Write a page for each component using the template: description, live preview, when to use, use instead, anatomy, variants, sizes and states, do's and don'ts, accessibility, tokens, code.
 4. List every value in both px and rem.
+5. Choose how to organize the library and run a findability test. Keep a glossary, and write down the inclusion rule for new patterns.
 
 **Calls:** `/technical-writing` for prose, `/ux-copy` for UI labels inside examples.
 
@@ -217,6 +237,8 @@ component checklist results, contrast results, and a docs page per foundation.
 ## Phase 12: Rollout & governance
 
 1. **Release step by step.** Start with foundations and core components, then cover one area or team at a time. Never switch everything at once.
+   - **Publish early:** put every pattern in the library as a screenshot first, then swap in the live coded version as each one is refactored.
+   - **Spike, then refine:** a short, intense push gets most patterns to about 80%. Small, regular time slots finish the docs and code.
 2. **The system must never block a team.** If a component is missing, the team builds it locally and proposes it back.
 3. **Contribution path:**
    1. Propose: describe the use case and why existing components don't fit.
@@ -229,7 +251,14 @@ component checklist results, contrast results, and a docs page per foundation.
    - Assess the impact first: who uses it?
    - Deprecate before removing, and give a migration note.
    - Version releases with semantic versioning.
-5. **Review regularly.** Hold a retro after each release, repeat the audit yearly, and revisit the principles.
+5. **Experiment, then fold in.** New styles are tried in one contained area, the departure is documented, and they are then adopted or retired (`brand-feel.md` §6).
+6. **Keep the language alive:**
+   - Use canonical module names in tickets, PRs, and reviews.
+   - Put up a pattern wall of the key journeys.
+   - Hold short regular system catch-ups, weekly at first, to show new modules and settle cross-cutting questions.
+   - Add a design-system module to onboarding.
+   - Pair system experts with other teams instead of grouping them together.
+7. **Review regularly.** Hold a retro after each release, run a light inventory every quarter, and revisit the principles.
 
 ## Phase 13: Record in changelog
 
