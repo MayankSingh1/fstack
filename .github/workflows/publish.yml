@@ -1,0 +1,82 @@
+name: Publish package
+
+# Runs when a GitHub release is published.
+# - GitHub Packages: always (uses the built-in GITHUB_TOKEN).
+# - npmjs.com: only if the repository secret NPM_TOKEN is set.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate skills
+        run: bash validate.sh
+
+      - name: Check release tag matches package version
+        if: github.event_name == 'release'
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          TAG="${{ github.event.release.tag_name }}"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::Release tag $TAG does not match package.json version $PKG"
+            exit 1
+          fi
+
+  github-packages:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: '@mayanksingh1'
+
+      - name: Use the scoped name GitHub Packages requires
+        run: npm pkg set name=@mayanksingh1/fstack-skills
+
+      - name: Publish to GitHub Packages
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  npmjs:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+    steps:
+      - name: Skip when NPM_TOKEN is not set
+        if: env.HAS_NPM_TOKEN != 'true'
+        run: echo "::notice::NPM_TOKEN secret not set; skipping npmjs.com publish."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_NPM_TOKEN == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_NPM_TOKEN == 'true'
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - name: Publish to npmjs.com
+        if: env.HAS_NPM_TOKEN == 'true'
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

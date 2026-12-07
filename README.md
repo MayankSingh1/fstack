@@ -719,7 +719,9 @@ Both pstack and fstack share:
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
+
+Releases and changelog notes: [GitHub Releases](https://github.com/MayankSingh1/fstack/releases).
 
 ---
 

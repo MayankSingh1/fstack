@@ -12,7 +12,7 @@ ERRORS=0
 WARNINGS=0
 
 echo "============================================"
-echo "fstack Validation Script v1.2.0"
+echo "fstack Validation Script v1.3.0"
 echo "============================================"
 echo ""
 
