@@ -1,15 +1,29 @@
 name: Publish package
 
-# Runs when a GitHub release is published.
+# Publishes the package for a release tag. Runs:
+# - automatically from the Release workflow when a new version reaches main;
+# - when a GitHub release is published by hand.
+# Targets:
 # - GitHub Packages: always (uses the built-in GITHUB_TOKEN).
-# - npmjs.com: only if the repository secret NPM_TOKEN is set.
+# - npmjs.com: when the repository secret NPM_TOKEN is set, or when npm
+#   trusted publishing is configured and the repository variable
+#   NPM_TRUSTED_PUBLISHING is "true" (no token needed).
 # Actions are pinned to full commit SHAs; Dependabot keeps them current.
 
 on:
   release:
     types: [published]
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v1.4.0
+        required: true
+        type: string
 
 permissions: {}
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
 
 jobs:
   validate:
@@ -20,13 +34,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ env.TAG }}
 
       - name: Validate skills
         run: bash validate.sh
 
       - name: Check release tag matches package version
-        env:
-          TAG: ${{ github.event.release.tag_name }}
         run: |
           PKG="v$(node -p "require('./package.json').version")"
           if [ "$PKG" != "$TAG" ]; then
@@ -44,6 +57,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ env.TAG }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -66,25 +80,40 @@ jobs:
       contents: read
       id-token: write
     env:
-      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+      CAN_PUBLISH: ${{ secrets.NPM_TOKEN != '' || vars.NPM_TRUSTED_PUBLISHING == 'true' }}
     steps:
-      - name: Skip when NPM_TOKEN is not set
-        if: env.HAS_NPM_TOKEN != 'true'
-        run: echo "::notice::NPM_TOKEN secret not set; skipping npmjs.com publish."
+      - name: Warn when npm publishing is not set up
+        if: env.CAN_PUBLISH != 'true'
+        run: echo "::warning::npmjs.com publish skipped. Add the NPM_TOKEN secret, or set up npm trusted publishing and set the NPM_TRUSTED_PUBLISHING variable to true."
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: env.HAS_NPM_TOKEN == 'true'
+        if: env.CAN_PUBLISH == 'true'
         with:
           persist-credentials: false
+          ref: ${{ env.TAG }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: env.HAS_NPM_TOKEN == 'true'
+        if: env.CAN_PUBLISH == 'true'
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
+      - name: Use an npm that supports trusted publishing
+        if: env.CAN_PUBLISH == 'true'
+        run: npm install -g npm@11
+
+      - name: Skip if this version is already on npm
+        if: env.CAN_PUBLISH == 'true'
+        id: exists
+        run: |
+          V="$(node -p "require('./package.json').version")"
+          if npm view "fstack-skills@$V" version >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::fstack-skills@$V is already on npm."
+          fi
+
       - name: Publish to npmjs.com
-        if: env.HAS_NPM_TOKEN == 'true'
+        if: env.CAN_PUBLISH == 'true' && steps.exists.outputs.skip != 'true'
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

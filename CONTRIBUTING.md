@@ -277,14 +277,24 @@ fstack uses [semantic versioning](https://semver.org/):
 | Removing or renaming skills, or changing the install command | major: `1.x` → `2.0.0` |
 
 To release:
-1. Bump the version in `package.json` and `skill.json`. The installer and `validate.sh` read it from `package.json`, and `npm test` fails if the two files disagree.
-2. Merge to `main`.
-3. Create a GitHub release with the tag `vX.Y.Z`.
+1. Bump the version with one command. It updates `package.json`, `skill.json` and the bug report template together:
+   ```bash
+   npm run bump -- minor   # or patch, major, or an exact X.Y.Z
+   ```
+2. Merge to `main`. That's it.
 
-The **Publish package** workflow then:
+The **Release** workflow runs on every push to `main`. When the version in `package.json` has no `vX.Y.Z` tag yet, it:
 - validates the skills;
-- checks that the tag matches the version;
-- publishes to GitHub Packages, and to npmjs if the `NPM_TOKEN` secret is set.
+- creates the tag and a GitHub release with generated notes;
+- runs **Publish package**, which publishes to GitHub Packages, and to npmjs if publishing is set up (below). It skips any version already on npm.
+
+Pushes that don't change the version do nothing. You can still publish by creating a GitHub release by hand; the tag must match the version.
+
+**npmjs setup (once).** Use one of:
+- **Trusted publishing (recommended, no token):** on npmjs.com, open the `fstack-skills` package → Settings → Trusted publishing → add GitHub Actions with repository `MayankSingh1/fstack` and workflow `release.yml` (add `publish.yml` too if you also release by hand). Then set the repository variable `NPM_TRUSTED_PUBLISHING` to `true` (GitHub → Settings → Secrets and variables → Actions → Variables).
+- **Token:** create an npm automation token and save it as the repository secret `NPM_TOKEN`.
+
+If neither is set, the workflow publishes to GitHub Packages only and shows a warning.
 
 ---
 

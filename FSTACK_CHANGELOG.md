@@ -1,5 +1,25 @@
 # fstack Changelog
 
+## 2026-12-07 · v1.4.0: UX psychology skills and automatic releases
+
+**Playbooks:** authoring-a-skill, shipping
+
+### Summary
+Added `/ux-psychology` and four design playbooks (First Impression Audit, Emotional Moments,
+Conversational Agent Design, Long-Term Experience), built from Phil Turner, *A Psychology of User
+Experience* (Springer, 2017). 71 skills in total. Releases are now automatic: `npm run bump -- minor`
+then merge to `main`; the Release workflow tags, creates the GitHub release and publishes to npm.
+
+### Files changed
+- `skills/helpers/ux-psychology/`, `skills/playbooks/design/{first-impression-audit,emotional-moments,conversational-agent-design,long-term-experience}/`
+- `skill.json`, `package.json`, `README.md`, `CONTRIBUTING.md`, `validate.sh`, `scripts/bump-version.js`
+- `.github/workflows/release.yml` (new), `.github/workflows/publish.yml`
+
+### Evidence
+- `bash validate.sh`: all checks passed (71 skills, 17 concept files)
+- Site build: 75 pages; live site shows 71 skills and the five new pages
+- 8-word overlap check against the book: only the book title and a cited paper title match
+
 ## 2026-11-25 · Site health fixes (accessibility audit)
 
 **Playbook:** accessibility-audit · **Method:** diagnose → fix → re-verify until healthy
