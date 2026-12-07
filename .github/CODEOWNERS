@@ -1,0 +1,10 @@
+# The maintainer reviews every change. With the "Require review from Code
+# Owners" rule on main, nothing merges without @MayankSingh1's approval.
+* @MayankSingh1
+
+# Files that control releases, CI and security get the same owner,
+# listed explicitly so the rule stays obvious if more owners are added above.
+/.github/ @MayankSingh1
+/bin/ @MayankSingh1
+/package.json @MayankSingh1
+/SECURITY.md @MayankSingh1

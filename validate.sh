@@ -11,39 +11,15 @@ NC='\033[0m' # No Color
 ERRORS=0
 WARNINGS=0
 
+# Always run from the repository root, wherever the script is called from.
+cd "$(dirname "$0")" || exit 1
+
+VERSION=$(python3 -c "import json; print(json.load(open('package.json'))['version'])")
+
 echo "============================================"
-echo "fstack Validation Script v1.3.0"
+echo "fstack Validation Script v${VERSION}"
 echo "============================================"
 echo ""
-
-# Function to check if a SKILL.md has valid frontmatter
-check_frontmatter() {
-    local file=$1
-    local content=$(head -50 "$file")
-    
-    # Check for frontmatter delimiters
-    if ! echo "$content" | head -1 | grep -q "^---$"; then
-        echo -e "${RED}ERROR${NC}: $file missing frontmatter (no opening ---)"
-        ((ERRORS++))
-        return 1
-    fi
-    
-    # Check for name field
-    if ! echo "$content" | grep -q "^name:"; then
-        echo -e "${RED}ERROR${NC}: $file missing 'name' in frontmatter"
-        ((ERRORS++))
-        return 1
-    fi
-    
-    # Check for description field
-    if ! echo "$content" | grep -q "^description:"; then
-        echo -e "${RED}ERROR${NC}: $file missing 'description' in frontmatter"
-        ((ERRORS++))
-        return 1
-    fi
-    
-    return 0
-}
 
 # Function to check if a playbook contains the changelog step
 check_changelog_step() {
@@ -58,206 +34,46 @@ check_changelog_step() {
     fi
 }
 
-# Find all SKILL.md files
-echo "Checking SKILL.md frontmatter..."
+# Structural checks: frontmatter, manifest vs disk, names, versions,
+# README counts, unsafe HTML. See scripts/check_skills.py.
+echo "Checking skills, manifest, versions and README counts..."
 echo "--------------------------------"
 
-skill_files=$(find skills -name "SKILL.md" 2>/dev/null | sort)
+if structural=$(python3 -I scripts/check_skills.py); then
+    echo -e "${GREEN}✓${NC} Frontmatter, skill.json, names, versions, README counts and HTML safety"
+else
+    while IFS= read -r line; do
+        echo -e "${RED}ERROR${NC}: $line"
+        ((ERRORS++))
+    done <<< "$structural"
+fi
 
-if [[ -z "$skill_files" ]]; then
+skill_count=$(find skills -name "SKILL.md" | wc -l | tr -d ' ')
+
+if [[ $skill_count -eq 0 ]]; then
     echo -e "${RED}ERROR${NC}: No SKILL.md files found in skills/"
     exit 1
 fi
-
-skill_count=0
-for file in $skill_files; do
-    if check_frontmatter "$file"; then
-        echo -e "${GREEN}✓${NC} $file"
-    fi
-    ((skill_count++))
-done
 
 echo ""
 echo "Found $skill_count SKILL.md files"
 echo ""
 
-# Check that router playbooks exist
-echo "Checking playbook references..."
-echo "--------------------------------"
-
-# List of expected playbooks
-design_playbooks=(
-    "skills/playbooks/design/problem-framing/SKILL.md"
-    "skills/playbooks/design/user-flows-ia/SKILL.md"
-    "skills/playbooks/design/wireframe-to-hifi/SKILL.md"
-    "skills/playbooks/design/design-critique/SKILL.md"
-    "skills/playbooks/design/design-system/SKILL.md"
-    "skills/playbooks/design/ux-copy/SKILL.md"
-)
-
-frontend_playbooks=(
-    "skills/playbooks/frontend/figma-to-code/SKILL.md"
-    "skills/playbooks/frontend/visual-parity/SKILL.md"
-    "skills/playbooks/frontend/accessibility-audit/SKILL.md"
-    "skills/playbooks/frontend/responsive-cross-browser/SKILL.md"
-    "skills/playbooks/frontend/component-refactor/SKILL.md"
-    "skills/playbooks/frontend/bug-fix/SKILL.md"
-    "skills/playbooks/feature/SKILL.md"
-    "skills/playbooks/perf-issue/SKILL.md"
-    "skills/playbooks/hillclimb/SKILL.md"
-    "skills/playbooks/runtime-forensics/SKILL.md"
-    "skills/playbooks/trace-forensics/SKILL.md"
-)
-
-shipping_playbooks=(
-    "skills/playbooks/shipping/open-pr/SKILL.md"
-    "skills/playbooks/shipping/babysit-pr/SKILL.md"
-    "skills/playbooks/shipping/handoff-note/SKILL.md"
-    "skills/playbooks/shipping/SKILL.md"
-)
-
-session_playbooks=(
-    "skills/playbooks/investigation/SKILL.md"
-    "skills/playbooks/prototype/SKILL.md"
-    "skills/playbooks/session-pickup/SKILL.md"
-    "skills/playbooks/pause-safely/SKILL.md"
-)
-
-advanced_playbooks=(
-    "skills/playbooks/autonomous-run/SKILL.md"
-    "skills/playbooks/multi-phase-plan/SKILL.md"
-    "skills/playbooks/orchestrate/SKILL.md"
-    "skills/playbooks/autopilot-full/SKILL.md"
-    "skills/playbooks/autopilot-stack/SKILL.md"
-    "skills/playbooks/authoring-a-skill/SKILL.md"
-)
-
-# Check design playbooks
-echo "Design playbooks:"
-for playbook in "${design_playbooks[@]}"; do
-    if [[ -f "$playbook" ]]; then
-        echo -e "  ${GREEN}✓${NC} $playbook"
-    else
-        echo -e "  ${RED}✗${NC} $playbook (MISSING)"
-        ((ERRORS++))
-    fi
-done
-
-echo ""
-echo "Frontend playbooks:"
-for playbook in "${frontend_playbooks[@]}"; do
-    if [[ -f "$playbook" ]]; then
-        echo -e "  ${GREEN}✓${NC} $playbook"
-    else
-        echo -e "  ${RED}✗${NC} $playbook (MISSING)"
-        ((ERRORS++))
-    fi
-done
-
-echo ""
-echo "Shipping playbooks:"
-for playbook in "${shipping_playbooks[@]}"; do
-    if [[ -f "$playbook" ]]; then
-        echo -e "  ${GREEN}✓${NC} $playbook"
-    else
-        echo -e "  ${RED}✗${NC} $playbook (MISSING)"
-        ((ERRORS++))
-    fi
-done
-
-echo ""
-echo "Session playbooks:"
-for playbook in "${session_playbooks[@]}"; do
-    if [[ -f "$playbook" ]]; then
-        echo -e "  ${GREEN}✓${NC} $playbook"
-    else
-        echo -e "  ${RED}✗${NC} $playbook (MISSING)"
-        ((ERRORS++))
-    fi
-done
-
-echo ""
-echo "Advanced playbooks:"
-for playbook in "${advanced_playbooks[@]}"; do
-    if [[ -f "$playbook" ]]; then
-        echo -e "  ${GREEN}✓${NC} $playbook"
-    else
-        echo -e "  ${RED}✗${NC} $playbook (MISSING)"
-        ((ERRORS++))
-    fi
-done
-
-echo ""
-
-# Check helper skills
-echo "Checking helper skills..."
-echo "--------------------------------"
-
-helpers=(
-    "skills/helpers/how-ui/SKILL.md"
-    "skills/helpers/why-this-design/SKILL.md"
-    "skills/helpers/critique/SKILL.md"
-    "skills/helpers/a11y/SKILL.md"
-    "skills/helpers/unslop/SKILL.md"
-    "skills/helpers/setup-fstack/SKILL.md"
-    "skills/helpers/teach/SKILL.md"
-    "skills/helpers/flash-help/SKILL.md"
-    "skills/helpers/show-me-your-work/SKILL.md"
-    "skills/helpers/create-verification-skill/SKILL.md"
-    "skills/helpers/maintain-verification-skill/SKILL.md"
-    "skills/helpers/changelog-notetaker/SKILL.md"
-    "skills/helpers/automate-me/SKILL.md"
-    "skills/helpers/reflect/SKILL.md"
-    "skills/helpers/correct/SKILL.md"
-    "skills/helpers/figure-it-out/SKILL.md"
-    "skills/helpers/recall/SKILL.md"
-    "skills/helpers/blast-radius/SKILL.md"
-    "skills/helpers/architect/SKILL.md"
-    "skills/helpers/arena/SKILL.md"
-    "skills/helpers/swarm/SKILL.md"
-    "skills/helpers/tdd/SKILL.md"
-    "skills/helpers/typescript-best-practices/SKILL.md"
-    "skills/helpers/no-comments/SKILL.md"
-    "skills/helpers/technical-writing/SKILL.md"
-    "skills/helpers/bro/SKILL.md"
-    "skills/helpers/ux-laws/SKILL.md"
-)
-
-for helper in "${helpers[@]}"; do
-    if [[ -f "$helper" ]]; then
-        echo -e "${GREEN}✓${NC} $helper"
-    else
-        echo -e "${RED}✗${NC} $helper (MISSING)"
-        ((ERRORS++))
-    fi
-done
-
-echo ""
-
-# Check principle skills
-echo "Checking principle skills..."
-echo "--------------------------------"
-
-principles=(
-    "skills/principles/start-from-user-task/SKILL.md"
-    "skills/principles/prove-on-real-screen/SKILL.md"
-    "skills/principles/tokens-over-hardcoded/SKILL.md"
-    "skills/principles/accessible-by-default/SKILL.md"
-    "skills/principles/smallest-change/SKILL.md"
-    "skills/principles/states-are-design/SKILL.md"
-    "skills/principles/design-system-consistency/SKILL.md"
-)
-
-for principle in "${principles[@]}"; do
-    if [[ -f "$principle" ]]; then
-        echo -e "${GREEN}✓${NC} $principle"
-    else
-        echo -e "${RED}✗${NC} $principle (MISSING)"
-        ((ERRORS++))
-    fi
-done
-
-echo ""
+# Build the skill lists from skill.json (the single source of truth).
+design_playbooks=(); frontend_playbooks=(); shipping_playbooks=(); session_playbooks=(); advanced_playbooks=()
+helpers=(); principles=()
+while IFS=$'\t' read -r group file; do
+    case "$group" in
+        playbooks:design) design_playbooks+=("$file") ;;
+        playbooks:frontend) frontend_playbooks+=("$file") ;;
+        playbooks:shipping) shipping_playbooks+=("$file") ;;
+        playbooks:session) session_playbooks+=("$file") ;;
+        playbooks:advanced) advanced_playbooks+=("$file") ;;
+        playbooks:*) advanced_playbooks+=("$file") ;;
+        helpers) helpers+=("$file") ;;
+        principles) principles+=("$file") ;;
+    esac
+done < <(python3 -I scripts/check_skills.py --lists)
 
 # Check router skill
 echo "Checking router skill..."

@@ -1,0 +1,82 @@
+name: CI
+
+# Checks every pull request (including from forks) and every push to main.
+# Read-only token, no secrets, never runs untrusted code with write access.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Validate skills, manifest, README and versions
+        run: bash validate.sh
+
+  site:
+    name: site
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-fund
+      - name: Fail on known high or critical vulnerabilities
+        run: npm audit --audit-level=high
+      - run: npm run build
+
+  package:
+    name: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Check what the npm package would contain
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e '
+            const files = require("./pack.json")[0].files.map((f) => f.path);
+            const bad = files.filter((f) => /^(site|\.github)\/|(^|\/)\.env|\.(pem|key)$/.test(f));
+            if (bad.length) { console.error("Unexpected files in package:", bad); process.exit(1); }
+            for (const need of ["LICENSE", "bin/fstack.js", "skill.json", "skills/flash-mode/SKILL.md"]) {
+              if (!files.includes(need)) { console.error("Missing from package:", need); process.exit(1); }
+            }
+            console.log(`Package OK: ${files.length} files`);
+          '
+      - name: Installer smoke test
+        run: |
+          tmp=$(mktemp -d) && cd "$tmp"
+          node "$GITHUB_WORKSPACE/bin/fstack.js" init --platform claude-code
+          test -f .claude/commands/fstack/.fstack-install.json
+          mkdir keep && echo data > keep/file.txt
+          if node "$GITHUB_WORKSPACE/bin/fstack.js" init --path keep; then echo "should have refused"; exit 1; fi
+          test -f keep/file.txt
+          node "$GITHUB_WORKSPACE/bin/fstack.js" uninstall --platform claude-code
