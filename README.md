@@ -24,6 +24,7 @@ Covers the flow from research and design through frontend build, review, raising
 - [File Structure](#file-structure)
 - [Validation](#validation)
 - [pstack to fstack Mapping](#pstack-to-fstack-mapping)
+- [Contributing](#contributing)
 - [License](#license)
 
 ---
@@ -714,6 +715,12 @@ Both pstack and fstack share:
 - Session pickup/pause
 - Helper skill architecture
 - Mandatory changelog step on every playbook
+
+---
+
+## Contributing
+
+Designers and developers are both welcome. Most skills are plain Markdown, so you don't need to write code to help. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how to add or improve a skill, the writing style, the checks every PR must pass, and how releases work.
 
 ---
 
