@@ -251,9 +251,18 @@ Work on a branch named for the change: `skill/inline-validation`, `fix/readme-co
 - Before and after screenshots for website or visual changes.
 - Any sources the content draws on.
 
-### Review
+### How your PR gets reviewed
 
-A maintainer reviews every PR. Expect questions. Changes are normal and don't mean the idea is rejected. PRs are merged into `main` with a merge commit.
+Nothing reaches `main` without the maintainer's approval.
+
+1. **Automatic checks run on every PR:**
+   - **validate:** skill structure, `skill.json`, names, versions, README counts, and unsafe HTML in skills
+   - **site:** the website builds, and its dependencies have no known high or critical vulnerabilities
+   - **package:** the npm package contents are correct, and the installer passes a smoke test
+   - **CodeQL:** code scanning for security problems
+2. **First-time contributors:** the maintainer approves the checks before they run on your PR. This is normal, so please wait.
+3. **Code owner review:** the maintainer is added as a reviewer automatically (see `.github/CODEOWNERS`). They will **approve**, **request changes**, or **close** the PR with a reason. Expect questions; a change request doesn't mean the idea is rejected.
+4. **Merge:** once the checks pass and the PR is approved, the maintainer merges it into `main` with a merge commit. The website updates automatically.
 
 ---
 
@@ -268,11 +277,7 @@ fstack uses [semantic versioning](https://semver.org/):
 | Removing or renaming skills, or changing the install command | major: `1.x` → `2.0.0` |
 
 To release:
-1. Bump the version in **four places**:
-   - `package.json`
-   - `skill.json`
-   - `VERSION` in `bin/fstack.js`
-   - the banner in `validate.sh`
+1. Bump the version in `package.json` and `skill.json`. The installer and `validate.sh` read it from `package.json`, and `npm test` fails if the two files disagree.
 2. Merge to `main`.
 3. Create a GitHub release with the tag `vX.Y.Z`.
 

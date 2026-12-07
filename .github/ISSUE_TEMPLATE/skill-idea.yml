@@ -1,0 +1,30 @@
+name: Idea for a new or improved skill
+description: Suggest a skill, or a meaningful improvement to an existing one.
+labels: [enhancement]
+body:
+  - type: input
+    id: who
+    attributes:
+      label: Who is it for?
+      placeholder: "Product designers, frontend developers, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Why don't existing skills cover it?
+      description: Search the skills first. If an existing skill is close, say which one and what's missing.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to write this skill myself (see CONTRIBUTING.md)

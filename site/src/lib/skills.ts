@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import sanitizeHtml from 'sanitize-html';
 import GithubSlugger from 'github-slugger';
 
 export type SkillType = 'router' | 'playbook' | 'helper' | 'principle';
@@ -121,6 +122,31 @@ export function titleOf(slug: string): string {
 
 export interface Heading { depth: number; text: string; id: string }
 
+// Skill Markdown comes from contributors, so the rendered HTML is reduced to
+// the tags and attributes Markdown itself produces. Raw <script>, event
+// handlers, iframes, inline styles and javascript: links are dropped.
+const SANITIZE: sanitizeHtml.IOptions = {
+  allowedTags: [
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'br', 'hr', 'a', 'strong', 'b', 'em', 'i', 'del', 's',
+    'code', 'pre', 'blockquote', 'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td',
+    'div', 'span', 'img', 'kbd', 'sup', 'sub', 'details', 'summary',
+  ],
+  allowedAttributes: {
+    a: ['href', 'title', 'class', 'aria-hidden', 'tabindex'],
+    h1: ['id'], h2: ['id'], h3: ['id'], h4: ['id'], h5: ['id'], h6: ['id'],
+    pre: ['tabindex'],
+    code: ['class'],
+    div: ['class'],
+    span: ['class', 'role', 'aria-label'],
+    th: ['align'], td: ['align'],
+    ol: ['start'],
+    img: ['src', 'alt', 'title', 'width', 'height'],
+  },
+  allowedSchemes: ['http', 'https', 'mailto'],
+  allowedSchemesByTag: { img: ['https'] },
+  allowProtocolRelative: false,
+};
+
 export function renderMarkdown(src: string): { html: string; headings: Heading[] } {
   const slugger = new GithubSlugger();
   const headings: Heading[] = [];
@@ -139,8 +165,9 @@ export function renderMarkdown(src: string): { html: string; headings: Heading[]
   renderer.checkbox = function ({ checked }) {
     return `<span class="task${checked ? ' done' : ''}" role="img" aria-label="${checked ? 'Done' : 'To do'}"></span>`;
   };
-  const html = (marked.parse(src, { renderer, gfm: true, async: false }) as string)
+  const raw = (marked.parse(src, { renderer, gfm: true, async: false }) as string)
     .replace(/<pre>/g, '<pre tabindex="0">');
+  const html = sanitizeHtml(raw, SANITIZE);
   return { html, headings };
 }
 

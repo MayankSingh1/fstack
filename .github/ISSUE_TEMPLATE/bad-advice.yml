@@ -1,0 +1,31 @@
+name: A skill gave wrong or unhelpful advice
+description: Report guidance that is incorrect, outdated, or caused a bad result.
+labels: [documentation]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill?
+      placeholder: "/ux-laws, design-system, flash-mode ..."
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What did you ask?
+      description: The prompt you gave the AI tool.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What did it say or do?
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What should it have said or done?
+      description: Link a source (guideline, spec, research) if you have one.
+    validations:
+      required: true

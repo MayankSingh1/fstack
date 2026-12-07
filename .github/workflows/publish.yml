@@ -3,11 +3,13 @@ name: Publish package
 # Runs when a GitHub release is published.
 # - GitHub Packages: always (uses the built-in GITHUB_TOKEN).
 # - npmjs.com: only if the repository secret NPM_TOKEN is set.
+# Actions are pinned to full commit SHAs; Dependabot keeps them current.
 
 on:
   release:
     types: [published]
-  workflow_dispatch:
+
+permissions: {}
 
 jobs:
   validate:
@@ -15,16 +17,18 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Validate skills
         run: bash validate.sh
 
       - name: Check release tag matches package version
-        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           PKG="v$(node -p "require('./package.json').version")"
-          TAG="${{ github.event.release.tag_name }}"
           if [ "$PKG" != "$TAG" ]; then
             echo "::error::Release tag $TAG does not match package.json version $PKG"
             exit 1
@@ -37,11 +41,13 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: '@mayanksingh1'
 
@@ -66,13 +72,15 @@ jobs:
         if: env.HAS_NPM_TOKEN != 'true'
         run: echo "::notice::NPM_TOKEN secret not set; skipping npmjs.com publish."
 
-      - uses: actions/checkout@v4
-        if: env.HAS_NPM_TOKEN == 'true'
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.HAS_NPM_TOKEN == 'true'
         with:
-          node-version: 20
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.HAS_NPM_TOKEN == 'true'
+        with:
+          node-version: 22
           registry-url: https://registry.npmjs.org
 
       - name: Publish to npmjs.com
