@@ -6,7 +6,7 @@ LOG_FILE="${LOG_FILE:-decisions.tsv}"
 
 # Create header if file doesn't exist
 if [ ! -f "$LOG_FILE" ]; then
-    echo -e "ts\tphase\tdecision\twhy\tevidence\tresult" > "$LOG_FILE"
+    printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' > "$LOG_FILE"
 fi
 
 # Get arguments
@@ -19,14 +19,16 @@ RESULT="$5"
 # Escape tabs and newlines in each field
 escape_field() {
     local field="$1"
-    # Replace tabs with spaces, newlines with spaces
+    # Replace tabs, carriage returns and newlines with spaces
     field="${field//$'\t'/ }"
+    field="${field//$'\r'/ }"
     field="${field//$'\n'/ }"
-    # Prefix cells starting with =, +, -, @ with single quote (spreadsheet safety)
-    if [[ "$field" =~ ^[=+\-@] ]]; then
+    # Spreadsheet safety: prefix cells that could start a formula
+    # (=, +, -, @, even after leading spaces) with a single quote
+    if [[ "$field" =~ ^[[:space:]]*[=+@-] ]]; then
         field="'$field"
     fi
-    echo "$field"
+    printf '%s' "$field"
 }
 
 # Generate timestamp
@@ -40,6 +42,7 @@ EVIDENCE=$(escape_field "$EVIDENCE")
 RESULT=$(escape_field "$RESULT")
 
 # Append row
-echo -e "${TS}\t${PHASE}\t${DECISION}\t${WHY}\t${EVIDENCE}\t${RESULT}" >> "$LOG_FILE"
+# printf with %s writes each field literally (no backslash interpretation)
+printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$TS" "$PHASE" "$DECISION" "$WHY" "$EVIDENCE" "$RESULT" >> "$LOG_FILE"
 
 echo "Logged to $LOG_FILE"
