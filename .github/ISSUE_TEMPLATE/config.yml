@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/MayankSingh1/fstack/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Read the contributing guide
+    url: https://github.com/MayankSingh1/fstack/blob/main/CONTRIBUTING.md
+    about: How to propose and submit changes.
