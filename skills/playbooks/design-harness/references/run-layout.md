@@ -16,6 +16,7 @@ Roles communicate only through these files, so any role can start fresh, in a ne
     │       ├── screenshots/        # desktop.png, mobile.png, states
     │       └── artifact/           # optional snapshot, if not using git commits
     ├── scores.tsv                  # Evaluator appends one row per round
+    ├── checks.md                   # Generator's cumulative regression checks: every round's verify steps
     ├── decisions.tsv               # orchestrator logs each Phase 6 decision
     └── result.md                   # Phase 7
 ```
@@ -60,7 +61,7 @@ round	design_quality	originality	craft	functionality	weighted	rubric_verdict	res
 02	6	6	7	6	6.17	healthy	FAIL	REFINE
 ```
 
-`rubric_verdict` is the worst verdict across rubrics (`critical_fail` > `degraded` > `healthy`). `decision` is the Decision line (REFINE or PIVOT) from that round's contract. The Evaluator copies it in.
+`rubric_verdict` is the worst verdict across rubrics (`critical_fail` > `degraded` > `healthy`). `decision` is the Decision line (REFINE or PIVOT) from that round's contract. The Evaluator copies it in. When the round ends the run (thresholds passed, `max_rounds` or budget reached), the orchestrator changes it to `STOP`.
 
 ## `decisions.tsv`
 
