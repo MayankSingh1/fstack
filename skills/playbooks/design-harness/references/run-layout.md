@@ -46,7 +46,7 @@ Started: <YYYY-MM-DD>
 ## Limits
 - max_rounds: 8
 - budget: <optional: tokens or hours for the whole run; stop early and write result.md when reached>
-- plateau: < 0.3 weighted gain over 2 rounds → must PIVOT
+- plateau: < 0.3 weighted gain over 2 rounds while a criterion is below threshold → must PIVOT (not when only rubric p1s remain)
 - stop after plateau following a pivot
 ```
 

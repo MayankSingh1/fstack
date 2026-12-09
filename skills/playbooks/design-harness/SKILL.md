@@ -86,7 +86,8 @@ The Evaluator follows [roles/evaluator.md](references/roles/evaluator.md):
 | Condition | Action |
 |-----------|--------|
 | Any criterion below threshold, or any rubric `critical_fail` | Next round: back to Phase 3 |
-| Weighted total has not improved by ≥ 0.3 for 2 rounds, and still below threshold | Next contract must PIVOT, not refine |
+| Weighted total has not improved by ≥ 0.3 for 2 rounds, and a criterion score is still below its threshold | Next contract must PIVOT, not refine |
+| Every criterion meets its threshold, but a rubric is `critical_fail` | Next contract REFINEs, targeting only the p1 findings; the plateau rule doesn't apply |
 | All thresholds pass and no `critical_fail` | Stop: go to Phase 7 |
 | Plateau after a pivot, or `max_rounds` reached (default 8) | Stop: go to Phase 7, and report the gap |
 
