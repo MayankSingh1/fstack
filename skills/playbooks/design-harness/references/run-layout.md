@@ -45,6 +45,7 @@ Started: <YYYY-MM-DD>
 
 ## Limits
 - max_rounds: 8
+- budget: <optional: tokens or hours for the whole run; stop early and write result.md when reached>
 - plateau: < 0.3 weighted gain over 2 rounds → must PIVOT
 - stop after plateau following a pivot
 ```
@@ -75,6 +76,7 @@ ts	phase	decision	why	evidence	result
 ```markdown
 # Result: <slug>
 
+Status: DONE | STOPPED: <reason> (next action: <step>)
 Chosen round: NN (weighted X.XX, verdict healthy)
 Screenshots: rounds/NN/screenshots/desktop.png, mobile.png
 

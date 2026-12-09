@@ -102,6 +102,23 @@ Scores rise and then plateau, and the last round is not always the best. Pick th
 
 If the chosen round is not the latest, restore that round's artifact (git commit or copy) before handing off.
 
+## Budget, stopping early and resuming
+
+A run can be stopped before Phase 6 says so: by the user, by the budget in `config.md`, or by a session ending. Each Evaluator round is expensive (a full browser pass, typically 100–200k tokens), so set the budget up front.
+
+**Stopping early:** write `result.md` anyway, with the status `STOPPED: <reason>`, the best round so far, and the next action (for example "round 03 contract: fix focus ring p1"). Log the stop in `decisions.tsv`. Never leave a run with no record of why it stopped.
+
+**Resuming:** everything needed is in the run folder. Read `config.md`, `scores.tsv` and the latest `rounds/NN/`, then continue at the first missing step:
+
+| Latest round has | Continue at |
+|------------------|-------------|
+| No `contract.md` | Phase 3 |
+| A contract, but no Evaluator verdict appended | Phase 3, contract review |
+| An approved contract, but no `eval.md` | Phase 4, or Phase 5 if the artifact is already served |
+| An `eval.md` | Phase 6 |
+
+Remove `STOPPED` from `result.md` once the run resumes.
+
 ## Phase 8: Capture lessons and record
 
 1. Run `/reflect` on the run. Append 1–3 lessons to `.fstack/harness/lessons.md` covering what the Evaluator caught that the Generator kept missing, and any criteria wording that pushed outputs somewhere unwanted.
