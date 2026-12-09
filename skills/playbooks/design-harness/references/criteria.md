@@ -11,7 +11,7 @@ These are the four criteria from Anthropic's harness design article. Both the Ge
 
 Design quality and Originality are weighted higher because models already do Craft and Functionality reasonably well by default. The headroom is in the first two. Change the weights in `config.md` when the project needs it. For example, set Functionality to 2 for a dense internal tool.
 
-**Weighted total** = Σ(score × weight) / Σ(weight). A round passes only when **every** criterion meets its threshold. A high total doesn't make up for a failing criterion.
+**Weighted total** = Σ(score × weight) / Σ(weight). A round passes only when **every** criterion meets its threshold **and** no rubric is `critical_fail` (any p1 finding). A high total doesn't make up for a failing criterion, and passing scores don't make up for a p1.
 
 ## Score scale
 

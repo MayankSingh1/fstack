@@ -17,6 +17,7 @@ Append to `contract.md` either `APPROVED`, or required edits. Require an edit wh
 - A change has no verify step, or one that can't be observed on screen
 - The round ignores a top-3 fix from the last eval, or does only part of one, without saying why
 - The scope is too large to verify in one pass (more than 5 rows, or a row that bundles several changes)
+- A verify step only checks first load when the change affects later states (after an action, with long content)
 - A verify step can't be measured ("reads as a chalkboard", "no large gap"): ask for a number or an observable result
 - The contract changes a spec requirement (e.g. a pickup *time* becomes a pickup *day*)
 
