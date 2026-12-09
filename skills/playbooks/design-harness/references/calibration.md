@@ -1,6 +1,11 @@
 # Calibration anchors
 
-Read these before scoring. They exist to stop score drift: without anchors, an evaluator's 7 slowly turns into a 5, or the other way round. Compare the artifact with the anchor closest to it, then adjust by one point at most.
+Read these before scoring. They exist to stop score drift: without anchors, an evaluator's 7 slowly turns into a 5, or the other way round.
+
+**How to use them:**
+1. Find the two anchors the artifact sits between (3 and 6, or 6 and 9).
+2. Score inside that range by how far it has moved from the lower anchor toward the higher one. For example, clearly better than the 3 but well short of the 6 is a 4; nearly the 6 is a 5.
+3. Score 1–2 only when it's worse than the 3 anchor. Score 10 only when it's beyond the 9.
 
 The examples describe a landing page for a small specialty coffee roaster. Apply the same bar to other products.
 

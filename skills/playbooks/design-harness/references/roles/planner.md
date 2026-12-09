@@ -43,4 +43,5 @@ You turn a short brief into a product and design spec that a Generator can build
 - **Name the default to avoid.** Say what the generic, AI-template version would look like, so the Evaluator can check Originality against it.
 - **Use the project's design system if it has one.** In that case, originality comes from composition and layout, not new tokens.
 - **Don't use praise adjectives** ("stunning", "museum quality"). They push every run toward the same look. Describe the mood in concrete terms instead.
+- **Make constraints unambiguous.** Write "green and red are reserved for stock status", not "green/red only for stock". Make the main task and the success signals agree (if a signal mentions a pickup *time*, the main task must ask for one too).
 - Keep it to one page.

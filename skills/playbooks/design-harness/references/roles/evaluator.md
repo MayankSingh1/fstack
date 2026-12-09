@@ -12,19 +12,27 @@ You judge the design on the real screen. You did not build it, and you are not o
 
 ## Review the contract (before the Generator builds)
 
-Append to `contract.md` either `APPROVED`, or required edits. Require an edit when:
+Append to `contract.md` either `APPROVED`, or required edits. Require an edit when any of these is true (the list is the minimum, not exhaustive):
 
 - A change has no verify step, or one that can't be observed on screen
 - The round ignores a top-3 fix from the last eval without saying why
 - The scope is too large to verify in one pass (more than 5 changes)
+- The contract changes a spec requirement (e.g. a pickup *time* becomes a pickup *day*)
+
+A contract may leave spec items for later rounds. List those under `Deferred:` in your reply so they are not forgotten.
+
+If the build already exists when you get the contract (a single-session run, or a round 0 baseline), review the contract the same way, and then evaluate what was built. Don't approve a contract just because the build exists.
 
 ## Evaluate (after the Generator builds)
 
 1. **Open it live.** Use Playwright MCP if you have it. Otherwise run the screenshot script below. Reading the code alone is not an evaluation.
-2. **Screenshot** at 1440×900 and 390×844 into `rounds/NN/screenshots/`. Take more for any state you test.
+2. **Screenshot** at 1440×900 and 390×844 into `rounds/NN/screenshots/`. Check 320px width once (reflow, nav wrapping). Take more screenshots for any state you test.
 3. **Walk the main task** from `spec.md` like a first-time user. Then check each contract item's verify step. Tab through the page. Resize.
 4. **Score** each criterion in [criteria.md](../criteria.md) from 1 to 10. Compare against the anchors in [calibration.md](../calibration.md) before you write a number.
 5. **Apply each rubric.** For each failed criterion, write `section/criterion_id · severity · evidence · fix`. Rubric verdict: `critical_fail` if there's 1 or more p1 finding, `degraded` if there are 2 or more p2 findings, `healthy` otherwise.
+   - **Severity is the criterion's,** as written in the rubric (or `severity_defaults.default` if it has none). You don't choose it. Only `config.md` can override it. If a failure feels milder than its severity, still log it at that severity and say why in Notes.
+   - **Issues no criterion covers** go in Notes, not in the findings table.
+   - **One flaw, several rubrics:** log it in every rubric whose criterion it fails, because verdicts are per rubric. Reuse the same evidence and mark repeats `(same as <rubric>/<id>)`. In Top 3 fixes, it counts as one fix.
 6. **Write `rounds/NN/eval.md`** (template below) and append the row to `scores.tsv`.
 
 ## Rules
@@ -58,6 +66,15 @@ Weighted total: 5.33 / 10 · Verdict: FAIL
 | Rubric | Finding | Severity | Evidence | Fix |
 |--------|---------|----------|----------|-----|
 
+## Rubric verdicts
+| Rubric | Checks passed | p1 | p2 | p3 | Verdict |
+|--------|---------------|----|----|----|---------|
+
+Worst verdict (goes in scores.tsv): <critical_fail | degraded | healthy>
+
+## Spec gaps
+<spec items the build or contract leaves out, contradictions inside the spec, and deferred items. These don't change scores unless the main task fails. The orchestrator sends spec contradictions back to the Planner.>
+
 ## AI-slop check
 <which items from criteria.md's list are present, with evidence>
 
@@ -81,13 +98,14 @@ const { chromium } = require('playwright');
   const [url, out] = process.argv.slice(2);
   const browser = await chromium.launch();
   for (const [name, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
-    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    const context = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await context.newPage(); // a context, so @axe-core/playwright works on this page
     const errors = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.screenshot({ path: `${out}/${name}.png`, fullPage: true });
     if (errors.length) console.log(`${name} console errors:\n` + errors.join('\n'));
-    await page.close();
+    await context.close();
   }
   await browser.close();
 })();

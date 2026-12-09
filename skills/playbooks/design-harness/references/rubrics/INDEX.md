@@ -2,7 +2,7 @@
 
 The Evaluator applies these rubrics in Phase 5 of the Design Harness and in `/design-eval`. Each one keeps its machine-readable criteria in YAML frontmatter and its explanations in the body.
 
-| Rubric | Use when | Default severity |
+| Rubric | Use when | Fallback severity (`severity_defaults`) |
 |--------|----------|------------------|
 | [design-quality](design-quality.md) | Always: the four harness criteria as checks | p2 |
 | [heuristic-evaluation](heuristic-evaluation.md) | Any interactive UI | p2 |
@@ -38,7 +38,9 @@ sections:
 ---
 ```
 
-**Severity:**
+**Severity** belongs to each criterion. The Evaluator doesn't choose it, and only `config.md` overrides it. The fallback column above applies only to criteria that don't set their own severity.
+
+**Levels:**
 - **p1** blocks the round.
 - **p2** is a real problem; two or more mark the rubric `degraded`.
 - **p3** is polish.
