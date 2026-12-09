@@ -2,7 +2,7 @@
   "name": "fstack",
   "displayName": "fstack (flash stack)",
   "description": "Agent skills for product designers, UX designers, UI designers and frontend developers. Covers research, design, frontend build, review, PRs, and shipping. Modeled on pstack by Lauren Tan (@poteto).",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": "fstack contributors",
   "license": "MIT",
   "repository": "https://github.com/MayankSingh1/fstack",
@@ -77,7 +77,8 @@
         "skills/playbooks/orchestrate/SKILL.md",
         "skills/playbooks/autopilot-full/SKILL.md",
         "skills/playbooks/autopilot-stack/SKILL.md",
-        "skills/playbooks/authoring-a-skill/SKILL.md"
+        "skills/playbooks/authoring-a-skill/SKILL.md",
+        "skills/playbooks/design-harness/SKILL.md"
       ]
     },
     "principles": [
@@ -94,6 +95,7 @@
       "skills/helpers/why-this-design/SKILL.md",
       "skills/helpers/teach/SKILL.md",
       "skills/helpers/critique/SKILL.md",
+      "skills/helpers/design-eval/SKILL.md",
       "skills/helpers/a11y/SKILL.md",
       "skills/helpers/unslop/SKILL.md",
       "skills/helpers/setup-fstack/SKILL.md",

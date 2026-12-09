@@ -94,6 +94,7 @@ Match the user's request to the most appropriate playbook:
 | Request Pattern | Playbook |
 |-----------------|----------|
 | Improve metric X until target | **Hillclimb** |
+| Iterate a design until it's great, generator/evaluator loop, design harness, "make this world-class" | **Design Harness** |
 | Memory leak, CPU spin, frozen UI | **Runtime Forensics** |
 | Analyze this trace/profile | **Trace Forensics** |
 | Finish without me, autonomous | **Autonomous Run** |
@@ -144,6 +145,7 @@ If no role file exists, use the current model for all work.
 | Historical rationale needed | `/why-this-design` |
 | Teaching/explanation requested | `/teach` |
 | Multi-perspective feedback | `/critique` |
+| Honest score of a live page, before/after comparison, rubric check | `/design-eval` |
 | UX laws, psychology behind a design, "why does this feel hard", too many options, touch targets, slow-feeling UI, dark patterns | `/ux-laws` |
 | How will this feel, emotional design, halo effect, mood, attachment, flow, anthropomorphism, uncanny valley, idle use | `/ux-psychology` |
 | Accessibility check | `/a11y` |

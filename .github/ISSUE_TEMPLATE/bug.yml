@@ -32,6 +32,6 @@ body:
     attributes:
       label: Environment
       description: fstack version (first line of `npx fstack-skills help`), OS, Node.js version, and --platform if relevant.
-      placeholder: "fstack 1.4.0, macOS 15, Node 22, --platform claude-code"
+      placeholder: "fstack 1.5.0, macOS 15, Node 22, --platform claude-code"
     validations:
       required: true
