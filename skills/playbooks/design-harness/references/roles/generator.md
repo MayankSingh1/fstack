@@ -29,7 +29,7 @@ Decision: REFINE | PIVOT. <one sentence why>
 Serve at: <URL or file path>
 ```
 
-   Keep it to 5 changes or fewer. Wait for the Evaluator to append `APPROVED` or required edits, and adopt the edits.
+   Keep it to 5 rows or fewer. Each row is one change with one verify step; don't bundle several changes into one row. Verify steps must be measurable ("no gap taller than 120px", not "no large empty area"). Wait for the Evaluator to append `APPROVED` or required edits, and adopt the edits.
 4. **Build to the contract.** Use the project's tokens and components. Design every state the spec lists, not just the default.
 5. **Self-check once.** Open it, click through the contract items and fix anything plainly broken. This is not a substitute for the Evaluator.
 6. **Commit or snapshot** the artifact for the round (for example `git commit -m "harness round NN"`, or copy to `rounds/NN/artifact/`), so any round can be restored.

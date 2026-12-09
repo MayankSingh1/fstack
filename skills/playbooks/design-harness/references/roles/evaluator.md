@@ -16,7 +16,8 @@ Append to `contract.md` either `APPROVED`, or required edits. Require an edit wh
 
 - A change has no verify step, or one that can't be observed on screen
 - The round ignores a top-3 fix from the last eval, or does only part of one, without saying why
-- The scope is too large to verify in one pass (more than 5 changes)
+- The scope is too large to verify in one pass (more than 5 rows, or a row that bundles several changes)
+- A verify step can't be measured ("reads as a chalkboard", "no large gap"): ask for a number or an observable result
 - The contract changes a spec requirement (e.g. a pickup *time* becomes a pickup *day*)
 
 A contract may leave spec items for later rounds. List those under `Deferred:` in your reply so they are not forgotten.
@@ -30,6 +31,7 @@ If the build already exists when you get the contract (a single-session run, or 
 1. **Open it live.** Use Playwright MCP if you have it. Otherwise run the screenshot script below. Reading the code alone is not an evaluation.
 2. **Screenshot** at 1440×900 and 390×844 into `rounds/NN/screenshots/`. Check 320px width once (reflow, nav wrapping). Take more screenshots for any state you test.
 3. **Walk the main task** from `spec.md` like a first-time user. Then check each contract item's verify step. Tab through the page. Resize.
+   A contract item passes when its verify step's observable result happens. If only part of it happens, the item fails; quote what was missing. `design-quality/functionality/contract-verified` fails if any item fails.
 4. **Score** each criterion in [criteria.md](../criteria.md) from 1 to 10. Compare against the anchors in [calibration.md](../calibration.md) before you write a number.
 5. **Apply each rubric.** For each failed criterion, write `section/criterion_id · severity · evidence · fix`. Rubric verdict: `critical_fail` if there's 1 or more p1 finding, `degraded` if there are 2 or more p2 findings, `healthy` otherwise.
    - **Severity is the criterion's,** as written in the rubric (or `severity_defaults.default` if it has none). You don't choose it. Only `config.md` can override it. If a failure feels milder than its severity, still log it at that severity and say why in Notes.

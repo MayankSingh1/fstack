@@ -117,7 +117,9 @@ A run can be stopped before Phase 6 says so: by the user, by the budget in `conf
 | An approved contract, but no `eval.md` | Phase 4, or Phase 5 if the artifact is already served |
 | An `eval.md` | Phase 6 |
 
-Remove `STOPPED` from `result.md` once the run resumes.
+In a single-session run the artifact may already be built when the contract is reviewed. The Evaluator then reviews the contract and evaluates the build in the same pass (see the Evaluator role).
+
+When resuming, first check that the stop was recorded: `result.md` with `STOPPED`, and the stop in `decisions.tsv`. If not, write both before continuing. Remove `STOPPED` from `result.md` once the run resumes.
 
 ## Phase 8: Capture lessons and record
 
