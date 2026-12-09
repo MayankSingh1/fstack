@@ -56,10 +56,16 @@ Follow [the Evaluator role](../../playbooks/design-harness/references/roles/eval
 
 ### 4. Write the report
 
-Save the report to `.fstack/harness/evals/<YYYY-MM-DD>-<slug>.md`, using the Evaluator's `eval.md` template, and put the screenshots next to it. In chat, give:
+Save the report to `.fstack/harness/evals/<YYYY-MM-DD>-<slug>.md`, with screenshots in a folder of the same name next to it. Use the Evaluator's `eval.md` template, adapted for a one-off evaluation:
+
+- Title it `Evaluation: <target>`, not `Round NN`.
+- Don't write to `scores.tsv`; there is no run.
+- Mark `design-quality/functionality/contract-verified` as n/a; there is no contract.
+
+**Verdict:** FAIL if any criterion is below its threshold, or if any rubric is `critical_fail`. Name both kinds of reason in the verdict line. In chat, give:
 
 ```markdown
-**<target>**: weighted 5.3/10 · FAIL (Originality 4 < 7, Functionality 5 < 7)
+**<target>**: weighted 5.3/10 · FAIL (Originality 4 < 7, Functionality 5 < 7; heuristic-evaluation critical_fail)
 
 | Criterion | Score | Evidence |
 |-----------|-------|----------|
