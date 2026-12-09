@@ -48,7 +48,7 @@ All files live under one run folder. See [run-layout.md](references/run-layout.m
 
 ## Phase 2: Calibrate the Evaluator
 
-1. Pick rubrics. Always include [design-quality](references/rubrics/design-quality.md). Add the others from [the rubric index](references/rubrics/INDEX.md) that fit the artifact.
+1. Pick rubrics. Always include [design-quality](references/rubrics/design-quality.md), plus `accessibility-wcag-aa` and `heuristic-evaluation` for any interactive UI. Add the others from [the rubric index](references/rubrics/INDEX.md) that fit the artifact.
 2. **Team overrides win:** if the project has `docs/rubrics/<name>.md`, use it in place of the bundled rubric with the same name.
 3. Set weights and thresholds in `config.md`. Defaults are in [criteria.md](references/criteria.md): Design quality ×2, Originality ×2, Craft ×1, Functionality ×1. Each must reach 7/10, with no `critical_fail` rubric.
 4. Load the few-shot anchors in [calibration.md](references/calibration.md) into the Evaluator's prompt.

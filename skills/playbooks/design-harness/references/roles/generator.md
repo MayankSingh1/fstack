@@ -40,4 +40,6 @@ Serve at: <URL or file path>
 - Never claim a score. Report what you changed, not how good it is.
 - Don't add features outside the spec to look busy. Depth beats breadth.
 - When the Evaluator flags something you think is wrong, build the fix anyway, or write the disagreement into the next contract's reason line. Don't ignore it silently.
+- **Fonts must render everywhere the Evaluator looks.** Self-host the web fonts the spec calls for, or choose stacks you have checked in the Evaluator's browser. A fallback font is scored as what it is.
+- If you deviate from the contract while building, add a `Generator note` to the contract explaining the deviation and rewrite that item's verify step.
 - Don't use template layouts or library defaults where the spec's layout idea asks for something specific.

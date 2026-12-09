@@ -1,5 +1,25 @@
 # fstack Changelog
 
+## 2026-12-09 · v1.5.0: Design Harness
+
+**Playbooks:** authoring-a-skill, design-harness (dogfood run)
+
+### Summary
+Added the **Design Harness** playbook and the `/design-eval` helper. In the playbook, a Planner writes the spec, a Generator builds the UI, and a separate, skeptical Evaluator opens it in a real browser. The Evaluator scores Design quality, Originality, Craft and Functionality from 1 to 10 with evidence, applies YAML rubrics, and sends a critique back. The loop runs until every threshold passes, the scores plateau, or the round limit is reached. Roles hand off through files in `.fstack/harness/<run>/`, so each role can start from a fresh context. Based on Anthropic's *Harness design for long-running application development*. The rubric schema and lessons layer are adapted from Bill Guo's harness-designing-plugin (MIT). The 8 rubrics are written for fstack. 73 skills in total.
+
+### Files changed
+- `skills/playbooks/design-harness/` (SKILL.md, roles/, criteria, calibration, run-layout, rubrics/)
+- `skills/helpers/design-eval/SKILL.md`
+- `skill.json`, `package.json`, `README.md`, `skills/flash-mode/SKILL.md`, `skills/helpers/flash-help/SKILL.md`
+
+### Evidence
+- `bash validate.sh`: all checks passed (73 skills). All 8 rubrics parse as YAML and match the schema.
+- `node bin/fstack.js init --path <tmp>`: all 13 new reference files installed. Site build: 77 pages, including both new skills.
+- Dogfood run (a bakery one-pager), with a fresh Evaluator subagent each round and Playwright, axe and screenshots at 1440, 390 and 320:
+  - Round 1 scored 4.83 (FAIL, `critical_fail`: contrast and mixed type systems).
+  - Round 2 scored 6.17 (FAIL, `critical_fail`: focus-ring contrast).
+  - Neither round was softened. Both Evaluators reported 18 places where the instructions were unclear. Those were fixed in the role files, calibration and rubrics: severity ownership, spec-contradiction checks, contract deviations, the 320px check, anchor interpolation, an axe-safe screenshot script, and scoring fonts as rendered.
+
 ## 2026-12-07 · v1.4.0: UX psychology skills and automatic releases
 
 **Playbooks:** authoring-a-skill, shipping

@@ -40,6 +40,7 @@ Started: <YYYY-MM-DD>
 ## Rubrics
 - design-quality (bundled)
 - accessibility-wcag-aa (bundled)
+- heuristic-evaluation (bundled)
 - <name> (docs/rubrics/<name>.md: team override)
 
 ## Limits
@@ -58,7 +59,7 @@ round	design_quality	originality	craft	functionality	weighted	rubric_verdict	res
 02	6	6	7	6	6.17	healthy	FAIL	REFINE
 ```
 
-`rubric_verdict` is the worst verdict across rubrics (`critical_fail` > `degraded` > `healthy`). `decision` is the Generator's choice for that round.
+`rubric_verdict` is the worst verdict across rubrics (`critical_fail` > `degraded` > `healthy`). `decision` is the Decision line (REFINE or PIVOT) from that round's contract. The Evaluator copies it in.
 
 ## `decisions.tsv`
 

@@ -15,11 +15,13 @@ You judge the design on the real screen. You did not build it, and you are not o
 Append to `contract.md` either `APPROVED`, or required edits. Require an edit when any of these is true (the list is the minimum, not exhaustive):
 
 - A change has no verify step, or one that can't be observed on screen
-- The round ignores a top-3 fix from the last eval without saying why
+- The round ignores a top-3 fix from the last eval, or does only part of one, without saying why
 - The scope is too large to verify in one pass (more than 5 changes)
 - The contract changes a spec requirement (e.g. a pickup *time* becomes a pickup *day*)
 
 A contract may leave spec items for later rounds. List those under `Deferred:` in your reply so they are not forgotten.
+
+If the Generator added a deviation note after building, check that item against the note when the note fits the spec, and require the verify column to be rewritten to match. If the note contradicts the spec, that's a required edit and the item fails its original verify step.
 
 If the build already exists when you get the contract (a single-session run, or a round 0 baseline), review the contract the same way, and then evaluate what was built. Don't approve a contract just because the build exists.
 
@@ -33,7 +35,7 @@ If the build already exists when you get the contract (a single-session run, or 
    - **Severity is the criterion's,** as written in the rubric (or `severity_defaults.default` if it has none). You don't choose it. Only `config.md` can override it. If a failure feels milder than its severity, still log it at that severity and say why in Notes.
    - **Issues no criterion covers** go in Notes, not in the findings table.
    - **One flaw, several rubrics:** log it in every rubric whose criterion it fails, because verdicts are per rubric. Reuse the same evidence and mark repeats `(same as <rubric>/<id>)`. In Top 3 fixes, it counts as one fix.
-6. **Write `rounds/NN/eval.md`** (template below) and append the row to `scores.tsv`.
+6. **Write `rounds/NN/eval.md`** (template below) and append the row to `scores.tsv`. In the `decision` column, copy the Decision line (REFINE or PIVOT) from this round's contract.
 
 ## Rules
 
@@ -42,6 +44,7 @@ If the build already exists when you get the contract (a single-session run, or 
 - **Default to skeptical.** A 7 means good work a senior designer would ship. Most first rounds score 4–6.
 - **Functional before visual.** A broken main task caps Functionality at 3, however good it looks.
 - **Display-only is not done.** If a control looks interactive but does nothing, it's a p1 finding.
+- **Score what renders** on your screen, not what the CSS intended. If a font falls back, judge the fallback and name it as evidence.
 - **Judge against the spec,** not against your own taste. Originality is measured against the "Must avoid" line in the spec.
 - **Don't fix anything yourself.** Write the fix; the Generator builds it.
 
@@ -67,8 +70,10 @@ Weighted total: 5.33 / 10 · Verdict: FAIL
 |--------|---------|----------|----------|-----|
 
 ## Rubric verdicts
-| Rubric | Checks passed | p1 | p2 | p3 | Verdict |
+| Rubric | Checks passed (of applicable) | p1 | p2 | p3 | Verdict |
 |--------|---------------|----|----|----|---------|
+
+Criteria that don't apply (e.g. no async content) are listed as n/a and not counted.
 
 Worst verdict (goes in scores.tsv): <critical_fail | degraded | healthy>
 
