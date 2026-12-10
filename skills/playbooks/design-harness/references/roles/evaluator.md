@@ -31,7 +31,7 @@ If the build already exists when you get the contract (a single-session run, or 
 
 1. **Open it live.** Use Playwright MCP if you have it. Otherwise run the screenshot script below. Reading the code alone is not an evaluation.
 2. **Screenshot** at 1440×900 and 390×844 into `rounds/NN/screenshots/`. Check 320px width once (reflow, nav wrapping). Take more screenshots for any state you test.
-3. **Probe content from round 01:** fill every list and field with short, typical and maximum-length content (from the spec's content bounds) at 320, 390 and 1440. Problems found late cost rounds.
+3. **Probe content from round 01:** fill every list and field with short, typical and maximum-length content (from the spec's content bounds) at 320, 390 and 1440, and at every breakpoint the CSS defines. At the typical length, use wide letters ("Mohammed Wahbah" rather than "Jo Li"): narrow text can fit by a few pixels and hide the break. Problems found late cost rounds.
 4. **Walk the main task** from `spec.md` like a first-time user. Then check each contract item's verify step. Tab through the page. Resize.
    A contract item passes when its verify step's observable result happens. If only part of it happens, the item fails; quote what was missing. `design-quality/functionality/contract-verified` fails if any item fails.
 5. **Score** each criterion in [criteria.md](../criteria.md) from 1 to 10. Compare against the anchors in [calibration.md](../calibration.md) before you write a number.
