@@ -1,5 +1,35 @@
 # fstack Changelog
 
+## 2026-12-09 · v1.5.0: Design Harness
+
+**Playbooks:** authoring-a-skill, design-harness (dogfood run)
+
+### Summary
+Added the **Design Harness** playbook and the `/design-eval` helper. In the playbook, a Planner writes the spec, a Generator builds the UI, and a separate, skeptical Evaluator opens it in a real browser. The Evaluator scores Design quality, Originality, Craft and Functionality from 1 to 10 with evidence, applies YAML rubrics, and sends a critique back. The loop runs until every threshold passes, the scores plateau, or the round limit is reached. Roles hand off through files in `.fstack/harness/<run>/`, so each role can start from a fresh context. Based on Anthropic's *Harness design for long-running application development*. The rubric schema and lessons layer are adapted from Bill Guo's harness-designing-plugin (MIT). The 8 rubrics are written for fstack. 73 skills in total.
+
+### Files changed
+- `skills/playbooks/design-harness/` (SKILL.md, roles/, criteria, calibration, run-layout, rubrics/)
+- `skills/helpers/design-eval/SKILL.md`
+- `skill.json`, `package.json`, `README.md`, `skills/flash-mode/SKILL.md`, `skills/helpers/flash-help/SKILL.md`
+
+### Evidence
+- `bash validate.sh`: all checks passed (73 skills). All 8 rubrics parse as YAML and match the schema.
+- `node bin/fstack.js init --path <tmp>`: all 13 new reference files installed. Site build: 77 pages, including both new skills.
+- **Dogfood run** (bakery one-pager, 8 rounds; a fresh Evaluator subagent each round, using Playwright, axe and screenshots at 320–1440):
+  - Weighted scores by round: 4.83 → 6.17 → 7.00 → 7.17 → 7.17 → 7.00 → 7.00 → 7.00.
+  - No round passed outright. From round 3, Design quality, Originality and Functionality held at 7–8. Each round had one p1 rubric finding.
+  - Rounds 4 and 6 failed on regressions. So in round 7 the Generator ran a cumulative `checks.md` suite. It caught exactly round 6's two findings before the fix, and passed 30/30 after.
+  - Round 7 then failed on a flaw that had been in the code since round 4 but had never been measured: the desktop bag splits customer names. So the spec now states content bounds, and the Evaluator probes typical and maximum-length content from round 1.
+  - Round 8 fixed that at 1440, but the Evaluator's wide 15-character name ("Mohammed Wahbah") still split at 320 and 900. The Generator had probed with narrow names. So both roles now probe with wide text at every CSS breakpoint, and a new check must fail on the previous build before it counts.
+- **`/design-eval` consistency:** run independently on round 3, it scored within 1 point of the loop's Evaluator on every criterion, and both named the same blocking bug.
+- **Instruction fixes:** the Evaluators reported ~35 unclear points, and the instructions were fixed for each. Main fixes:
+  - stop and resume rules, with a budget;
+  - one change per contract row, with measurable verify steps that cover affected states;
+  - severity is owned by the rubric;
+  - the plateau rule applies only while a criterion is below threshold;
+  - the rubric set is fixed in Phase 2;
+  - a measurable definition of broken wrapping.
+
 ## 2026-12-07 · v1.4.0: UX psychology skills and automatic releases
 
 **Playbooks:** authoring-a-skill, shipping

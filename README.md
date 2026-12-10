@@ -31,13 +31,13 @@ Covers the flow from research and design through frontend build, review, raising
 
 ## What is fstack?
 
-fstack is a collection of **71 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
+fstack is a collection of **73 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
 
 | Feature | Description |
 |---------|-------------|
 | **Sticky Router** | One command (`/flash-mode`) that understands your intent and picks the right workflow |
-| **35 Playbooks** | Step-by-step workflows for design, frontend, shipping, and session management |
-| **28 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
+| **36 Playbooks** | Step-by-step workflows for design, frontend, shipping, and session management |
+| **29 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
 | **7 Principles** | Guardrails that keep your work consistent and high-quality |
 
 ### Who is this for?
@@ -207,13 +207,13 @@ After `/flash-mode` is invoked:
 
 ## Skills Reference
 
-fstack includes **71 skills** organized into four categories:
+fstack includes **73 skills** organized into four categories:
 
 | Category | Count | Description |
 |----------|-------|-------------|
 | [Flash Mode](#flash-mode-router) | 1 | The main router |
-| [Playbooks](#playbooks) | 35 | Multi-step workflows |
-| [Helpers](#helpers) | 28 | Quick-access tools |
+| [Playbooks](#playbooks) | 36 | Multi-step workflows |
+| [Helpers](#helpers) | 29 | Quick-access tools |
 | [Principles](#principles) | 7 | Automatic guardrails |
 
 ---
@@ -320,6 +320,7 @@ Workflows for complex multi-step or autonomous work.
 | Autopilot Full | "land these PRs" | Queue of independent PRs to merge — processes in order |
 | Autopilot Stack | "land as stack" | Queue as linear reviewed stack — maintains dependencies |
 | Authoring a Skill | "write a skill" | Create or edit SKILL.md files — follows skill authoring conventions |
+| Design Harness | "iterate until it's great", "design harness" | Planner writes the spec, Generator builds, a separate skeptical Evaluator scores it on the live screen (Design quality, Originality, Craft, Functionality + YAML rubrics) and sends critique back until it passes or plateaus |
 
 ---
 
@@ -345,6 +346,7 @@ Tools for feedback and quality checks.
 | Skill | Command | Description |
 |-------|---------|-------------|
 | Critique | `/critique` | Multi-reviewer feedback with categories: act on / consider / noted / dismissed |
+| Design Eval | `/design-eval` | Evidence-backed 1–10 score of a live page on four design criteria, plus rubric findings and the top 3 fixes |
 | A11y | `/a11y` | Quick accessibility check — keyboard, focus, contrast, ARIA |
 | Unslop | `/unslop` | Remove AI-generated fluff from text — makes copy crisp and direct |
 | Blast Radius | `/blast-radius` | What could this change break — identifies dependencies and risks |
@@ -478,6 +480,8 @@ Model: claude-opus
 /flash-mode create tokens for our color system
 /flash-mode write the error messages for this form
 /flash-mode mock up both layouts so we can decide
+/flash-mode design harness: a landing page for a neighborhood bakery, iterate until it's great
+/design-eval http://localhost:3000 — how good is this, honestly?
 ```
 
 ### Frontend Work
@@ -515,6 +519,7 @@ Model: claude-opus
 /why-this-design why is the button 48px tall?
 /teach explain the state management approach
 /critique review this design for usability issues
+/design-eval http://localhost:3000 --rubrics typography,accessibility-wcag-aa
 /a11y check this form for accessibility
 /unslop clean up this PR description
 /flash-help what skill should I use for X?
@@ -550,7 +555,7 @@ fstack/
     │   ├── smallest-change/
     │   ├── states-are-design/
     │   └── design-system-consistency/
-    ├── playbooks/                      # 35 playbook skills
+    ├── playbooks/                      # 36 playbook skills
     │   ├── investigation/
     │   ├── prototype/
     │   ├── design/
@@ -588,13 +593,15 @@ fstack/
     │   ├── orchestrate/
     │   ├── autopilot-full/
     │   ├── autopilot-stack/
-    │   └── authoring-a-skill/
-    └── helpers/                        # 28 helper skills
+    │   ├── authoring-a-skill/
+    │   └── design-harness/             # roles/, criteria, calibration, rubrics/
+    └── helpers/                        # 29 helper skills
         ├── how-ui/
         ├── why-this-design/
         ├── teach/
         ├── recall/
         ├── critique/
+        ├── design-eval/
         ├── a11y/
         ├── unslop/
         ├── blast-radius/
@@ -711,7 +718,7 @@ These skills are fstack originals for design/frontend work:
 | Aspect | pstack | fstack |
 |--------|--------|--------|
 | Focus | Full engineering workflow | Design + frontend focus |
-| Skills | 30+ skills | 71 skills |
+| Skills | 30+ skills | 73 skills |
 | Router | `/poteto-mode` | `/flash-mode` |
 | Review | `/interrogate` | `/critique` |
 | Investigation | `/how`, `/why` | `/how-ui`, `/why-this-design` |
@@ -752,3 +759,4 @@ Releases and changelog notes: [GitHub Releases](https://github.com/MayankSingh1/
 - Article: [A deep dive into pstack](https://flaviocopes.com/pstack/) by Flavio Copes
 - UX laws content (`/ux-laws`) is a summary of, and fully credited to, [Laws of UX](https://lawsofux.com) by **Jon Yablonski** — *Laws of UX: Using Psychology to Design Better Products & Services* (O'Reilly Media, 2020). Get the book for the full treatment.
 - UX psychology content (`/ux-psychology` and the First Impression Audit, Emotional Moments, Conversational Agent Design and Long-Term Experience playbooks) summarizes and applies, in our own words, **Phil Turner** — *A Psychology of User Experience: Involvement, Affect and Aesthetics* (Springer, 2017). Original researchers are credited in each concept file. Read the book for the full arguments.
+- Design Harness (`design-harness` playbook and `/design-eval`) is based on Anthropic's [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) (Prithvi Rajasekaran, 2026). Its rubric schema and lessons layer are adapted from **Bill Guo**'s [harness-designing-plugin](https://github.com/BilLogic/harness-designing-plugin) (MIT); the rubric criteria are written for fstack.
