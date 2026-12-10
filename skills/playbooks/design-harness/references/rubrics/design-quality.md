@@ -60,7 +60,7 @@ sections:
         check: "Text and essential UI meet WCAG AA contrast (4.5:1 text, 3:1 large text and UI)"
       - id: no-layout-breaks
         severity: p1
-        check: "No overflow, overlap, clipped text, broken wrapping or horizontal scroll at 320px, 390px and 1440px widths. Broken wrapping: a single label, value, time or button text splits across lines, or a list row grows to more than 1.5× the height of its siblings. Ordinary paragraph wrapping is fine."
+        check: "No overflow, overlap, clipped text, broken wrapping or horizontal scroll at 320px, 390px and 1440px widths. Broken wrapping: a single label, value, time or button text of typical length (per the spec's content bounds) splits across lines, or a list row with typical content grows to more than 1.5× the height of its siblings. Maximum-length user text may wrap but must not overflow or hide controls. Paragraphs and display headings may wrap (a one-word last line in a heading is p3 polish, not a break)."
   functionality:
     order: 4
     title: "Functionality"

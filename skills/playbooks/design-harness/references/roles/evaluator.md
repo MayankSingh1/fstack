@@ -31,14 +31,15 @@ If the build already exists when you get the contract (a single-session run, or 
 
 1. **Open it live.** Use Playwright MCP if you have it. Otherwise run the screenshot script below. Reading the code alone is not an evaluation.
 2. **Screenshot** at 1440×900 and 390×844 into `rounds/NN/screenshots/`. Check 320px width once (reflow, nav wrapping). Take more screenshots for any state you test.
-3. **Walk the main task** from `spec.md` like a first-time user. Then check each contract item's verify step. Tab through the page. Resize.
+3. **Probe content from round 01:** fill every list and field with short, typical and maximum-length content (from the spec's content bounds) at 320, 390 and 1440. Problems found late cost rounds.
+4. **Walk the main task** from `spec.md` like a first-time user. Then check each contract item's verify step. Tab through the page. Resize.
    A contract item passes when its verify step's observable result happens. If only part of it happens, the item fails; quote what was missing. `design-quality/functionality/contract-verified` fails if any item fails.
-4. **Score** each criterion in [criteria.md](../criteria.md) from 1 to 10. Compare against the anchors in [calibration.md](../calibration.md) before you write a number.
-5. **Apply each rubric.** For each failed criterion, write `section/criterion_id · severity · evidence · fix`. Rubric verdict: `critical_fail` if there's 1 or more p1 finding, `degraded` if there are 2 or more p2 findings, `healthy` otherwise.
+5. **Score** each criterion in [criteria.md](../criteria.md) from 1 to 10. Compare against the anchors in [calibration.md](../calibration.md) before you write a number.
+6. **Apply each rubric.** For each failed criterion, write `section/criterion_id · severity · evidence · fix`. Rubric verdict: `critical_fail` if there's 1 or more p1 finding, `degraded` if there are 2 or more p2 findings, `healthy` otherwise.
    - **Severity is the criterion's,** as written in the rubric (or `severity_defaults.default` if it has none). You don't choose it. Only `config.md` can override it. If a failure feels milder than its severity, still log it at that severity and say why in Notes.
    - **Issues no criterion covers** go in Notes, not in the findings table.
    - **One flaw, several rubrics:** log it in every rubric whose criterion it fails, because verdicts are per rubric. Reuse the same evidence and mark repeats `(same as <rubric>/<id>)`. In Top 3 fixes, it counts as one fix.
-6. **Write `rounds/NN/eval.md`** (template below) and append the row to `scores.tsv`. In the `decision` column, copy the Decision line (REFINE or PIVOT) from this round's contract.
+7. **Write `rounds/NN/eval.md`** (template below) and append the row to `scores.tsv`. In the `decision` column, copy the Decision line (REFINE or PIVOT) from this round's contract.
 
 ## Rules
 

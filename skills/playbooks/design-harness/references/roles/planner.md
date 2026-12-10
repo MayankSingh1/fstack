@@ -22,6 +22,7 @@ You turn a short brief into a product and design spec that a Generator can build
 ## Scope
 - Screens or sections: <list, in order of importance>
 - States per screen: default, empty, loading, error, success (say which apply)
+- Content bounds: typical and maximum length of user-entered and listed text (e.g. names: typically 15, up to 40 characters)
 - Out of scope: <explicit>
 
 ## Visual direction

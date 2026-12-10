@@ -15,11 +15,11 @@ Added the **Design Harness** playbook and the `/design-eval` helper. In the play
 ### Evidence
 - `bash validate.sh`: all checks passed (73 skills). All 8 rubrics parse as YAML and match the schema.
 - `node bin/fstack.js init --path <tmp>`: all 13 new reference files installed. Site build: 77 pages, including both new skills.
-- **Dogfood run** (bakery one-pager, 6 rounds; a fresh Evaluator subagent each round, using Playwright, axe and screenshots at 1440, 390 and 320):
-  - Weighted scores by round: 4.83 → 6.17 → 7.00 → 7.17 → 7.17 → 7.00.
-  - From round 4, every criterion met its threshold. No round passed outright, because each still had one p1 rubric finding.
-  - It stopped at `max_rounds`, as the rules require. Round 05 is the chosen round.
-  - Three rounds failed on regressions their self-check didn't cover. As a result, the Generator now keeps a cumulative `checks.md` regression suite.
+- **Dogfood run** (bakery one-pager, 7 rounds; a fresh Evaluator subagent each round, using Playwright, axe and screenshots at 320–1440):
+  - Weighted scores by round: 4.83 → 6.17 → 7.00 → 7.17 → 7.17 → 7.00 → 7.00.
+  - No round passed outright. From round 3, Design quality, Originality and Functionality held at 7–8. Each round had one p1 rubric finding.
+  - Rounds 4 and 6 failed on regressions. So in round 7 the Generator ran a cumulative `checks.md` suite. It caught exactly round 6's two findings before the fix, and passed 30/30 after.
+  - Round 7 then failed on a flaw that had been in the code since round 4 but had never been measured: the desktop bag splits customer names. So the spec now states content bounds, and the Evaluator probes typical and maximum-length content from round 1.
 - **`/design-eval` consistency:** run independently on round 3, it scored within 1 point of the loop's Evaluator on every criterion, and both named the same blocking bug.
 - **Instruction fixes:** the Evaluators reported ~35 unclear points, and the instructions were fixed for each. Main fixes:
   - stop and resume rules, with a budget;
