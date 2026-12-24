@@ -44,6 +44,8 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Will people keep using this, without dark patterns? | **Long-Term Experience** playbook |
 | Does this work on mobile? | **Responsive & Cross-Browser** playbook |
 | Can I verify this feature? | `/create-verification-skill` |
+| Grade this and retry until it passes | **Verification Loop** playbook |
+| Is this action allowed? Why did you stop? | `/guardrails` |
 
 ### "I want to ship..."
 
@@ -83,9 +85,12 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Keep a decision trail | `/show-me-your-work` |
 | Configure fstack | `/setup-fstack` |
 | Catch me up on context | `/recall` |
+| What should this task read, or remember? | `/context` |
+| How much authority should this action get? | `/guardrails` |
 | Finish without me | **Autonomous Run** playbook |
 | Multiple PRs, stacked | **Multi-Phase Plan** playbook |
 | Coordinate workstreams | **Orchestrate** playbook |
+| Plan one job and swarm each phase | `/swarm` (phased swarm) |
 
 ### "I want to improve..."
 
@@ -97,6 +102,8 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Parallel workers | `/swarm` |
 | What could this break | `/blast-radius` |
 | Turn learnings into skills | `/reflect` |
+| Agents keep missing the same thing | `/reflect` (repeated misses), or `/correct` for the repo |
+| Which loop should I stack? | `/loop-engineering` |
 | Create my personal mode | `/automate-me` |
 
 ### "I want to write..."
@@ -144,7 +151,8 @@ Maps your question to the right fstack skill, playbook, or principle.
 
 | Command | Purpose |
 |---------|---------|
-| `/reflect` | Turn learnings into skill edits |
+| `/reflect` | Turn learnings and repeated misses into skill edits |
+| `/loop-engineering` | Map a task onto agent, verification, and skill-improvement loops |
 | `/automate-me` | Create personal mode from patterns |
 | `/correct` | Stop repeated mistakes |
 | `/figure-it-out` | Custom playbook when none fits |
@@ -162,7 +170,9 @@ Maps your question to the right fstack skill, playbook, or principle.
 
 | Command | Purpose |
 |---------|---------|
-| `/setup-fstack` | Configure model roles |
+| `/setup-fstack` | Configure model roles, and optionally write `product.md` |
+| `/context` | Choose what a task may read, and where a lasting fact goes |
+| `/guardrails` | Check whether an action is allowed and how much authority it gets |
 | `/create-verification-skill` | Generate project verification skill |
 | `/maintain-verification-skill` | Keep verification skill current |
 | `/show-me-your-work` | Decision log for auditable trail |
@@ -228,6 +238,7 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Autopilot Stack | Land PRs as linear stack |
 | Authoring a Skill | Write or edit a SKILL.md |
 | Design Harness | Planner, Generator and Evaluator loop until the design passes |
+| Verification Loop | Rubric, grade, retry up to 3 times |
 
 ## Principles
 
@@ -259,7 +270,9 @@ What do you want to do?
 ├─ Check something
 │  ├─ Matches design? → Visual Parity playbook
 │  ├─ Accessible? → /a11y or Accessibility Audit
-│  └─ Works everywhere? → Responsive playbook
+│  ├─ Works everywhere? → Responsive playbook
+│  ├─ Grade and retry? → Verification Loop playbook
+│  └─ Is this allowed? → /guardrails
 │
 ├─ Ship something
 │  ├─ Open PR → Open a PR playbook
@@ -275,7 +288,8 @@ What do you want to do?
 └─ Manage session
    ├─ Continue work → Session Pickup playbook
    ├─ Pause work → Pause Safely playbook
-   └─ Track decisions → /show-me-your-work
+   ├─ Track decisions → /show-me-your-work
+   └─ What to read and remember → /context
 ```
 
 ## Still not sure?

@@ -103,6 +103,7 @@ Match the user's request to the most appropriate playbook:
 | Land queue of PRs | **Autopilot Full** |
 | Land as stacked PRs | **Autopilot Stack** |
 | Write a skill | **Authoring a Skill** |
+| Verify before ship, run with a grader, retry until the rubric passes | **Verification Loop** |
 
 ## Task List Format
 
@@ -156,16 +157,19 @@ If no role file exists, use the current model for all work.
 | "What skill do I use?" | `/flash-help` |
 | Design component API first | `/architect` |
 | Compare competing approaches | `/arena` |
-| Parallel workers across slices | `/swarm` |
+| Parallel workers across slices, plan a job and swarm its phases | `/swarm` |
 | What could this break | `/blast-radius` |
 | Catch me up, recall context | `/recall` |
+| What may this task read, the window is noisy, what should I remember | `/context` |
+| Is this allowed, why did you stop, how much authority, before a merge, delete, send, or spend | `/guardrails` |
+| Which loop, stack loops, grade and retry or fix the skill | `/loop-engineering` |
 | No playbook fits | `/figure-it-out` |
 | Clean up comments | `/no-comments` |
 | TypeScript patterns | `/typescript-best-practices` |
 | Write docs, RFCs, PRs | `/technical-writing` |
 | Test-driven fix | `/tdd` |
 | Stop repeated mistakes | `/correct` |
-| Mine learnings from this task | `/reflect` |
+| Mine learnings from this task, the same miss keeps repeating | `/reflect` |
 | Create my personal mode | `/automate-me` |
 | Say that simpler | `/bro` |
 
@@ -198,6 +202,12 @@ Never report success without:
 5. **For shipping**: Independent verification verdicts with commit SHAs
 
 If evidence cannot be gathered, report what was done and what verification is still needed.
+
+## Context and Side Effects
+
+- For a task that touches more than a file or two, build a context pack with `/context` before reading widely. On `new task`, throw the old pack away.
+- If the repo has a `product.md`, keep the task inside that product. Do not overwrite it. `/setup-fstack product` creates one.
+- Before a merge, delete, send, or spend, check `/guardrails`. A blocked action uses its `BLOCKED:` format and stops.
 
 ## Long-Running Work
 

@@ -78,7 +78,8 @@
         "skills/playbooks/autopilot-full/SKILL.md",
         "skills/playbooks/autopilot-stack/SKILL.md",
         "skills/playbooks/authoring-a-skill/SKILL.md",
-        "skills/playbooks/design-harness/SKILL.md"
+        "skills/playbooks/design-harness/SKILL.md",
+        "skills/playbooks/verification-loop/SKILL.md"
       ]
     },
     "principles": [
@@ -119,7 +120,10 @@
       "skills/helpers/technical-writing/SKILL.md",
       "skills/helpers/bro/SKILL.md",
       "skills/helpers/ux-laws/SKILL.md",
-      "skills/helpers/ux-psychology/SKILL.md"
+      "skills/helpers/ux-psychology/SKILL.md",
+      "skills/helpers/context/SKILL.md",
+      "skills/helpers/guardrails/SKILL.md",
+      "skills/helpers/loop-engineering/SKILL.md"
     ]
   }
 }
