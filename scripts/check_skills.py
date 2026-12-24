@@ -80,7 +80,7 @@ def main():
                 print(f"{key}\t{f}")
         return 0
 
-    on_disk = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "skills").rglob("SKILL.md"))
+    on_disk = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "skills").rglob("SKILL.md"))
     listed = [f for files in groups.values() for f in files]
 
     for f in sorted(set(on_disk) - set(listed)):
@@ -133,7 +133,7 @@ def main():
         text = strip_code(md.read_text(encoding="utf-8"))
         for lineno, line in enumerate(text.splitlines(), 1):
             if UNSAFE.search(line):
-                err(f"{md.relative_to(ROOT)}: unsafe raw HTML outside a code block: {line.strip()[:80]}")
+                err(f"{md.relative_to(ROOT).as_posix()}: unsafe raw HTML outside a code block: {line.strip()[:80]}")
                 break
 
     for e in errors:
