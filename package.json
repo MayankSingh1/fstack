@@ -18,6 +18,7 @@
   "scripts": {
     "test": "bash validate.sh",
     "validate": "bash validate.sh",
+    "build": "npm --prefix site run build",
     "bump": "node scripts/bump-version.js"
   },
   "keywords": [
