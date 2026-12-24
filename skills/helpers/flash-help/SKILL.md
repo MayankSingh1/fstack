@@ -72,6 +72,7 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Get design feedback | `/critique` or **Design Critique** playbook |
 | Clean up AI-generated text | `/unslop` |
 | Multi-perspective review | `/critique` |
+| Score a live page against rubrics | `/design-eval` |
 
 ### "I want to manage work..."
 
@@ -91,6 +92,7 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Task | Use |
 |------|-----|
 | Improve metric to target | **Hillclimb** playbook |
+| Iterate a design until an evaluator passes it | **Design Harness** playbook |
 | Compare approaches | `/arena` |
 | Parallel workers | `/swarm` |
 | What could this break | `/blast-radius` |
@@ -122,6 +124,7 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Command | Purpose |
 |---------|---------|
 | `/critique` | Multi-reviewer feedback |
+| `/design-eval` | Evidence-backed 1–10 design score with rubric findings |
 | `/ux-psychology` | Involvement, affect and aesthetics audit with fixes |
 | `/a11y` | Quick accessibility check |
 | `/unslop` | Remove AI-generated fluff |
@@ -224,6 +227,7 @@ Maps your question to the right fstack skill, playbook, or principle.
 | Autopilot Full | Land queue of independent PRs |
 | Autopilot Stack | Land PRs as linear stack |
 | Authoring a Skill | Write or edit a SKILL.md |
+| Design Harness | Planner, Generator and Evaluator loop until the design passes |
 
 ## Principles
 
@@ -264,6 +268,8 @@ What do you want to do?
 │
 ├─ Review something
 │  ├─ Design feedback → /critique
+│  ├─ Honest score → /design-eval
+│  ├─ Iterate until great → Design Harness playbook
 │  └─ Clean up text → /unslop
 │
 └─ Manage session
