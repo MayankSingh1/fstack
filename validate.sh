@@ -14,7 +14,11 @@ WARNINGS=0
 # Always run from the repository root, wherever the script is called from.
 cd "$(dirname "$0")" || exit 1
 
-VERSION=$(python3 -c "import json; print(json.load(open('package.json'))['version'])")
+# Use whichever Python works: on Windows, "python3" is often a Microsoft Store stub.
+PY=python3
+"$PY" -c "" 2>/dev/null || PY=python
+
+VERSION=$("$PY" -c "import json; print(json.load(open('package.json'))['version'])")
 
 echo "============================================"
 echo "fstack Validation Script v${VERSION}"
@@ -39,7 +43,7 @@ check_changelog_step() {
 echo "Checking skills, manifest, versions and README counts..."
 echo "--------------------------------"
 
-if structural=$(python3 -I scripts/check_skills.py); then
+if structural=$("$PY" -I scripts/check_skills.py); then
     echo -e "${GREEN}✓${NC} Frontmatter, skill.json, names, versions, README counts and HTML safety"
 else
     while IFS= read -r line; do
@@ -73,7 +77,7 @@ while IFS=$'\t' read -r group file; do
         helpers) helpers+=("$file") ;;
         principles) principles+=("$file") ;;
     esac
-done < <(python3 -I scripts/check_skills.py --lists)
+done < <("$PY" -I scripts/check_skills.py --lists)
 
 # Check router skill
 echo "Checking router skill..."
@@ -248,11 +252,11 @@ if [[ -f "skill.json" ]]; then
     echo -e "${GREEN}✓${NC} skill.json exists"
     
     # Check if it's valid JSON
-    if python3 -c "import json; json.load(open('skill.json'))" 2>/dev/null; then
+    if "$PY" -c "import json; json.load(open('skill.json'))" 2>/dev/null; then
         echo -e "${GREEN}✓${NC} skill.json is valid JSON"
         
         # Check version
-        version=$(python3 -c "import json; print(json.load(open('skill.json')).get('version', 'unknown'))")
+        version=$("$PY" -c "import json; print(json.load(open('skill.json')).get('version', 'unknown'))")
         echo -e "${GREEN}✓${NC} skill.json version: $version"
     else
         echo -e "${RED}✗${NC} skill.json is not valid JSON"
