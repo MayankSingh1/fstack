@@ -1,5 +1,21 @@
 # fstack Changelog
 
+## 2026-12-24 · Add a simple view to the diagram page
+
+### Summary
+The `/diagram` page has a "Simple view" toggle switch. Turned on, it replaces the architecture diagram
+with the same story in five plain-word steps a class 10 student can follow, each with an everyday
+comparison (fstack as a cookbook, a playbook as a recipe), plus four words to know: skill, playbook,
+helper and principle. The choice is remembered on the next visit, and `/diagram?view=simple` opens the
+simple view directly. Without JavaScript the page shows the detailed diagram.
+
+### Files changed
+- `site/src/pages/diagram.astro`
+
+### Evidence
+- Site: `npm run build` in `site/` passes. In Chromium at 1280px and 390px, light and dark, the switch
+  swaps the two views by click and by keyboard, and the choice survives a reload.
+
 ## 2026-12-24 · Port the unreleased October skills
 
 **Playbooks:** authoring-a-skill

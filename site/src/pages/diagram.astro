@@ -7,16 +7,64 @@ import { counts, repoUrl } from '../lib/skills';
 const c = counts();
 const blob = (p: string) => `${repoUrl}/blob/main/${p}`;
 const tree = (p: string) => `${repoUrl}/tree/main/${p}`;
+
+// The simple view: the same story in plain words, with an everyday comparison for each step.
+const steps = [
+  { icon: 'terminal', title: 'Add fstack to your project', text: 'You type one short command. It copies the instruction files into your AI coding helper, so the helper can read them.', say: 'npx fstack-skills init', like: 'putting a cookbook on the kitchen shelf.' },
+  { icon: 'chat-text', title: 'Ask for what you want', text: 'You type /flash-mode and then describe the job in normal words. You do not need to know any special names.', say: '/flash-mode make this button look like the design', like: 'telling the cook what you feel like eating.' },
+  { icon: 'compass', title: 'fstack picks the right recipe', text: `One file, called the router, reads your request and chooses the best match out of ${c.playbooks} playbooks. A playbook is a checklist for one kind of job.`, like: 'the cook opening the cookbook at the right page.' },
+  { icon: 'list-checks', title: 'The AI follows the steps', text: `It works down the checklist one step at a time. Along the way it can use ${c.helpers} small helpers, and it follows ${c.principles} rules that keep the work careful.`, like: 'following the recipe line by line, using the right tools.' },
+  { icon: 'seal-check', title: 'It shows proof and takes notes', text: 'The AI shows you a screenshot or a test result, so you can see the job really worked. Then it writes down what changed for next time.', like: 'tasting the dish before serving it, then noting what you cooked.' },
+];
+const words = [
+  { term: 'Skill', meaning: `One instruction file the AI can read. fstack has ${c.total} of them.` },
+  { term: 'Playbook', meaning: 'A checklist for a whole job, such as building a page from a design.' },
+  { term: 'Helper', meaning: 'A small skill that does one thing, such as checking colours are easy to read.' },
+  { term: 'Principle', meaning: 'A rule the AI always follows, such as showing proof before saying it is done.' },
+];
 ---
 <Base title="Diagram: how fstack fits together" description={`A flow diagram of the fstack repository: how the installer copies ${c.total} skills into your coding agent, how the flash-mode router picks a playbook, and how the website reads the same files.`} active="diagram">
   <div class="wrap page">
     <header class="top">
       <p class="eyebrow">Diagram</p>
       <h1 class="heading-2">How fstack fits together</h1>
-      <p class="body-3 lede">Follow the arrows from the install command to a finished task. Each box is a real file or folder in the repository, and opens its source on GitHub.</p>
+      <p class="body-3 lede">Follow the arrows from the install command to a finished task. Each box in the detailed view is a real file or folder in the repository, and opens its source on GitHub. Turn on Simple view for the short version in plain words.</p>
+      <button class="switch" type="button" role="switch" aria-checked="false" data-view-switch hidden>
+        <span class="track" aria-hidden="true"><i></i></span>
+        <span class="body-5">Simple view</span>
+      </button>
     </header>
 
-    <ol class="flow" aria-label="fstack architecture, top to bottom">
+    <div class="simple" data-view="simple" hidden>
+      <p class="body-3 intro">fstack is a set of instruction files for AI coding helpers. Think of it as a cookbook: you say what you want to make, and the AI follows the right recipe.</p>
+      <ol class="steps" aria-label="How fstack works, in five steps">
+        {steps.map((st, i) => (
+          <li class="step">
+            <span class="badge" aria-hidden="true"><Icon name={st.icon} size={24} /></span>
+            <div>
+              <p class="caption-3 num">Step {i + 1}</p>
+              <h2 class="title-1">{st.title}</h2>
+              <p class="body-3">{st.text}</p>
+              {st.say && <p class="say caption-5">{st.say}</p>}
+              <p class="like body-6"><b>Like:</b> {st.like}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <section class="words" aria-labelledby="words-h">
+        <h2 id="words-h" class="title-2">Four words to know</h2>
+        <dl>
+          {words.map((w) => (
+            <div>
+              <dt class="title-3">{w.term}</dt>
+              <dd class="body-6">{w.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+
+    <ol class="flow" data-view="detailed" aria-label="fstack architecture, top to bottom">
       <li class="lane">
         <div class="lane-h">
           <span class="n caption-3" aria-hidden="true">1</span>
@@ -133,11 +181,61 @@ const tree = (p: string) => `${repoUrl}/tree/main/${p}`;
   </div>
 </Base>
 
+<script>
+  // Simple and detailed views of the same diagram. The choice is kept for the next visit.
+  const sw = document.querySelector<HTMLButtonElement>('[data-view-switch]');
+  const simple = document.querySelector<HTMLElement>('[data-view="simple"]');
+  const detailed = document.querySelector<HTMLElement>('[data-view="detailed"]');
+  if (sw && simple && detailed) {
+    const show = (on: boolean) => {
+      sw.setAttribute('aria-checked', String(on));
+      simple.hidden = !on;
+      detailed.hidden = on;
+    };
+    let saved: string | null = null;
+    try { saved = localStorage.getItem('diagram-view'); } catch (e) {}
+    const fromUrl = new URLSearchParams(location.search).get('view');
+    show((fromUrl || saved) === 'simple');
+    sw.hidden = false;
+    sw.addEventListener('click', () => {
+      const on = sw.getAttribute('aria-checked') !== 'true';
+      show(on);
+      try { localStorage.setItem('diagram-view', on ? 'simple' : 'detailed'); } catch (e) {}
+    });
+  }
+</script>
+
 <style>
   .page { padding-top: var(--s-900); padding-bottom: var(--s-700); }
   .top { max-width: 728px; }
   h1 { margin: 0; }
   .lede { margin: var(--s-200) 0 0; color: var(--ink-2); }
+
+  .switch { display: inline-flex; align-items: center; gap: var(--s-100); margin-top: var(--s-300); padding: var(--s-75) var(--s-200) var(--s-75) var(--s-75); border: 0; border-radius: var(--r-full); background: var(--bg-sunk); color: var(--ink); cursor: pointer; font: inherit; }
+  .switch[hidden] { display: none; }
+  .track { position: relative; width: 40px; height: 24px; border-radius: var(--r-full); background: var(--line-strong); transition: background-color .3s var(--ease); }
+  .track i { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: var(--r-full); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .3s var(--ease); }
+  .switch[aria-checked='true'] .track { background: var(--flash); }
+  .switch[aria-checked='true'] .track i { transform: translateX(16px); }
+  @media (prefers-reduced-motion: reduce) { .track, .track i { transition: none; } }
+
+  .flow[hidden], .simple[hidden] { display: none; }
+  .simple { max-width: 728px; margin-top: var(--s-600); }
+  .intro { margin: 0; color: var(--ink-2); }
+  .steps { list-style: none; margin: var(--s-400) 0 0; padding: 0; display: grid; gap: var(--s-500); }
+  .step { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s-300); padding: var(--s-300); border: 1px solid var(--line); border-radius: var(--r-3xl); background: var(--bg-raised); }
+  .step:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: calc(var(--s-500) * -1 - 1px); height: var(--s-500); display: grid; place-items: center; transform: translateX(-50%); color: var(--ink-3); font-size: 20px; line-height: 1; }
+  .badge { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-xl); background: var(--flash); color: var(--flash-ink); }
+  .num { margin: 0; color: var(--ink-3); font-family: var(--font-mono); }
+  .step h2 { margin: var(--s-50) 0 var(--s-75); }
+  .step p.body-3 { margin: 0; color: var(--ink-2); }
+  .like { margin: var(--s-200) 0 0; padding: var(--s-100) var(--s-200); border-radius: var(--r-lg); background: var(--bg-sunk); color: var(--ink-2); }
+  .like b { color: var(--ink); font-weight: 500; }
+  .words { margin-top: var(--s-600); }
+  .words h2 { margin: 0 0 var(--s-200); }
+  .words dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-200); }
+  .words dl > div { padding: var(--s-200) var(--s-300); border: 1px solid var(--line); border-radius: var(--r-2xl); }
+  .words dd { margin: var(--s-50) 0 0; color: var(--ink-2); }
 
   .flow { list-style: none; margin: var(--s-600) 0 0; padding: 0; display: grid; }
   .lane { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-400); padding: var(--s-300); border: 1px solid var(--line); border-radius: var(--r-3xl); background: var(--bg-sunk); }
@@ -177,6 +275,8 @@ const tree = (p: string) => `${repoUrl}/tree/main/${p}`;
 
   @media (max-width: 899px) {
     .page { padding-top: var(--s-800); }
+    .step { grid-template-columns: minmax(0, 1fr); gap: var(--s-200); padding: var(--s-200); }
+    .words dl { grid-template-columns: minmax(0, 1fr); }
     .lane { grid-template-columns: minmax(0, 1fr); gap: var(--s-300); padding: var(--s-200); }
     .nodes { grid-template-columns: minmax(0, 1fr); }
     .fan, .three { gap: var(--s-100); }
