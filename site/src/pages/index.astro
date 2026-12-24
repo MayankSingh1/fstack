@@ -231,7 +231,7 @@ const flow = [
             <h3 class="title-4"><Icon name={col.icon} size={16} />{col.label}</h3>
             <ul>
               {col.items.map((s) => (
-                <li><a class="body-6" href={`/skills/${s.slug}`} title={s.short}><span>{s.type === 'principle' ? principleName(s.name) : titleOf(s.name)}</span>{s.steps > 0 && <span class="cnt caption-5">{s.steps}</span>}</a></li>
+                <li><a class="body-6" href={`/skills/${s.slug}`} title={s.short}><span>{s.type === 'principle' ? principleName(s.name) : titleOf(s.name)}</span></a></li>
               ))}
             </ul>
           </div>
@@ -444,7 +444,6 @@ const flow = [
   .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-25); }
   .col a { display: flex; justify-content: space-between; gap: var(--s-75); padding: var(--s-50) 0; color: var(--ink-2); text-decoration: none; transition: color .3s var(--ease); }
   .col a:hover { color: var(--ink); }
-  .cnt { color: var(--ink-3); font-family: var(--font-mono); }
   .helpers { margin-top: var(--s-500); }
   .helpers .dim { font-weight: 400; }
   .helpers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-75); }
