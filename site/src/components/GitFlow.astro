@@ -1,0 +1,81 @@
+---
+// How a change travels from a branch to a release, drawn as a git graph.
+// The graph is decorative; the ordered list under it carries the content.
+interface Step { short: string; title: string; body: string; lane: 'branch' | 'main' }
+interface Props { steps: Step[] }
+const { steps } = Astro.props;
+
+const MAIN_Y = 60;
+const BRANCH_Y = 160;
+const R = 17;
+// x positions per step: five on the branch, then merge and release on main.
+const xs = [200, 320, 440, 560, 680, 770, 910];
+const nodes = steps.map((s, i) => ({ ...s, n: i + 1, x: xs[i], y: s.lane === 'main' ? MAIN_Y : BRANCH_Y }));
+---
+<div class="flow">
+  <svg class="graph" viewBox="0 0 1000 230" aria-hidden="true" focusable="false">
+    <text class="lane" x="24" y={MAIN_Y - 20}>main</text>
+    <text class="lane" x="24" y={BRANCH_Y + 5}>your branch</text>
+
+    <path class="line main" d={`M24 ${MAIN_Y} H976`} />
+    <path class="line branch" d={`M110 ${MAIN_Y} C160 ${MAIN_Y} 150 ${BRANCH_Y} 200 ${BRANCH_Y} H680 C730 ${BRANCH_Y} 720 ${MAIN_Y} 770 ${MAIN_Y}`} />
+    <circle class="base" cx="110" cy={MAIN_Y} r="7" />
+
+    {nodes.map((n) => (
+      <g class={`node ${n.lane}`}>
+        <circle cx={n.x} cy={n.y} r={R} />
+        <text class="num" x={n.x} y={n.y + 5} text-anchor="middle">{n.n}</text>
+        <text class="label" x={n.x} y={n.lane === 'main' ? n.y - 30 : n.y + 42} text-anchor="middle">{n.short}</text>
+      </g>
+    ))}
+  </svg>
+
+  <ol class="steps">
+    {nodes.map((n) => (
+      <li class={n.lane}>
+        <span class="n caption-3" aria-hidden="true">{n.n}</span>
+        <div>
+          <h3 class="title-3">{n.title}</h3>
+          <p class="body-6" set:html={n.body} />
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .flow { display: grid; gap: var(--s-500); }
+
+  .graph { display: block; width: 100%; height: auto; padding: var(--s-200) 0; border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--bg-sunk); }
+  .line { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .line.main { stroke: var(--ink); }
+  .line.branch { stroke: var(--flash); }
+  .base { fill: var(--ink); }
+  .lane { font-family: var(--font-mono); font-size: 13px; fill: var(--ink-3); }
+  .node circle { stroke: var(--bg-sunk); stroke-width: 4; }
+  .node.branch circle { fill: var(--flash); }
+  .node.main circle { fill: var(--ink); }
+  .num { font-family: var(--font-mono); font-size: 14px; font-weight: 500; }
+  .node.branch .num { fill: var(--flash-ink); }
+  .node.main .num { fill: var(--bg); }
+  .label { font-size: 14px; font-weight: 500; fill: var(--ink); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-400) var(--s-300); }
+  .steps li { display: flex; gap: var(--s-200); }
+  .n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-full); font-family: var(--font-mono); }
+  .branch .n { background: var(--flash); color: var(--flash-ink); }
+  .main .n { background: var(--ink); color: var(--bg); }
+  .steps h3 { margin: var(--s-25) 0 var(--s-50); }
+  .steps p { margin: 0; color: var(--ink-2); }
+  .steps :global(code) { font-family: var(--font-mono); font-size: 13px; }
+
+  /* Small screens: the graph gets too small to read, so the list becomes the graph. */
+  @media (max-width: 767px) {
+    .graph { display: none; }
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .steps li { position: relative; padding-bottom: var(--s-300); }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:not(:last-child)::before { content: ''; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--flash); }
+    .steps li.main:not(:last-child)::before { background: var(--ink); }
+  }
+</style>

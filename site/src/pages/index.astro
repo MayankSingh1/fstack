@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import CopyCommand from '../components/CopyCommand.astro';
 import RouterDemo from '../components/RouterDemo.astro';
 import Icon from '../components/Icon.astro';
+import GitFlow from '../components/GitFlow.astro';
+import UsageFlow from '../components/UsageFlow.astro';
 import { getSkills, counts, pkg, repoUrl, titleOf, roles } from '../lib/skills';
 
 const skills = getSkills();
@@ -56,6 +58,7 @@ const columns = [
   { icon: 'seal-check', label: 'Principles', items: skills.filter((s) => s.type === 'principle') },
 ];
 const helpers = skills.filter((s) => s.type === 'helper');
+const playbookGroups = columns.slice(0, 4).map((col) => ({ label: col.label, count: col.items.length }));
 const principleName = (n: string) => n.replace(/-/g, ' ').replace(/^./, (ch) => ch.toUpperCase());
 
 const faq = [
@@ -77,6 +80,15 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
 };
+const flow = [
+  { lane: 'branch', short: 'Branch', title: 'Branch off main', body: 'Start a branch named for the change, like <code>skill/inline-validation</code> or <code>fix/readme-counts</code>.' },
+  { lane: 'branch', short: 'Commit', title: 'Commit your change', body: 'One logical change per commit. Run <code>npm test</code> before you push.' },
+  { lane: 'branch', short: 'Pull request', title: 'Open a pull request', body: 'Say what changed, why, and how you tested it. One topic per pull request.' },
+  { lane: 'branch', short: 'Checks', title: 'Automatic checks run', body: 'Four checks run on every pull request: validate, site, package, and CodeQL.' },
+  { lane: 'branch', short: 'Review', title: 'The maintainer reviews', body: 'They approve, request changes, or close with a reason. Nothing reaches main without approval.' },
+  { lane: 'main', short: 'Merge', title: 'Merge into main', body: 'Once checks pass and the review is approved, the branch merges and the website updates.' },
+  { lane: 'main', short: 'Release', title: 'Release to npm', body: 'When the merge carries a new version number, it is tagged and published to npm automatically.' },
+] as const;
 ---
 <Base active="home">
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
@@ -179,6 +191,19 @@ const faqLd = {
     </div>
   </section>
 
+  <!-- Usage flow -->
+  <section class="sec" id="flow" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">The flow</p>
+        <h2 id="flow-h" class="heading-3 sec-h">What happens after<br class="br-d" /> you type /flash-mode</h2>
+      </div>
+      <div class="reveal">
+        <UsageFlow groups={playbookGroups} playbooks={c.playbooks} helpers={c.helpers} principles={c.principles} />
+      </div>
+    </div>
+  </section>
+
   <!-- Roles -->
   <section class="sec" id="roles" aria-labelledby="roles-h">
     <div class="wrap">
@@ -221,7 +246,7 @@ const faqLd = {
             <h3 class="title-4"><Icon name={col.icon} size={16} />{col.label}</h3>
             <ul>
               {col.items.map((s) => (
-                <li><a class="body-6" href={`/skills/${s.slug}`} title={s.short}><span>{s.type === 'principle' ? principleName(s.name) : titleOf(s.name)}</span>{s.steps > 0 && <span class="cnt caption-5">{s.steps}</span>}</a></li>
+                <li><a class="body-6" href={`/skills/${s.slug}`} title={s.short}><span>{s.type === 'principle' ? principleName(s.name) : titleOf(s.name)}</span></a></li>
               ))}
             </ul>
           </div>
@@ -230,6 +255,22 @@ const faqLd = {
       <div class="helpers reveal">
         <h3 class="title-4"><Icon name="terminal" size={16} />Helpers <span class="caption-2 dim">commands you call directly</span></h3>
         <ul>{helpers.map((h) => <li><a class="chip" href={`/skills/${h.slug}`} title={h.short}>/{h.name}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contribution flow -->
+  <section class="sec" id="contribute" aria-labelledby="contribute-h">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <p class="eyebrow">Open source</p>
+          <h2 id="contribute-h" class="heading-3 sec-h">How a change gets from<br class="br-d" /> your branch to a release</h2>
+        </div>
+        <a class="btn btn-secondary button-sm" href={`${repoUrl}/blob/main/CONTRIBUTING.md`}>Contributing guide <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="reveal">
+        <GitFlow steps={[...flow]} />
       </div>
     </div>
   </section>
@@ -418,7 +459,6 @@ const faqLd = {
   .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-25); }
   .col a { display: flex; justify-content: space-between; gap: var(--s-75); padding: var(--s-50) 0; color: var(--ink-2); text-decoration: none; transition: color .3s var(--ease); }
   .col a:hover { color: var(--ink); }
-  .cnt { color: var(--ink-3); font-family: var(--font-mono); }
   .helpers { margin-top: var(--s-500); }
   .helpers .dim { font-weight: 400; }
   .helpers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-75); }
