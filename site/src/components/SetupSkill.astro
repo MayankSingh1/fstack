@@ -1,0 +1,97 @@
+---
+// Explains the setup-fstack skill: what it writes and which model it gives each kind of work.
+// The plan mirrors skills/helpers/setup-fstack/SKILL.md ("Balanced" preset).
+const roles = [
+  { role: 'Investigation', work: 'How does this work, why was it built this way', models: ['Sonnet'] },
+  { role: 'Implementation', work: 'Figma to code, bug fixes, features', models: ['Sonnet'] },
+  { role: 'Judgment', work: 'Design decisions, architecture, tradeoffs', models: ['Opus'] },
+  { role: 'Review', work: 'Critique, code review, accessibility audit', models: ['Opus', 'Sonnet'] },
+  { role: 'Prose', work: 'UX copy, docs, PR descriptions', models: ['Opus'] },
+  { role: 'Parallel workers', work: 'Searches and many small tasks at once', models: ['Haiku'] },
+];
+const tiers = [
+  { name: 'Fable', note: 'Hardest calls and long autonomous runs' },
+  { name: 'Opus', note: 'Judgment, review and large changes' },
+  { name: 'Sonnet', note: 'Everyday building and investigating' },
+  { name: 'Haiku', note: 'Fast, cheap, parallel work' },
+];
+---
+<div class="setup">
+  <div class="about">
+    <ol class="does">
+      <li>
+        <h3 class="title-3">It gives each kind of work a model</h3>
+        <p class="body-6">The skill looks at the models you have and writes a small rule file, <code>fstack-models.mdc</code>. From then on the router sends each task to the model that fits it.</p>
+      </li>
+      <li>
+        <h3 class="title-3">It can describe your product once</h3>
+        <p class="body-6">Ask for <code>/setup-fstack product</code> and it writes a <code>product.md</code>: who the product is for, its main tasks, its design system. Every later task reads it.</p>
+      </li>
+      <li>
+        <h3 class="title-3">It is optional</h3>
+        <p class="body-6">Skip it and fstack uses whichever model your chat is on. Run it again when you get access to a new model or want to spend less.</p>
+      </li>
+    </ol>
+    <p class="say caption-5"><b>/setup-fstack</b></p>
+  </div>
+
+  <div class="plan">
+    <table>
+      <caption class="caption-1">The balanced plan it suggests</caption>
+      <thead>
+        <tr><th scope="col" class="caption-4">Kind of work</th><th scope="col" class="caption-4">Model</th></tr>
+      </thead>
+      <tbody>
+        {roles.map((r) => (
+          <tr>
+            <th scope="row"><span class="body-5">{r.role}</span><span class="work body-6">{r.work}</span></th>
+            <td>{r.models.map((m) => <span class={`chip-m caption-4 m-${m.toLowerCase()}`}>{m}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="tiers">
+      {tiers.map((t) => (
+        <li class="body-6"><span class={`chip-m caption-4 m-${t.name.toLowerCase()}`}>{t.name}</span>{t.note}</li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .setup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s-700); align-items: start; }
+
+  .does { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-300); }
+  .does h3 { margin: 0 0 var(--s-50); }
+  .does p { margin: 0; color: var(--ink-2); max-width: 34em; }
+  code { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
+  .say { display: inline-block; margin: var(--s-400) 0 0; padding: var(--s-100) var(--s-200); border-radius: var(--r-lg); background: var(--code-bg); color: var(--code-ink); font-family: var(--font-mono); }
+  .say b { color: var(--flash); font-weight: 500; }
+
+  .plan { border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--bg-raised); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; padding: var(--s-200) var(--s-300); color: var(--ink); border-bottom: 1px solid var(--line); }
+  thead th { text-align: left; padding: var(--s-100) var(--s-300); color: var(--ink-3); background: var(--bg-sunk); }
+  tbody th, tbody td { padding: var(--s-100) var(--s-300); border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  tbody th { font-weight: 400; }
+  tbody th span { display: block; }
+  .work { color: var(--ink-2); }
+  td { white-space: nowrap; }
+
+  .chip-m { display: inline-block; padding: var(--s-25) var(--s-100); border-radius: var(--r-full); background: var(--bg-sunk); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  td .chip-m + .chip-m { margin-left: var(--s-50); }
+  .m-fable { background: var(--flash); color: var(--flash-ink); box-shadow: none; }
+  .m-opus { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .m-haiku { background: transparent; }
+
+  .tiers { list-style: none; margin: 0; padding: var(--s-200) var(--s-300); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-100) var(--s-300); border-top: 1px solid var(--line); background: var(--bg-sunk); }
+  .tiers li { display: flex; align-items: center; gap: var(--s-100); color: var(--ink-2); }
+  .tiers .chip-m { flex: none; }
+  .tiers .m-sonnet { background: var(--bg-raised); }
+
+  @media (max-width: 1023px) { .setup { grid-template-columns: minmax(0, 1fr); gap: var(--s-500); } }
+  @media (max-width: 560px) {
+    .tiers { grid-template-columns: 1fr; }
+    tbody th, tbody td, thead th, caption { padding-left: var(--s-200); padding-right: var(--s-200); }
+  }
+</style>

@@ -1,5 +1,32 @@
 # fstack Changelog
 
+## 2026-12-24 · Update the model plan for four Claude tiers, and explain the setup skill on the site
+
+### Summary
+The `setup-fstack` skill now plans for four Claude tiers (Fable, Opus, Sonnet, Haiku) instead of three.
+
+- **Which model fits which task:** a new table in the skill says what each tier is for, and a second
+  table gives each role a default plus when to step up or down.
+- **Presets:** highest quality, balanced, cost-conscious and speed presets are rewritten, and a new
+  preset covers long autonomous runs. Stale model names from other providers are removed.
+- **Parallel work:** the role file now carries the `swarm workers` and `arena runners` lines that
+  `/swarm` and `/arena` already looked for.
+- **Site:** the landing page has a new section explaining what the setup skill does, with the balanced
+  plan as a table and a link to the skill page.
+
+### Files changed
+- `skills/helpers/setup-fstack/SKILL.md`
+- `skills/flash-mode/SKILL.md`
+- `rules/fstack-models.mdc`
+- `README.md`
+- `site/src/components/SetupSkill.astro` (new)
+- `site/src/pages/index.astro`
+
+### Evidence
+- `npm test` passes.
+- Site: `npm run build` in `site/` passes. The new section was viewed in Chromium at 1280px (light and
+  dark) and 390px with no horizontal overflow, and its link to `/skills/setup-fstack` returns 200.
+
 ## 2026-12-24 · Make the diagram page interactive, with a simple view
 
 **Pull request:** #17

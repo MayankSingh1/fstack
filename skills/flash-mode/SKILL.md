@@ -136,6 +136,10 @@ When `~/.cursor/rules/fstack-models.mdc` exists, delegate by role:
 | `review` | `/critique`, accessibility audit |
 | `prose` | UX copy, PR descriptions |
 
+The same file can carry a `swarm workers` line for `/swarm` and an `arena runners` line for `/arena`.
+
+Match the model to the work when the role file gives a choice: the strongest model for hard, costly-to-reverse judgment and long autonomous runs, a mid-tier model for everyday implementation and investigation, and the fastest model for searches and parallel workers. `/setup-fstack` has the full plan.
+
 If no role file exists, use the current model for all work.
 
 ## Triggers for Specialist Skills
