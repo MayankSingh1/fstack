@@ -1,0 +1,185 @@
+---
+// How the fstack repository fits together, drawn as a flow. Every box links to its source.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { counts, repoUrl } from '../lib/skills';
+
+const c = counts();
+const blob = (p: string) => `${repoUrl}/blob/main/${p}`;
+const tree = (p: string) => `${repoUrl}/tree/main/${p}`;
+---
+<Base title="Diagram: how fstack fits together" description={`A flow diagram of the fstack repository: how the installer copies ${c.total} skills into your coding agent, how the flash-mode router picks a playbook, and how the website reads the same files.`} active="diagram">
+  <div class="wrap page">
+    <header class="top">
+      <p class="eyebrow">Diagram</p>
+      <h1 class="heading-2">How fstack fits together</h1>
+      <p class="body-3 lede">Follow the arrows from the install command to a finished task. Each box is a real file or folder in the repository, and opens its source on GitHub.</p>
+    </header>
+
+    <ol class="flow" aria-label="fstack architecture, top to bottom">
+      <li class="lane">
+        <div class="lane-h">
+          <span class="n caption-3" aria-hidden="true">1</span>
+          <h2 class="title-3">Install</h2>
+          <p class="body-6">One command copies the skills into your agent.</p>
+        </div>
+        <ul class="nodes chain">
+          <li class="node plain">
+            <h3 class="title-3">You</h3>
+            <p class="body-6">A designer or frontend developer, in a project folder.</p>
+            <p class="say caption-5">npx fstack-skills init</p>
+          </li>
+          <li class="node">
+            <a href={blob('bin/fstack.js')}>
+              <h3 class="title-3">CLI installer</h3>
+              <p class="body-6">Finds the coding agents in your project and copies the skills folder into each one.</p>
+              <span class="path caption-5">bin/fstack.js</span>
+            </a>
+          </li>
+          <li class="node plain">
+            <h3 class="title-3">Your coding agent</h3>
+            <p class="body-6">Claude Code, Cursor, Codex and 4 more. The skills now sit in its own skills folder.</p>
+          </li>
+        </ul>
+      </li>
+
+      <li class="link" aria-hidden="true"><span class="caption-4">then you type /flash-mode</span></li>
+
+      <li class="lane">
+        <div class="lane-h">
+          <span class="n caption-3 flash" aria-hidden="true">2</span>
+          <h2 class="title-3">Run</h2>
+          <p class="body-6">The router turns one request into a worked checklist.</p>
+        </div>
+        <div class="run">
+          <div class="node router">
+            <a href={blob('skills/flash-mode/SKILL.md')}>
+              <h3 class="title-3">Flash-mode router</h3>
+              <p class="body-6">Reads your request and picks the playbook that fits it.</p>
+              <span class="path caption-5">skills/flash-mode/SKILL.md</span>
+            </a>
+          </div>
+          <ul class="nodes fan">
+            <li class="node">
+              <a href={tree('skills/playbooks')}>
+                <h3 class="title-3">Playbooks <span class="c caption-4">{c.playbooks}</span></h3>
+                <p class="body-6">Step by step checklists for design, frontend, shipping and longer runs. The router selects one.</p>
+                <span class="path caption-5">skills/playbooks/</span>
+              </a>
+            </li>
+            <li class="node">
+              <a href={tree('skills/helpers')}>
+                <h3 class="title-3">Helpers <span class="c caption-4">{c.helpers}</span></h3>
+                <p class="body-6">Small single purpose skills. A playbook calls them, and you can call them directly.</p>
+                <span class="path caption-5">skills/helpers/</span>
+              </a>
+            </li>
+            <li class="node">
+              <a href={tree('skills/principles')}>
+                <h3 class="title-3">Principles <span class="c caption-4">{c.principles}</span></h3>
+                <p class="body-6">Guardrails the agent reads before it works, such as showing evidence before calling a task done.</p>
+                <span class="path caption-5">skills/principles/</span>
+              </a>
+            </li>
+          </ul>
+          <div class="node out">
+            <a href={blob('FSTACK_CHANGELOG.md')}>
+              <h3 class="title-3">Changelog record</h3>
+              <p class="body-6">Every playbook ends by writing what changed, so the next session starts with context.</p>
+              <span class="path caption-5">FSTACK_CHANGELOG.md</span>
+            </a>
+          </div>
+        </div>
+      </li>
+
+      <li class="link" aria-hidden="true"><span class="caption-4">the same files also feed</span></li>
+
+      <li class="lane">
+        <div class="lane-h">
+          <span class="n caption-3" aria-hidden="true">3</span>
+          <h2 class="title-3">Package and website</h2>
+          <p class="body-6">Nothing is written twice. Both read the skills folder.</p>
+        </div>
+        <ul class="nodes three">
+          <li class="node">
+            <a href={blob('skill.json')}>
+              <h3 class="title-3">Skill manifest</h3>
+              <p class="body-6">Lists all {c.total} skills with their type and path. The tests check it against the folders.</p>
+              <span class="path caption-5">skill.json</span>
+            </a>
+          </li>
+          <li class="node">
+            <a href={blob('index.js')}>
+              <h3 class="title-3">Package API</h3>
+              <p class="body-6">Walks the skills folder, so other tools can find the skill files from code.</p>
+              <span class="path caption-5">index.js</span>
+            </a>
+          </li>
+          <li class="node">
+            <a href={blob('site/src/lib/skills.ts')}>
+              <h3 class="title-3">Site catalogue</h3>
+              <p class="body-6">Reads the manifest and the skills at build time to make this website's skill pages.</p>
+              <span class="path caption-5">site/src/lib/skills.ts</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/skills">Browse all {c.total} skills <Icon name="arrow-right" size={16} /></a>
+      <a class="btn btn-secondary" href="/#flow">See the flash-mode steps</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: var(--s-900); padding-bottom: var(--s-700); }
+  .top { max-width: 728px; }
+  h1 { margin: 0; }
+  .lede { margin: var(--s-200) 0 0; color: var(--ink-2); }
+
+  .flow { list-style: none; margin: var(--s-600) 0 0; padding: 0; display: grid; }
+  .lane { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-400); padding: var(--s-300); border: 1px solid var(--line); border-radius: var(--r-3xl); background: var(--bg-sunk); }
+  .lane-h h2 { margin: var(--s-200) 0 var(--s-50); }
+  .lane-h p { margin: 0; color: var(--ink-2); }
+  .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-full); background: var(--ink); color: var(--bg); font-family: var(--font-mono); }
+  .n.flash { background: var(--flash); color: var(--flash-ink); }
+
+  /* Connector between two lanes */
+  .link { position: relative; display: grid; place-items: center; height: var(--s-700); }
+  .link::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--line-strong); }
+  .link span { position: relative; padding: var(--s-50) var(--s-100); border-radius: var(--r-full); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); font-family: var(--font-mono); }
+
+  .nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-400); }
+  .three { gap: var(--s-200); }
+  .node { position: relative; border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--bg-raised); }
+  .node.plain, .node > a { padding: var(--s-300); }
+  .node > a { display: flex; flex-direction: column; height: 100%; border-radius: inherit; text-decoration: none; color: inherit; transition: background-color .3s var(--ease); }
+  .node > a:hover { background: var(--bg-sunk); }
+  .node:has(> a:hover) { border-color: var(--line-strong); }
+  .node h3 { margin: 0 0 var(--s-75); display: flex; align-items: center; gap: var(--s-75); }
+  .node p { margin: 0; color: var(--ink-2); }
+  .c { padding: var(--s-25) var(--s-75); border-radius: var(--r-full); background: var(--bg-sunk); color: var(--ink-2); font-family: var(--font-mono); }
+  .path { margin-top: auto; padding-top: var(--s-200); font-family: var(--font-mono); color: var(--ink-3); overflow-wrap: anywhere; }
+  .say { margin-top: var(--s-200) !important; padding: var(--s-100); border-radius: var(--r-lg); background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--code-raised); color: var(--code-ink) !important; font-family: var(--font-mono); }
+
+  /* Arrows between boxes in a row */
+  .chain > li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: calc(var(--s-400) * -1 - 1px); width: var(--s-400); text-align: center; transform: translateY(-50%); color: var(--ink-3); font-size: 18px; line-height: 1; }
+
+  /* Router fans out to three kinds of skill, which all end in the changelog */
+  .run { display: grid; gap: var(--s-400); }
+  .router { border-color: var(--flash); }
+  .run > .node:not(:last-child)::after, .fan::after { content: '↓'; position: absolute; left: 50%; bottom: calc(var(--s-400) * -1 - 1px); height: var(--s-400); display: grid; place-items: center; transform: translateX(-50%); color: var(--ink-3); font-size: 18px; line-height: 1; }
+  .fan { position: relative; gap: var(--s-200); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-100); margin-top: var(--s-600); }
+
+  @media (max-width: 899px) {
+    .page { padding-top: var(--s-800); }
+    .lane { grid-template-columns: minmax(0, 1fr); gap: var(--s-300); padding: var(--s-200); }
+    .nodes { grid-template-columns: minmax(0, 1fr); }
+    .fan, .three { gap: var(--s-100); }
+    .chain > li:not(:last-child)::after { content: '↓'; top: auto; right: auto; left: 50%; bottom: calc(var(--s-400) * -1 - 1px); height: var(--s-400); width: auto; display: grid; place-items: center; transform: translateX(-50%); }
+  }
+</style>

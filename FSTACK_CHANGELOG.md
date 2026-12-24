@@ -30,6 +30,23 @@ installs no new rule files. 77 skills in total (37 playbooks, 32 helpers, 7 prin
 - `node bin/fstack.js init --platform claude-code` in a scratch folder: "Copied 77 skills", including the four new ones.
 - Site: `npm ci`, `npm audit --audit-level=high` (0 vulnerabilities) and `npm run build` pass; 81 pages, up from 77.
 - Not yet tried: running the new skills inside an AI tool on a real task.
+## 2026-12-24 · Add an architecture diagram page to the site
+
+**Pull request:** #15
+
+### Summary
+The site has a new page, `/diagram`, with fstack's own flow diagram of how the repository fits together:
+the installer copying skills into a coding agent, the flash-mode router selecting playbooks, helpers and
+principles, the changelog record, and the manifest, package API and site catalogue that read the same
+files. Every box links to its source on GitHub, and the skill counts come from the skills folder at build
+time. The top navigation bar and the mobile menu have a "Diagram" link to it.
+
+### Files changed
+- `site/src/pages/diagram.astro` (new)
+- `site/src/layouts/Base.astro`
+
+### Evidence
+- Site: `npm run build` in `site/` passes with the new page, checked in Chromium at 1280px and 390px, light and dark.
 
 ## 2026-12-24 · Fix `npm test` on Windows
 
