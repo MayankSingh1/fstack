@@ -1,6 +1,6 @@
 ---
 name: setup-fstack
-description: "Helper skill to configure fstack model roles. Creates the ~/.cursor/rules/fstack-models.mdc file with model assignments for different task types."
+description: "Helper skill to configure fstack. Creates the ~/.cursor/rules/fstack-models.mdc file with model assignments for different task types, and can write an optional product.md that tells every later task what the product is."
 ---
 
 # /setup-fstack
@@ -19,6 +19,7 @@ Configures fstack model roles by creating the `~/.cursor/rules/fstack-models.mdc
 ```
 /setup-fstack
 /setup-fstack configure models
+/setup-fstack product
 ```
 
 ## What It Does
@@ -27,6 +28,7 @@ Configures fstack model roles by creating the `~/.cursor/rules/fstack-models.mdc
 2. Suggests role assignments based on model capabilities
 3. Creates `~/.cursor/rules/fstack-models.mdc`
 4. Explains how flash-mode uses the configuration
+5. On request, writes `product.md` at the repo root (see [Product file](#product-file-optional))
 
 ## Model Roles
 
@@ -156,6 +158,52 @@ After setup, start a new chat so the rule is loaded.
 | `inherit-parent` | Use parent chat's model |
 | Model name | Use that specific model |
 | `[model1, model2]` | Use multiple models (review only) |
+
+## Product file (optional)
+
+`product.md` is one page at the repo root that says what the product is. `/context` reads the relevant lines at the start of a task, so the agent stops guessing who the users are and how to prove a change.
+
+It is opt-in. Write it when the user runs `/setup-fstack product` or says yes when asked. Never create it silently.
+
+- If `product.md` already exists, read it and do not overwrite it.
+- Do not create it inside `node_modules` or inside the fstack package itself.
+- Draft from the repo: README, `package.json`, the app entry, and routes. Ask the user only for facts you cannot see.
+- Leave a field blank when the repo does not say and the user has not answered. Do not invent users, metrics, or constraints.
+- After it exists, the user owns it. Agents quote it and suggest edits. They do not rewrite it.
+
+```markdown
+# Product
+
+## Name
+[Product name]
+
+## Description
+[One sentence: what this product is]
+
+## Who it is for
+[Primary users]
+
+## Primary user tasks
+- [Task the user is trying to finish]
+
+## Non-goals
+- [What this product is not]
+
+## Surfaces
+- [web, mobile, desktop, email, …]
+
+## Design system
+[Where tokens and components live, or "none yet"]
+
+## Run and prove
+- Run: [command]
+- Prove on the real screen: [url or route, and what to capture]
+
+## Constraints
+- Accessibility: [bar, default WCAG 2.2 AA]
+- Browsers / devices: [what must work]
+- Design system: [match existing patterns, or name the system]
+```
 
 ## Customizing for Project Types
 

@@ -1,5 +1,35 @@
 # fstack Changelog
 
+## 2026-12-24 · Port the unreleased October skills
+
+**Playbooks:** authoring-a-skill
+
+### Summary
+The `branch_2` branch from October held six helpers, two playbooks, two rules files and a stray note that never
+reached `main`. Each was compared with what `main` has now. Four became new skills, five were folded into an
+existing skill with the same job, and two were dropped. The content was rewritten on current `main`; `branch_2`
+was not merged.
+
+- **New:** **Verification Loop** playbook, `/context`, `/guardrails`, `/loop-engineering`.
+- **Folded in:** memory into `/context`, agentic into `/guardrails`, harness-improve into `/reflect`,
+  planner into `/swarm` (phased swarm), and the product rule into `/setup-fstack` as an opt-in step.
+- **Dropped:** the always-on guardrails rule (a Cursor-only copy of the helper) and `Untitled`.
+
+Behavior that differs from the October drafts: `product.md` is opt-in and no longer written before every task;
+merging is an Ask permission, so Autopilot Full and Autopilot Stack still work; the installer is unchanged and
+installs no new rule files. 77 skills in total (37 playbooks, 32 helpers, 7 principles and the router).
+
+### Files changed
+- `skills/playbooks/verification-loop/SKILL.md`
+- `skills/helpers/context/SKILL.md`, `skills/helpers/guardrails/SKILL.md`, `skills/helpers/loop-engineering/SKILL.md`
+- `skills/helpers/reflect/SKILL.md`, `skills/helpers/swarm/SKILL.md`, `skills/helpers/setup-fstack/SKILL.md`, `skills/helpers/recall/SKILL.md`
+- `skill.json`, `README.md`, `skills/flash-mode/SKILL.md`, `skills/helpers/flash-help/SKILL.md`
+
+### Evidence
+- `npm test`: all checks passed (77 skills: 37 playbooks, 32 helpers, 7 principles and the router), no warnings.
+- `node bin/fstack.js init --platform claude-code` in a scratch folder: "Copied 77 skills", including the four new ones.
+- Site: `npm ci`, `npm audit --audit-level=high` (0 vulnerabilities) and `npm run build` pass; 81 pages, up from 77.
+- Not yet tried: running the new skills inside an AI tool on a real task.
 ## 2026-12-24 · Add an architecture diagram page to the site
 
 **Pull request:** #15
