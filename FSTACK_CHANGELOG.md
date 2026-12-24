@@ -1,5 +1,17 @@
 # fstack Changelog
 
+## 2026-12-24 · Add the Git diagram to the site navigation
+
+### Summary
+The site's top navigation bar and mobile menu now have a "Diagram" link to the interactive
+architecture diagram of this repository on GitDiagram (https://gitdiagram.com/mayanksingh1/fstack).
+
+### Files changed
+- `site/src/layouts/Base.astro`
+
+### Evidence
+- Site: `npm run build` in `site/` passes, and the link renders in the desktop nav and the mobile menu.
+
 ## 2026-12-24 · Fix `npm test` on Windows
 
 **Pull request:** #12
