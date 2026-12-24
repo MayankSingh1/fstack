@@ -4,6 +4,7 @@ import CopyCommand from '../components/CopyCommand.astro';
 import RouterDemo from '../components/RouterDemo.astro';
 import Icon from '../components/Icon.astro';
 import GitFlow from '../components/GitFlow.astro';
+import UsageFlow from '../components/UsageFlow.astro';
 import { getSkills, counts, pkg, repoUrl, titleOf, roles } from '../lib/skills';
 
 const skills = getSkills();
@@ -57,6 +58,7 @@ const columns = [
   { icon: 'seal-check', label: 'Principles', items: skills.filter((s) => s.type === 'principle') },
 ];
 const helpers = skills.filter((s) => s.type === 'helper');
+const playbookGroups = columns.slice(0, 4).map((col) => ({ label: col.label, count: col.items.length }));
 const principleName = (n: string) => n.replace(/-/g, ' ').replace(/^./, (ch) => ch.toUpperCase());
 
 const faq = [
@@ -185,6 +187,19 @@ const flow = [
           </div>
         </div>
         <p class="caption-2 term-note">Add <code>--global</code> to install for every project. Remove it any time with <code>uninstall</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Usage flow -->
+  <section class="sec" id="flow" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">The flow</p>
+        <h2 id="flow-h" class="heading-3 sec-h">What happens after<br class="br-d" /> you type /flash-mode</h2>
+      </div>
+      <div class="reveal">
+        <UsageFlow groups={playbookGroups} playbooks={c.playbooks} helpers={c.helpers} principles={c.principles} />
       </div>
     </div>
   </section>

@@ -1,0 +1,79 @@
+---
+// What happens between typing /flash-mode and a finished task, drawn as a flow.
+interface Group { label: string; count: number }
+interface Props { groups: Group[]; playbooks: number; helpers: number; principles: number }
+const { groups, playbooks, helpers, principles } = Astro.props;
+---
+<div class="uflow">
+  <ol class="stages">
+    <li>
+      <span class="n caption-3" aria-hidden="true">1</span>
+      <h3 class="title-3">You ask</h3>
+      <p class="body-6">Describe the task in plain words. No need to know which skill to call.</p>
+      <p class="say caption-5"><b>/flash-mode</b> make this button match the Figma file</p>
+    </li>
+    <li class="router">
+      <span class="n caption-3" aria-hidden="true">2</span>
+      <h3 class="title-3">The router picks a playbook</h3>
+      <p class="body-6">It matches your request to one of {playbooks} playbooks.</p>
+      <ul class="groups">
+        {groups.map((g) => <li class="caption-4"><span>{g.label}</span><span class="c">{g.count}</span></li>)}
+      </ul>
+    </li>
+    <li>
+      <span class="n caption-3" aria-hidden="true">3</span>
+      <h3 class="title-3">The agent works the steps</h3>
+      <p class="body-6">The playbook becomes a checklist, worked top to bottom. It calls any of {helpers} helpers, like <code>/a11y</code>, and follows {principles} principles.</p>
+    </li>
+    <li>
+      <span class="n caption-3" aria-hidden="true">4</span>
+      <h3 class="title-3">It shows evidence</h3>
+      <p class="body-6">A pixel diff, an accessibility audit or screenshots of each state. Without evidence the task stays open.</p>
+    </li>
+    <li>
+      <span class="n caption-3" aria-hidden="true">5</span>
+      <h3 class="title-3">It records the change</h3>
+      <p class="body-6">An entry goes into <code>FSTACK_CHANGELOG.md</code>, so the next session and your teammates start with context.</p>
+    </li>
+  </ol>
+
+  <div class="loop">
+    <p class="caption-1 loop-h">Then you choose what happens next</p>
+    <ul>
+      <li class="body-6"><span class="key caption-4">Send a follow-up</span> Stays in the same playbook</li>
+      <li class="body-6"><span class="key caption-4">Say <code>new task</code></span> Goes back to step 2</li>
+      <li class="body-6"><span class="key caption-4">Say <code>exit</code></span> Leaves flash-mode</li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .uflow { display: grid; gap: var(--s-300); }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-400); }
+  .stages > li { position: relative; padding: var(--s-300); border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--bg-raised); }
+  .stages > li.router { border-color: var(--flash); }
+  /* Connector to the next stage */
+  .stages > li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: calc(var(--s-400) * -1); width: var(--s-400); text-align: center; transform: translateY(-50%); color: var(--ink-3); font-size: 18px; line-height: 1; }
+  .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-full); background: var(--ink); color: var(--bg); font-family: var(--font-mono); }
+  .router .n { background: var(--flash); color: var(--flash-ink); }
+  h3 { margin: var(--s-200) 0 var(--s-75); }
+  .stages p { margin: 0; color: var(--ink-2); }
+  .stages code, .loop code { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
+  .say { margin-top: var(--s-200) !important; padding: var(--s-100); border-radius: var(--r-lg); background: var(--code-bg); color: var(--code-ink) !important; font-family: var(--font-mono); }
+  .say b { color: var(--flash); font-weight: 500; }
+  .groups { list-style: none; margin: var(--s-200) 0 0; padding: 0; display: grid; gap: var(--s-50); }
+  .groups li { display: flex; justify-content: space-between; gap: var(--s-100); padding: var(--s-50) var(--s-100); border-radius: var(--r-md); background: var(--bg-sunk); color: var(--ink); }
+  .groups .c { font-family: var(--font-mono); color: var(--ink-3); }
+
+  .loop { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-200) var(--s-400); padding: var(--s-200) var(--s-300); border: 1px dashed var(--line-strong); border-radius: var(--r-2xl); }
+  .loop-h { margin: 0; color: var(--ink); }
+  .loop ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-100) var(--s-400); }
+  .loop li { display: flex; align-items: center; gap: var(--s-100); color: var(--ink-2); }
+  .key { padding: var(--s-25) var(--s-100); border-radius: var(--r-full); background: var(--bg-sunk); color: var(--ink); white-space: nowrap; }
+
+  @media (max-width: 1099px) {
+    .stages { grid-template-columns: 1fr; }
+    .stages > li:not(:last-child)::after { content: '↓'; top: auto; right: auto; left: 50%; bottom: calc(var(--s-400) * -1); height: var(--s-400); width: auto; display: grid; place-items: center; transform: translateX(-50%); }
+    .loop, .loop ul { flex-direction: column; align-items: flex-start; }
+  }
+</style>
