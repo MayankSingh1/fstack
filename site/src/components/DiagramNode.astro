@@ -1,0 +1,31 @@
+---
+// One box in the /diagram flow. A link to its source without JavaScript, a selectable box with it.
+interface Props { node: { id: string; title: string; text: string; path?: string; href?: string; count?: number; say?: string }; router?: boolean }
+const { node, router = false } = Astro.props;
+const Tag = node.href ? 'a' : 'div';
+const attrs = node.href ? { href: node.href } : { tabindex: 0, role: 'button' };
+---
+<Tag class:list={['node', { router }]} data-node={node.id} {...attrs}>
+  <h3 class="title-3">{node.title}{node.count !== undefined && <span class="c caption-4">{node.count}</span>}</h3>
+  <p class="body-6">{node.text}</p>
+  {node.say && <p class="say caption-5">{node.say}</p>}
+  {node.path && <span class="path caption-5">{node.path}</span>}
+</Tag>
+
+<style>
+  .node { display: flex; flex-direction: column; padding: var(--s-300); border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--bg-raised); color: inherit; text-decoration: none; cursor: pointer; transition: border-color .3s var(--ease), box-shadow .3s var(--ease), transform .5s var(--ease), opacity .3s var(--ease); }
+  .node.router { border-color: var(--flash); }
+  :global(.js) .node:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .25); }
+  :global(.has-active) .node { opacity: .4; }
+  :global(.has-active) .node[data-state='near'] { opacity: 1; border-color: var(--line-strong); }
+  :global(.has-active) .node[data-state='self'] { opacity: 1; border-color: var(--flash); box-shadow: 0 0 0 3px color-mix(in srgb, var(--flash) 35%, transparent), 0 8px 24px -12px rgba(0, 0, 0, .25); }
+  h3 { margin: 0 0 var(--s-75); display: flex; align-items: center; gap: var(--s-75); }
+  p { margin: 0; color: var(--ink-2); }
+  .c { padding: var(--s-25) var(--s-75); border-radius: var(--r-full); background: var(--bg-sunk); color: var(--ink-2); font-family: var(--font-mono); }
+  .path { margin-top: auto; padding-top: var(--s-200); font-family: var(--font-mono); color: var(--ink-3); overflow-wrap: anywhere; }
+  .say { margin-top: var(--s-200); padding: var(--s-100); border-radius: var(--r-lg); background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--code-raised); color: var(--code-ink); font-family: var(--font-mono); }
+  @media (prefers-reduced-motion: reduce) {
+    .node { transition: none; }
+    :global(.js) .node:hover { transform: none; }
+  }
+</style>

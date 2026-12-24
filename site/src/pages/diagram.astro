@@ -1,137 +1,401 @@
 ---
-// How the fstack repository fits together, drawn as a flow. Every box links to its source.
+// How the fstack repository fits together, as an interactive flow diagram with a detailed and a simple view.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import DiagramNode from '../components/DiagramNode.astro';
 import { counts, repoUrl } from '../lib/skills';
 
 const c = counts();
 const blob = (p: string) => `${repoUrl}/blob/main/${p}`;
 const tree = (p: string) => `${repoUrl}/tree/main/${p}`;
+
+interface Node { id: string; title: string; text: string; path?: string; href?: string; count?: number; say?: string }
+const n: Record<string, Node> = {
+  you: { id: 'you', title: 'You', text: 'A designer or frontend developer, in a project folder.', say: 'npx fstack-skills init' },
+  cli: { id: 'cli', title: 'CLI installer', text: 'Finds the coding agents in your project and copies the skills folder into each one.', path: 'bin/fstack.js', href: blob('bin/fstack.js') },
+  agent: { id: 'agent', title: 'Your coding agent', text: 'Claude Code, Cursor, Codex and 4 more. The skills now sit in its own skills folder.' },
+  router: { id: 'router', title: 'Flash-mode router', text: 'Reads your request and picks the playbook that fits it.', path: 'skills/flash-mode/SKILL.md', href: blob('skills/flash-mode/SKILL.md') },
+  playbooks: { id: 'playbooks', title: 'Playbooks', count: c.playbooks, text: 'Step by step checklists for design, frontend, shipping and longer runs. The router selects one.', path: 'skills/playbooks/', href: tree('skills/playbooks') },
+  helpers: { id: 'helpers', title: 'Helpers', count: c.helpers, text: 'Small single purpose skills. A playbook calls them, and you can call them directly.', path: 'skills/helpers/', href: tree('skills/helpers') },
+  principles: { id: 'principles', title: 'Principles', count: c.principles, text: 'Guardrails the agent reads before it works, such as showing evidence before calling a task done.', path: 'skills/principles/', href: tree('skills/principles') },
+  changelog: { id: 'changelog', title: 'Changelog record', text: 'Every playbook ends by writing what changed, so the next session starts with context.', path: 'FSTACK_CHANGELOG.md', href: blob('FSTACK_CHANGELOG.md') },
+  api: { id: 'api', title: 'Package API', text: 'Walks the skills folder and reads the manifest, so other tools can find the skill files from code.', path: 'index.js', href: blob('index.js') },
+  manifest: { id: 'manifest', title: 'Skill manifest', text: `Lists all ${c.total} skills with their type and path. The tests check it against the folders.`, path: 'skill.json', href: blob('skill.json') },
+  site: { id: 'site', title: 'Site catalogue', text: "Reads the manifest and the skills at build time to make this website's skill pages.", path: 'site/src/lib/skills.ts', href: blob('site/src/lib/skills.ts') },
+};
+// from, to, what happens, and whether a connector is drawn between the two boxes.
+const edges: [string, string, string, boolean][] = [
+  ['you', 'cli', 'runs init', true],
+  ['cli', 'agent', 'copies the skills into', true],
+  ['you', 'router', 'types /flash-mode for', false],
+  ['agent', 'router', 'loads', false],
+  ['router', 'playbooks', 'selects one of the', true],
+  ['router', 'helpers', 'calls', true],
+  ['router', 'principles', 'reads', true],
+  ['playbooks', 'helpers', 'call', true],
+  ['playbooks', 'changelog', 'end by writing the', true],
+  ['api', 'manifest', 'reads', true],
+  ['site', 'manifest', 'reads', true],
+  ['manifest', 'playbooks', 'lists', false],
+  ['manifest', 'helpers', 'lists', false],
+  ['manifest', 'principles', 'lists', false],
+];
+const order = ['you', 'cli', 'agent', 'router', 'playbooks', 'helpers', 'principles', 'changelog', 'manifest', 'api', 'site'];
+const data = { nodes: n, edges, order };
+
+// The simple view: the same story in plain words, with an everyday comparison for each step.
+const steps = [
+  { icon: 'terminal', title: 'Add fstack to your project', text: 'You type one short command. It copies the instruction files into your AI coding helper, so the helper can read them.', say: 'npx fstack-skills init', like: 'putting a cookbook on the kitchen shelf.' },
+  { icon: 'chat-text', title: 'Ask for what you want', text: 'You type /flash-mode and then describe the job in normal words. You do not need to know any special names.', say: '/flash-mode make this button look like the design', like: 'telling the cook what you feel like eating.' },
+  { icon: 'compass', title: 'fstack picks the right recipe', text: `One file, called the router, reads your request and chooses the best match out of ${c.playbooks} playbooks. A playbook is a checklist for one kind of job.`, like: 'the cook opening the cookbook at the right page.' },
+  { icon: 'list-checks', title: 'The AI follows the steps', text: `It works down the checklist one step at a time. Along the way it can use ${c.helpers} small helpers, and it follows ${c.principles} rules that keep the work careful.`, like: 'following the recipe line by line, using the right tools.' },
+  { icon: 'seal-check', title: 'It shows proof and takes notes', text: 'The AI shows you a screenshot or a test result, so you can see the job really worked. Then it writes down what changed for next time.', like: 'tasting the dish before serving it, then noting what you cooked.' },
+];
+const words = [
+  { term: 'Skill', meaning: `One instruction file the AI can read. fstack has ${c.total} of them.` },
+  { term: 'Playbook', meaning: 'A checklist for a whole job, such as building a page from a design.' },
+  { term: 'Helper', meaning: 'A small skill that does one thing, such as checking colours are easy to read.' },
+  { term: 'Principle', meaning: 'A rule the AI always follows, such as showing proof before saying it is done.' },
+];
 ---
-<Base title="Diagram: how fstack fits together" description={`A flow diagram of the fstack repository: how the installer copies ${c.total} skills into your coding agent, how the flash-mode router picks a playbook, and how the website reads the same files.`} active="diagram">
-  <div class="wrap page">
+<Base title="Diagram: how fstack fits together" description={`An interactive flow diagram of the fstack repository: how the installer copies ${c.total} skills into your coding agent, how the flash-mode router picks a playbook, and how the website reads the same files.`} active="diagram">
+  <div class="wrap page" data-diagram>
     <header class="top">
       <p class="eyebrow">Diagram</p>
       <h1 class="heading-2">How fstack fits together</h1>
-      <p class="body-3 lede">Follow the arrows from the install command to a finished task. Each box is a real file or folder in the repository, and opens its source on GitHub.</p>
+      <p class="body-3 lede">Pick any box to see what it does and what it connects to, or press Play to watch a request travel through fstack. Simple view tells the same story in plain words.</p>
+      <div class="controls" data-controls hidden>
+        <button class="switch" type="button" role="switch" aria-checked="false" data-view-switch>
+          <span class="track" aria-hidden="true"><i></i></span>
+          <span class="body-5">Simple view</span>
+        </button>
+        <button class="btn btn-secondary button-sm play" type="button" data-play>
+          <span class="glyph" aria-hidden="true"></span><span data-play-label>Play the flow</span>
+        </button>
+      </div>
     </header>
 
-    <ol class="flow" aria-label="fstack architecture, top to bottom">
-      <li class="lane">
-        <div class="lane-h">
-          <span class="n caption-3" aria-hidden="true">1</span>
-          <h2 class="title-3">Install</h2>
-          <p class="body-6">One command copies the skills into your agent.</p>
-        </div>
-        <ul class="nodes chain">
-          <li class="node plain">
-            <h3 class="title-3">You</h3>
-            <p class="body-6">A designer or frontend developer, in a project folder.</p>
-            <p class="say caption-5">npx fstack-skills init</p>
-          </li>
-          <li class="node">
-            <a href={blob('bin/fstack.js')}>
-              <h3 class="title-3">CLI installer</h3>
-              <p class="body-6">Finds the coding agents in your project and copies the skills folder into each one.</p>
-              <span class="path caption-5">bin/fstack.js</span>
-            </a>
-          </li>
-          <li class="node plain">
-            <h3 class="title-3">Your coding agent</h3>
-            <p class="body-6">Claude Code, Cursor, Codex and 4 more. The skills now sit in its own skills folder.</p>
-          </li>
-        </ul>
-      </li>
+    <div class="simple" data-view="simple" hidden>
+      <p class="body-3 intro">fstack is a set of instruction files for AI coding helpers. Think of it as a cookbook: you say what you want to make, and the AI follows the right recipe.</p>
+      <div class="rail-wrap">
+        <span class="rail" aria-hidden="true"><i data-rail></i></span>
+        <ol class="steps" aria-label="How fstack works, in five steps">
+          {steps.map((st, i) => (
+            <li class="step" data-step>
+              <span class="badge" aria-hidden="true"><Icon name={st.icon} size={24} /></span>
+              <div class="step-body">
+                <h2>
+                  <button class="step-h" type="button" aria-expanded="true" aria-controls={`step-${i}`}>
+                    <span class="caption-3 num">Step {i + 1}</span>
+                    <span class="title-1">{st.title}</span>
+                  </button>
+                </h2>
+                <div class="panel" id={`step-${i}`}>
+                  <div class="inner">
+                    <p class="body-3">{st.text}</p>
+                    {st.say && <p class="say caption-5">{st.say}</p>}
+                    <p class="like body-6"><b>Like:</b> {st.like}</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="pager" data-pager hidden>
+        <button class="btn btn-secondary button-sm" type="button" data-prev>Back</button>
+        <button class="btn btn-primary button-sm" type="button" data-next>Next step <Icon name="arrow-right" size={16} /></button>
+        <span class="caption-4 count" data-count aria-live="polite"></span>
+      </div>
+      <section class="words" aria-labelledby="words-h">
+        <h2 id="words-h" class="title-2">Four words to know</h2>
+        <dl>
+          {words.map((w) => (
+            <div>
+              <dt class="title-3">{w.term}</dt>
+              <dd class="body-6">{w.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
 
-      <li class="link" aria-hidden="true"><span class="caption-4">then you type /flash-mode</span></li>
-
-      <li class="lane">
-        <div class="lane-h">
-          <span class="n caption-3 flash" aria-hidden="true">2</span>
-          <h2 class="title-3">Run</h2>
-          <p class="body-6">The router turns one request into a worked checklist.</p>
-        </div>
-        <div class="run">
-          <div class="node router">
-            <a href={blob('skills/flash-mode/SKILL.md')}>
-              <h3 class="title-3">Flash-mode router</h3>
-              <p class="body-6">Reads your request and picks the playbook that fits it.</p>
-              <span class="path caption-5">skills/flash-mode/SKILL.md</span>
-            </a>
+    <div class="detailed" data-view="detailed">
+      <ol class="flow" data-flow aria-label="fstack architecture, top to bottom">
+        <li class="lane">
+          <div class="lane-h">
+            <span class="n caption-3" aria-hidden="true">1</span>
+            <h2 class="title-3">Install</h2>
+            <p class="body-6">One command copies the skills into your agent.</p>
           </div>
-          <ul class="nodes fan">
-            <li class="node">
-              <a href={tree('skills/playbooks')}>
-                <h3 class="title-3">Playbooks <span class="c caption-4">{c.playbooks}</span></h3>
-                <p class="body-6">Step by step checklists for design, frontend, shipping and longer runs. The router selects one.</p>
-                <span class="path caption-5">skills/playbooks/</span>
-              </a>
-            </li>
-            <li class="node">
-              <a href={tree('skills/helpers')}>
-                <h3 class="title-3">Helpers <span class="c caption-4">{c.helpers}</span></h3>
-                <p class="body-6">Small single purpose skills. A playbook calls them, and you can call them directly.</p>
-                <span class="path caption-5">skills/helpers/</span>
-              </a>
-            </li>
-            <li class="node">
-              <a href={tree('skills/principles')}>
-                <h3 class="title-3">Principles <span class="c caption-4">{c.principles}</span></h3>
-                <p class="body-6">Guardrails the agent reads before it works, such as showing evidence before calling a task done.</p>
-                <span class="path caption-5">skills/principles/</span>
-              </a>
-            </li>
+          <ul class="nodes chain">
+            {[n.you, n.cli, n.agent].map((x) => <li><DiagramNode node={x} /></li>)}
           </ul>
-          <div class="node out">
-            <a href={blob('FSTACK_CHANGELOG.md')}>
-              <h3 class="title-3">Changelog record</h3>
-              <p class="body-6">Every playbook ends by writing what changed, so the next session starts with context.</p>
-              <span class="path caption-5">FSTACK_CHANGELOG.md</span>
-            </a>
+        </li>
+
+        <li class="link" aria-hidden="true"><span class="caption-4">then you type /flash-mode</span></li>
+
+        <li class="lane">
+          <div class="lane-h">
+            <span class="n caption-3 flash" aria-hidden="true">2</span>
+            <h2 class="title-3">Run</h2>
+            <p class="body-6">The router turns one request into a worked checklist.</p>
           </div>
-        </div>
-      </li>
+          <div class="run">
+            <div class="solo"><DiagramNode node={n.router} router /></div>
+            <ul class="nodes fan">
+              {[n.playbooks, n.helpers, n.principles].map((x) => <li><DiagramNode node={x} /></li>)}
+            </ul>
+            <div class="solo"><DiagramNode node={n.changelog} /></div>
+          </div>
+        </li>
 
-      <li class="link" aria-hidden="true"><span class="caption-4">the same files also feed</span></li>
+        <li class="link" aria-hidden="true"><span class="caption-4">the same files also feed</span></li>
 
-      <li class="lane">
-        <div class="lane-h">
-          <span class="n caption-3" aria-hidden="true">3</span>
-          <h2 class="title-3">Package and website</h2>
-          <p class="body-6">Nothing is written twice. Both read the skills folder.</p>
+        <li class="lane">
+          <div class="lane-h">
+            <span class="n caption-3" aria-hidden="true">3</span>
+            <h2 class="title-3">Package and website</h2>
+            <p class="body-6">Nothing is written twice. Both read the skills folder.</p>
+          </div>
+          <ul class="nodes three">
+            {[n.api, n.manifest, n.site].map((x) => <li><DiagramNode node={x} /></li>)}
+          </ul>
+        </li>
+      </ol>
+
+      <aside class="dock" data-dock hidden aria-live="polite" aria-label="Selected box">
+        <div class="dock-main">
+          <p class="title-3 dock-t" data-dock-title></p>
+          <p class="body-6 dock-x" data-dock-text></p>
+          <div class="dg-chips" data-dock-links></div>
         </div>
-        <ul class="nodes three">
-          <li class="node">
-            <a href={blob('skill.json')}>
-              <h3 class="title-3">Skill manifest</h3>
-              <p class="body-6">Lists all {c.total} skills with their type and path. The tests check it against the folders.</p>
-              <span class="path caption-5">skill.json</span>
-            </a>
-          </li>
-          <li class="node">
-            <a href={blob('index.js')}>
-              <h3 class="title-3">Package API</h3>
-              <p class="body-6">Walks the skills folder, so other tools can find the skill files from code.</p>
-              <span class="path caption-5">index.js</span>
-            </a>
-          </li>
-          <li class="node">
-            <a href={blob('site/src/lib/skills.ts')}>
-              <h3 class="title-3">Site catalogue</h3>
-              <p class="body-6">Reads the manifest and the skills at build time to make this website's skill pages.</p>
-              <span class="path caption-5">site/src/lib/skills.ts</span>
-            </a>
-          </li>
-        </ul>
-      </li>
-    </ol>
+        <div class="dock-side">
+          <a class="btn btn-primary button-sm" data-dock-src href={repoUrl}>Open source <Icon name="arrow-right" size={16} /></a>
+          <button class="icon-x" type="button" data-dock-close aria-label="Close"><Icon name="x" size={16} /></button>
+        </div>
+      </aside>
+    </div>
 
     <div class="actions">
       <a class="btn btn-primary" href="/skills">Browse all {c.total} skills <Icon name="arrow-right" size={16} /></a>
       <a class="btn btn-secondary" href="/#flow">See the flash-mode steps</a>
     </div>
   </div>
+  <script type="application/json" id="dg-data" is:inline set:html={JSON.stringify(data)} />
 </Base>
+
+<script>
+  interface N { id: string; title: string; text: string; href?: string }
+  const root = document.querySelector<HTMLElement>('[data-diagram]')!;
+  const data = JSON.parse(document.getElementById('dg-data')!.textContent || '{}') as { nodes: Record<string, N>; edges: [string, string, string, boolean][]; order: string[] };
+  const q = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const sw = q<HTMLButtonElement>('[data-view-switch]');
+  const simple = q('[data-view="simple"]');
+  const detailed = q('[data-view="detailed"]');
+  const flow = q('[data-flow]');
+  const playBtn = q<HTMLButtonElement>('[data-play]');
+  const playLabel = q('[data-play-label]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+
+  /* ---------- Detailed view: select a box, light up what it connects to ---------- */
+  const cards = new Map<string, HTMLElement>();
+  flow.querySelectorAll<HTMLElement>('[data-node]').forEach((el) => cards.set(el.dataset.node!, el));
+  const dock = q('[data-dock]');
+  const dockLinks = q('[data-dock-links]');
+  const dockSrc = q<HTMLAnchorElement>('[data-dock-src]');
+  let pinned: string | null = null;
+  let hover: string | null = null;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'dg-wires');
+  svg.setAttribute('aria-hidden', 'true');
+  flow.append(svg);
+  const wires = data.edges.filter((e) => e[3]).map(([from, to]) => {
+    const g = document.createElementNS(NS, 'g');
+    const line = document.createElementNS(NS, 'path');
+    const head = document.createElementNS(NS, 'polygon');
+    g.setAttribute('class', 'dg-wire');
+    g.append(line, head);
+    svg.append(g);
+    return { from, to, g, line, head };
+  });
+
+  function draw() {
+    if (detailed.hidden) return;
+    const o = flow.getBoundingClientRect();
+    for (const w of wires) {
+      const a = cards.get(w.from)!.getBoundingClientRect();
+      const b = cards.get(w.to)!.getBoundingClientRect();
+      const ay = a.top + a.height / 2 - o.top, by = b.top + b.height / 2 - o.top;
+      let d = '', pts = '';
+      if (Math.abs(ay - by) < Math.min(a.height, b.height) / 2) {
+        // Side by side: a straight connector across the gap.
+        const right = b.left > a.left;
+        const x1 = (right ? a.right : a.left) - o.left + (right ? 4 : -4);
+        const x2 = (right ? b.left : b.right) - o.left + (right ? -4 : 4);
+        const s = right ? -1 : 1;
+        d = `M${x1} ${ay}H${x2 + s * 7}`;
+        pts = `${x2},${ay} ${x2 + s * 8},${ay - 4.5} ${x2 + s * 8},${ay + 4.5}`;
+      } else {
+        // Stacked: a curve from the bottom of one box to the top of the next.
+        // A wide box spreads its connectors, so three curves do not start from one point.
+        const mid = (r: DOMRect) => r.left + r.width / 2 - o.left;
+        const wide = (r: DOMRect, other: DOMRect) => r.width > other.width * 1.5;
+        const ax = wide(a, b) ? mid(a) + (mid(b) - mid(a)) * 0.4 : mid(a);
+        const bx = wide(b, a) ? mid(a) : mid(b);
+        const y1 = a.bottom - o.top + 4, y2 = b.top - o.top - 4, k = (y2 - y1) * 0.55;
+        d = `M${ax} ${y1}C${ax} ${y1 + k},${bx} ${y2 - 7 - k},${bx} ${y2 - 7}`;
+        pts = `${bx},${y2} ${bx - 4.5},${y2 - 8} ${bx + 4.5},${y2 - 8}`;
+      }
+      w.line.setAttribute('d', d);
+      w.head.setAttribute('points', pts);
+    }
+  }
+
+  function paint() {
+    const active = hover || pinned;
+    const near = new Set<string>();
+    if (active) {
+      for (const [f, t] of data.edges) { if (f === active) near.add(t); if (t === active) near.add(f); }
+    }
+    flow.classList.toggle('has-active', !!active);
+    cards.forEach((el, id) => {
+      el.dataset.state = id === active ? 'self' : near.has(id) ? 'near' : '';
+      el.setAttribute('aria-pressed', String(id === pinned));
+    });
+    for (const w of wires) w.g.classList.toggle('on', !!active && (w.from === active || w.to === active));
+  }
+
+  function chip(label: string, id: string) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dg-chip';
+    b.textContent = label;
+    b.addEventListener('click', () => { stop(); pin(id, true); });
+    return b;
+  }
+
+  function pin(id: string | null, reveal = false) {
+    pinned = id;
+    hover = null;
+    if (id) {
+      const node = data.nodes[id];
+      q('[data-dock-title]').textContent = node.title;
+      q('[data-dock-text]').textContent = node.text;
+      dockLinks.replaceChildren();
+      for (const [f, t, label] of data.edges) {
+        if (f === id) dockLinks.append(chip(`${label} → ${data.nodes[t].title}`, t));
+        if (t === id) dockLinks.append(chip(`← from ${data.nodes[f].title}`, f));
+      }
+      dockSrc.hidden = !node.href;
+      if (node.href) dockSrc.href = node.href;
+      if (reveal) cards.get(id)!.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    }
+    dock.hidden = !id;
+    paint();
+  }
+
+  cards.forEach((el, id) => {
+    el.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      stop();
+      pin(pinned === id ? null : id);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (el.tagName !== 'A' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.click(); }
+    });
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = id; paint(); } });
+    el.addEventListener('pointerleave', () => { hover = null; paint(); });
+    el.addEventListener('focus', () => { hover = id; paint(); });
+    el.addEventListener('blur', () => { hover = null; paint(); });
+  });
+  q('[data-dock-close]').addEventListener('click', () => { stop(); pin(null); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pinned) { stop(); pin(null); } });
+
+  /* ---------- Simple view: one step open at a time, with a progress rail ---------- */
+  const stepEls = Array.from(simple.querySelectorAll<HTMLElement>('[data-step]'));
+  const rail = q('[data-rail]');
+  const count = q('[data-count]');
+  const prev = q<HTMLButtonElement>('[data-prev]');
+  const next = q<HTMLButtonElement>('[data-next]');
+  let at = 0;
+
+  function placeRail() {
+    if (simple.hidden) return;
+    const first = stepEls[0].querySelector('.badge')!.getBoundingClientRect();
+    const cur = stepEls[at].querySelector('.badge')!.getBoundingClientRect();
+    rail.style.height = `${cur.top - first.top}px`;
+  }
+  function open(i: number, reveal = false) {
+    at = Math.max(0, Math.min(stepEls.length - 1, i));
+    stepEls.forEach((el, k) => {
+      el.classList.toggle('open', k === at);
+      el.classList.toggle('done', k < at);
+      el.querySelector('.step-h')!.setAttribute('aria-expanded', String(k === at));
+    });
+    prev.disabled = at === 0;
+    next.disabled = at === stepEls.length - 1;
+    count.textContent = `Step ${at + 1} of ${stepEls.length}`;
+    placeRail();
+    if (reveal) stepEls[at].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  }
+  stepEls.forEach((el, i) => el.querySelector('.step-h')!.addEventListener('click', () => { stop(); open(i); }));
+  prev.addEventListener('click', () => { stop(); open(at - 1); });
+  next.addEventListener('click', () => { stop(); open(at + 1); });
+  simple.addEventListener('transitionend', placeRail);
+
+  /* ---------- Play: walk through the flow in whichever view is showing ---------- */
+  let timer = 0;
+  function stop() {
+    if (!timer) return;
+    clearTimeout(timer);
+    timer = 0;
+    playBtn.classList.remove('playing');
+    playLabel.textContent = 'Play the flow';
+  }
+  function play() {
+    const inSimple = !simple.hidden;
+    const total = inSimple ? stepEls.length : data.order.length;
+    let i = 0;
+    playBtn.classList.add('playing');
+    playLabel.textContent = 'Stop';
+    const tick = () => {
+      if (inSimple) open(i, true); else pin(data.order[i], true);
+      i += 1;
+      timer = i < total ? window.setTimeout(tick, inSimple ? 2600 : 1700) : window.setTimeout(stop, 1200);
+    };
+    tick();
+  }
+  playBtn.addEventListener('click', () => (timer ? stop() : play()));
+
+  /* ---------- Simple and detailed toggle. The choice is kept for the next visit. ---------- */
+  function show(on: boolean) {
+    stop();
+    sw.setAttribute('aria-checked', String(on));
+    simple.hidden = !on;
+    detailed.hidden = on;
+    if (on) { pin(null); open(at); } else draw();
+  }
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('diagram-view'); } catch (e) {}
+  const fromUrl = new URLSearchParams(location.search).get('view');
+  q('[data-controls]').hidden = false;
+  q('[data-pager]').hidden = false;
+  open(0);
+  show((fromUrl || saved) === 'simple');
+  sw.addEventListener('click', () => {
+    const on = sw.getAttribute('aria-checked') !== 'true';
+    show(on);
+    try { localStorage.setItem('diagram-view', on ? 'simple' : 'detailed'); } catch (e) {}
+  });
+
+  new ResizeObserver(() => { draw(); placeRail(); }).observe(root);
+  document.fonts?.ready.then(() => { draw(); placeRail(); });
+</script>
 
 <style>
   .page { padding-top: var(--s-900); padding-bottom: var(--s-700); }
@@ -139,7 +403,56 @@ const tree = (p: string) => `${repoUrl}/tree/main/${p}`;
   h1 { margin: 0; }
   .lede { margin: var(--s-200) 0 0; color: var(--ink-2); }
 
-  .flow { list-style: none; margin: var(--s-600) 0 0; padding: 0; display: grid; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-100); margin-top: var(--s-300); }
+  .controls[hidden], .pager[hidden], .dock[hidden], .detailed[hidden], .simple[hidden] { display: none; }
+  .switch { display: inline-flex; align-items: center; gap: var(--s-100); padding: var(--s-75) var(--s-200) var(--s-75) var(--s-75); border: 0; border-radius: var(--r-full); background: var(--bg-sunk); color: var(--ink); cursor: pointer; font: inherit; }
+  .track { position: relative; width: 40px; height: 24px; border-radius: var(--r-full); background: var(--line-strong); transition: background-color .3s var(--ease); }
+  .track i { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: var(--r-full); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .3s var(--ease); }
+  .switch[aria-checked='true'] .track { background: var(--flash); }
+  .switch[aria-checked='true'] .track i { transform: translateX(16px); }
+  .play { border-radius: var(--r-full); }
+  .glyph { width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; }
+  .play.playing .glyph { width: 9px; height: 9px; border: 0; border-radius: 2px; background: currentColor; }
+
+  /* ---------- Simple view ---------- */
+  .simple { max-width: 728px; margin-top: var(--s-600); }
+  .intro { margin: 0; color: var(--ink-2); }
+  .rail-wrap { position: relative; margin-top: var(--s-400); }
+  .rail { position: absolute; top: 24px; bottom: 24px; left: 23px; width: 2px; border-radius: var(--r-full); background: var(--line); }
+  .rail i { display: block; width: 100%; height: 0; border-radius: inherit; background: var(--flash); transition: height .5s var(--ease); }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-200); }
+  .step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s-300); align-items: start; }
+  .badge { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-full); background: var(--flash); color: var(--flash-ink); box-shadow: 0 0 0 4px var(--bg); transition: background-color .3s var(--ease), color .3s var(--ease), transform .5s var(--ease); }
+  .js .step:not(.open):not(.done) .badge { background: var(--bg-sunk); color: var(--ink-3); }
+  .js .step.done .badge { background: var(--ink); color: var(--bg); }
+  .js .step.open .badge { transform: scale(1.08); }
+  .step-body { border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--bg-raised); transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+  .js .step.open .step-body { border-color: var(--flash); box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .18); }
+  .step h2 { margin: 0; }
+  .step-h { display: grid; gap: var(--s-25); width: 100%; padding: var(--s-200) var(--s-300); border: 0; border-radius: var(--r-2xl); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .js .step:not(.open) .step-h:hover { background: var(--bg-sunk); }
+  .num { color: var(--ink-3); font-family: var(--font-mono); }
+  .panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .5s var(--ease); }
+  .inner { overflow: hidden; min-height: 0; padding: 0 var(--s-300) var(--s-300); transition: padding .5s var(--ease), opacity .3s var(--ease), visibility .5s; }
+  .js .step:not(.open) .panel { grid-template-rows: 0fr; }
+  .js .step:not(.open) .inner { padding-bottom: 0; opacity: 0; visibility: hidden; }
+  .inner p.body-3 { margin: 0; color: var(--ink-2); }
+  .say { margin: var(--s-200) 0 0; padding: var(--s-100); border-radius: var(--r-lg); background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--code-raised); color: var(--code-ink); font-family: var(--font-mono); }
+  .like { margin: var(--s-200) 0 0; padding: var(--s-100) var(--s-200); border-radius: var(--r-lg); background: var(--bg-sunk); color: var(--ink-2); }
+  .like b { color: var(--ink); font-weight: 500; }
+  .pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-100); margin: var(--s-300) 0 0 calc(48px + var(--s-300)); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .count { margin-left: var(--s-100); color: var(--ink-3); font-family: var(--font-mono); }
+  .words { margin-top: var(--s-600); }
+  .words h2 { margin: 0 0 var(--s-200); }
+  .words dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-200); }
+  .words dl > div { padding: var(--s-200) var(--s-300); border: 1px solid var(--line); border-radius: var(--r-2xl); transition: border-color .3s var(--ease), transform .5s var(--ease); }
+  .words dl > div:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .words dd { margin: var(--s-50) 0 0; color: var(--ink-2); }
+
+  /* ---------- Detailed view ---------- */
+  .detailed { margin-top: var(--s-600); }
+  .flow { position: relative; list-style: none; margin: 0; padding: 0; display: grid; }
   .lane { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-400); padding: var(--s-300); border: 1px solid var(--line); border-radius: var(--r-3xl); background: var(--bg-sunk); }
   .lane-h h2 { margin: var(--s-200) 0 var(--s-50); }
   .lane-h p { margin: 0; color: var(--ink-2); }
@@ -152,34 +465,69 @@ const tree = (p: string) => `${repoUrl}/tree/main/${p}`;
   .link span { position: relative; padding: var(--s-50) var(--s-100); border-radius: var(--r-full); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); font-family: var(--font-mono); }
 
   .nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-400); }
-  .three { gap: var(--s-200); }
-  .node { position: relative; border: 1px solid var(--line); border-radius: var(--r-2xl); background: var(--bg-raised); }
-  .node.plain, .node > a { padding: var(--s-300); }
-  .node > a { display: flex; flex-direction: column; height: 100%; border-radius: inherit; text-decoration: none; color: inherit; transition: background-color .3s var(--ease); }
-  .node > a:hover { background: var(--bg-sunk); }
-  .node:has(> a:hover) { border-color: var(--line-strong); }
-  .node h3 { margin: 0 0 var(--s-75); display: flex; align-items: center; gap: var(--s-75); }
-  .node p { margin: 0; color: var(--ink-2); }
-  .c { padding: var(--s-25) var(--s-75); border-radius: var(--r-full); background: var(--bg-sunk); color: var(--ink-2); font-family: var(--font-mono); }
-  .path { margin-top: auto; padding-top: var(--s-200); font-family: var(--font-mono); color: var(--ink-3); overflow-wrap: anywhere; }
-  .say { margin-top: var(--s-200) !important; padding: var(--s-100); border-radius: var(--r-lg); background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--code-raised); color: var(--code-ink) !important; font-family: var(--font-mono); }
+  .nodes > li, .solo { position: relative; display: grid; }
+  .run { display: grid; gap: var(--s-700); }
 
-  /* Arrows between boxes in a row */
-  .chain > li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: calc(var(--s-400) * -1 - 1px); width: var(--s-400); text-align: center; transform: translateY(-50%); color: var(--ink-3); font-size: 18px; line-height: 1; }
+  /* Arrows without JavaScript, and on small screens where boxes stack */
+  .chain > li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: calc(var(--s-400) * -1); width: var(--s-400); text-align: center; transform: translateY(-50%); color: var(--ink-3); font-size: 18px; line-height: 1; }
+  .run > :not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: calc(var(--s-700) * -1); height: var(--s-700); display: grid; place-items: center; transform: translateX(-50%); color: var(--ink-3); font-size: 18px; line-height: 1; }
+  .run > .fan { position: relative; }
 
-  /* Router fans out to three kinds of skill, which all end in the changelog */
-  .run { display: grid; gap: var(--s-400); }
-  .router { border-color: var(--flash); }
-  .run > .node:not(:last-child)::after, .fan::after { content: '↓'; position: absolute; left: 50%; bottom: calc(var(--s-400) * -1 - 1px); height: var(--s-400); display: grid; place-items: center; transform: translateX(-50%); color: var(--ink-3); font-size: 18px; line-height: 1; }
-  .fan { position: relative; gap: var(--s-200); }
+  /* Info panel for the selected box */
+  .dock { position: sticky; bottom: var(--s-200); z-index: 50; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-300); max-width: 880px; margin: var(--s-300) auto 0; padding: var(--s-200) var(--s-200) var(--s-200) var(--s-300); border-radius: var(--r-2xl); background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--line-strong), 0 16px 40px -12px rgba(0, 0, 0, .35); animation: rise .5s var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--s-200)); } }
+  .dock-main { min-width: 0; }
+  .dock-t { margin: 0; }
+  .dock-x { margin: var(--s-25) 0 0; color: var(--ink-2); }
+  .dock-side { display: flex; align-items: center; gap: var(--s-50); flex: none; }
+  .dock-side a[hidden] { display: none; }
+  .icon-x { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-lg); background: none; color: var(--ink-2); cursor: pointer; }
+  .icon-x:hover { color: var(--ink); background: var(--bg-sunk); }
 
   .actions { display: flex; flex-wrap: wrap; gap: var(--s-100); margin-top: var(--s-600); }
 
+  @media (min-width: 900px) {
+    /* The script draws the connectors, so the text arrows step aside. */
+    .js .chain > li::after, .js .run > ::after { display: none; }
+  }
   @media (max-width: 899px) {
     .page { padding-top: var(--s-800); }
     .lane { grid-template-columns: minmax(0, 1fr); gap: var(--s-300); padding: var(--s-200); }
     .nodes { grid-template-columns: minmax(0, 1fr); }
     .fan, .three { gap: var(--s-100); }
-    .chain > li:not(:last-child)::after { content: '↓'; top: auto; right: auto; left: 50%; bottom: calc(var(--s-400) * -1 - 1px); height: var(--s-400); width: auto; display: grid; place-items: center; transform: translateX(-50%); }
+    .run { gap: var(--s-400); }
+    .run > :not(:last-child)::after { bottom: calc(var(--s-400) * -1); height: var(--s-400); }
+    .chain > li:not(:last-child)::after { content: '↓'; top: auto; right: auto; left: 50%; bottom: calc(var(--s-400) * -1); height: var(--s-400); width: auto; display: grid; place-items: center; transform: translateX(-50%); }
+    .step { grid-template-columns: 40px minmax(0, 1fr); gap: var(--s-200); }
+    .badge { width: 40px; height: 40px; }
+    .rail { left: 19px; top: 20px; bottom: 20px; }
+    .step-h { padding: var(--s-200); }
+    .inner { padding: 0 var(--s-200) var(--s-200); }
+    .pager { margin-left: 0; }
+    .words dl { grid-template-columns: minmax(0, 1fr); }
+    .dock { flex-direction: column; gap: var(--s-200); bottom: var(--s-100); padding: var(--s-200); }
+    .dock-side { width: 100%; justify-content: space-between; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .track, .track i, .rail i, .panel, .inner, .badge, .words dl > div { transition: none; }
+    .dock { animation: none; }
+    .words dl > div:hover, .js .step.open .badge { transform: none; }
+  }
+</style>
+
+<style is:global>
+  /* Parts the script creates: connectors between boxes and the chips in the info panel. */
+  .dg-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .dg-wire { color: var(--ink-3); transition: color .3s var(--ease), opacity .3s var(--ease); }
+  .dg-wire path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  .dg-wire polygon { fill: currentColor; }
+  .has-active .dg-wire { opacity: .3; }
+  .has-active .dg-wire.on { opacity: 1; color: var(--flash-text); }
+  .dg-wire.on path { stroke-width: 2; stroke-dasharray: 6 6; animation: dg-flow .7s linear infinite; }
+  @keyframes dg-flow { to { stroke-dashoffset: -12; } }
+  .dg-chips { display: flex; flex-wrap: wrap; gap: var(--s-50); margin-top: var(--s-100); }
+  .dg-chip { padding: var(--s-50) var(--s-100); border: 0; border-radius: var(--r-lg); text-align: left; background: var(--bg-sunk); color: var(--ink); font: 500 12px/16px var(--font-mono); cursor: pointer; transition: background-color .3s var(--ease); }
+  .dg-chip:hover { background: var(--line); }
+  @media (max-width: 899px) { .dg-wires { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .dg-wire.on path { animation: none; } }
 </style>
