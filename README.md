@@ -31,13 +31,13 @@ Covers the flow from research and design through frontend build, review, raising
 
 ## What is fstack?
 
-fstack is a collection of **73 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
+fstack is a collection of **77 AI agent skills** that help designers and frontend developers work faster and more consistently. It provides:
 
 | Feature | Description |
 |---------|-------------|
 | **Sticky Router** | One command (`/flash-mode`) that understands your intent and picks the right workflow |
-| **36 Playbooks** | Step-by-step workflows for design, frontend, shipping, and session management |
-| **29 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
+| **37 Playbooks** | Step-by-step workflows for design, frontend, shipping, and session management |
+| **32 Helpers** | Quick-access tools for specific tasks like accessibility checks, code review, and documentation |
 | **7 Principles** | Guardrails that keep your work consistent and high-quality |
 
 ### Who is this for?
@@ -207,13 +207,13 @@ After `/flash-mode` is invoked:
 
 ## Skills Reference
 
-fstack includes **73 skills** organized into four categories:
+fstack includes **77 skills** organized into four categories:
 
 | Category | Count | Description |
 |----------|-------|-------------|
 | [Flash Mode](#flash-mode-router) | 1 | The main router |
-| [Playbooks](#playbooks) | 36 | Multi-step workflows |
-| [Helpers](#helpers) | 29 | Quick-access tools |
+| [Playbooks](#playbooks) | 37 | Multi-step workflows |
+| [Helpers](#helpers) | 32 | Quick-access tools |
 | [Principles](#principles) | 7 | Automatic guardrails |
 
 ---
@@ -321,6 +321,7 @@ Workflows for complex multi-step or autonomous work.
 | Autopilot Stack | "land as stack" | Queue as linear reviewed stack — maintains dependencies |
 | Authoring a Skill | "write a skill" | Create or edit SKILL.md files — follows skill authoring conventions |
 | Design Harness | "iterate until it's great", "design harness" | Planner writes the spec, Generator builds, a separate skeptical Evaluator scores it on the live screen (Design quality, Originality, Craft, Functionality + YAML rubrics) and sends critique back until it passes or plateaus |
+| Verification Loop | "verify before ship", "retry until the rubric passes" | Wrap finished work in a frozen rubric, grade it with commands first, and retry with the failing rows as feedback, up to 3 attempts |
 
 ---
 
@@ -362,7 +363,7 @@ Tools for design decisions and parallel work.
 |-------|---------|-------------|
 | Architect | `/architect` | Design component API before building — props, state, composition |
 | Arena | `/arena` | Run competing attempts, pick best, graft winning ideas together |
-| Swarm | `/swarm` | Parallel workers across slices — divide work, combine results |
+| Swarm | `/swarm` | Parallel workers across slices — divide work, combine results. Can run one job as phases with a board and handoffs |
 | TDD | `/tdd` | Test-driven development for UI — red, green, refactor cycle |
 
 #### Meta & Learning Helpers
@@ -371,7 +372,8 @@ Tools for improving your workflow.
 
 | Skill | Command | Description |
 |-------|---------|-------------|
-| Reflect | `/reflect` | Turn learnings into skill edits — mines patterns from your work |
+| Reflect | `/reflect` | Turn learnings into skill edits — mines patterns from your work, and fixes misses that repeat across tasks |
+| Loop Engineering | `/loop-engineering` | A map of the four agent loops (do, grade, trigger, improve) and which fstack skill owns each |
 | Automate Me | `/automate-me` | Create a personal mode from your patterns — captures your preferences |
 | Correct | `/correct` | Stop repeated mistakes — adds guardrails to prevent specific errors |
 | Figure It Out | `/figure-it-out` | Create a custom playbook when none fits — for novel situations |
@@ -393,7 +395,9 @@ Tools for configuration and help.
 
 | Skill | Command | Description |
 |-------|---------|-------------|
-| Setup fstack | `/setup-fstack` | Configure model roles — which models handle which work types |
+| Setup fstack | `/setup-fstack` | Configure model roles — which models handle which work types. Optionally writes `product.md` |
+| Context | `/context` | Choose what a task may read (a context pack) and where a lasting fact is stored |
+| Guardrails | `/guardrails` | Check whether an action is allowed and how much authority it gets — blocks with a named permission |
 | Create Verification Skill | `/create-verification-skill` | Generate a project-local verification skill — custom checks for your repo |
 | Maintain Verification Skill | `/maintain-verification-skill` | Keep verification skill current — updates as your project evolves |
 | Show Me Your Work | `/show-me-your-work` | Decision log for auditable trail — records choices and rationale |
@@ -555,7 +559,7 @@ fstack/
     │   ├── smallest-change/
     │   ├── states-are-design/
     │   └── design-system-consistency/
-    ├── playbooks/                      # 36 playbook skills
+    ├── playbooks/                      # 37 playbook skills
     │   ├── investigation/
     │   ├── prototype/
     │   ├── design/
@@ -594,8 +598,9 @@ fstack/
     │   ├── autopilot-full/
     │   ├── autopilot-stack/
     │   ├── authoring-a-skill/
-    │   └── design-harness/             # roles/, criteria, calibration, rubrics/
-    └── helpers/                        # 29 helper skills
+    │   ├── design-harness/             # roles/, criteria, calibration, rubrics/
+    │   └── verification-loop/
+    └── helpers/                        # 32 helper skills
         ├── how-ui/
         ├── why-this-design/
         ├── teach/
@@ -612,6 +617,7 @@ fstack/
         ├── tdd/
         ├── reflect/
         ├── automate-me/
+        ├── loop-engineering/
         ├── correct/
         ├── figure-it-out/
         ├── technical-writing/
@@ -621,6 +627,8 @@ fstack/
         ├── ux-psychology/              # SKILL.md + concepts/ (17) + checklists/ + guides/ (ethics)
         ├── changelog-notetaker/
         ├── setup-fstack/
+        ├── context/
+        ├── guardrails/
         ├── create-verification-skill/
         ├── maintain-verification-skill/
         ├── show-me-your-work/
@@ -718,7 +726,7 @@ These skills are fstack originals for design/frontend work:
 | Aspect | pstack | fstack |
 |--------|--------|--------|
 | Focus | Full engineering workflow | Design + frontend focus |
-| Skills | 30+ skills | 73 skills |
+| Skills | 30+ skills | 77 skills |
 | Router | `/poteto-mode` | `/flash-mode` |
 | Review | `/interrogate` | `/critique` |
 | Investigation | `/how`, `/why` | `/how-ui`, `/why-this-design` |
@@ -760,3 +768,4 @@ Releases and changelog notes: [GitHub Releases](https://github.com/MayankSingh1/
 - UX laws content (`/ux-laws`) is a summary of, and fully credited to, [Laws of UX](https://lawsofux.com) by **Jon Yablonski** — *Laws of UX: Using Psychology to Design Better Products & Services* (O'Reilly Media, 2020). Get the book for the full treatment.
 - UX psychology content (`/ux-psychology` and the First Impression Audit, Emotional Moments, Conversational Agent Design and Long-Term Experience playbooks) summarizes and applies, in our own words, **Phil Turner** — *A Psychology of User Experience: Involvement, Affect and Aesthetics* (Springer, 2017). Original researchers are credited in each concept file. Read the book for the full arguments.
 - Design Harness (`design-harness` playbook and `/design-eval`) is based on Anthropic's [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) (Prithvi Rajasekaran, 2026). Its rubric schema and lessons layer are adapted from **Bill Guo**'s [harness-designing-plugin](https://github.com/BilLogic/harness-designing-plugin) (MIT); the rubric criteria are written for fstack.
+- `/loop-engineering` adapts the four-loop model from LangChain's [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering). The autonomy levels in `/guardrails` adapt the [Agentic UX framework](https://aiuxplayground.com/frameworks/agentic) from AI UX Playground.

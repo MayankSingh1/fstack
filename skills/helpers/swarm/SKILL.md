@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "Fan out N parallel workers for coverage, races, or exploration. Each reports PASS/ISSUES/BLOCKED. Parent aggregates and returns one report. Use for /swarm, 'swarm this', or parallel work across slices."
+description: "Fan out N parallel workers for coverage, races, or exploration. Each reports PASS/ISSUES/BLOCKED. Parent aggregates and returns one report. Can run one job as several phases with a visible board and a handoff between them. Use for /swarm, 'swarm this', parallel work across slices, or 'plan this and swarm the phases'."
 disable-model-invocation: true
 ---
 
@@ -205,6 +205,64 @@ Each worker:
 - Verify naming
 - Report violations
 ```
+
+## Phased swarm
+
+Use this when one job needs several swarms in a row, and each depends on the one before: research, then draft, then check. People should be able to see who owns each step, what passed between steps, and where a person approves.
+
+| Situation | Use instead |
+|-----------|-------------|
+| One parallel batch, no later phases | A normal swarm (Phases A to D above) |
+| A program of PRs and workstreams | **Orchestrate** |
+| A stacked landing sequence | **Multi-Phase Plan** |
+
+Skip the board when the run would finish before the board is useful.
+
+### 1. Write the board
+
+Write it before any worker starts. Each phase has an owner, what it takes in, what it delivers, and whether a person must approve.
+
+```text
+PHASE BOARD
+| Phase | Owner | Status | Handoff in | Deliverable | Gate |
+| 1 Research | swarm | pending | user job | notes | no |
+| 2 Draft | swarm | pending | phase 1 notes | spec | yes, before export |
+```
+
+Status values: `pending`, `running`, `passed`, `issues`, `blocked`, `skipped`. Update the row whenever the status changes. A failed phase names the error on its row.
+
+### 2. Get the board accepted
+
+Show the board and stop. The user may reorder or drop phases. Do not fan out until they accept it, unless they already said to run the plan as written.
+
+### 3. Swarm one phase
+
+Run Phases A to C above as a partition: non-overlapping slices, one worker per slice, no shared file edits.
+
+### 4. Write the handoff
+
+The parent writes one packet per phase. Workers do not.
+
+```text
+HANDOFF
+Phase: [name]
+Status: passed | issues | blocked
+Deliverable: [what the next phase may use]
+Evidence: [paths or command output]
+Dropped: [worker notes that did not make the packet]
+```
+
+The next phase reads this packet and its own board row. It does not read worker scratch or an earlier phase's raw output.
+
+### 5. Gate or continue
+
+Pause before a phase that can spend money, send a message, or delete. Say which phase and what it will change, then wait. A phase with no gate continues from the handoff packet.
+
+### 6. Retry only the failed phase
+
+If a phase ends `issues` or `blocked`, rerun that phase with the failure in the brief. Do not rerun phases already marked `passed`.
+
+Report the final board and the last handoff in Phase D.
 
 ## Guardrails
 
