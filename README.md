@@ -451,7 +451,22 @@ Models: claude-opus, claude-sonnet
 
 ## Prose
 Model: claude-opus
+
+## Parallel work
+swarm workers: claude-haiku
+arena runners: claude-opus, claude-sonnet
 ```
+
+### Which Model Fits Which Task
+
+| Model | Best for |
+|-------|----------|
+| **Claude Fable** | The hardest reasoning and long autonomous runs: architecture decisions, multi-phase plans, final review of risky changes |
+| **Claude Opus** | Judgment, design critique, code review, large features and refactors, UX copy |
+| **Claude Sonnet** | Everyday work: Figma-to-code, bug fixes, routine features, investigation |
+| **Claude Haiku** | Fast, cheap, parallel work: `/swarm` workers, searches, quick lookups, bulk edits |
+
+The role file uses family names, so it keeps working when versions change. `/setup-fstack` has presets for highest quality, balanced, cost-conscious, speed and long autonomous runs.
 
 ### Roles Explained
 
@@ -462,6 +477,8 @@ Model: claude-opus
 | `judgment` | Design decisions, architecture |
 | `review` | `/critique`, accessibility audits |
 | `prose` | UX copy, PR descriptions |
+| `swarm workers` | The model `/swarm` uses for parallel workers |
+| `arena runners` | The models `/arena` runs against each other |
 
 ---
 

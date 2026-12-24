@@ -40,6 +40,33 @@ Configures fstack model roles by creating the `~/.cursor/rules/fstack-models.mdc
 | `review` | Critiquing work | `/critique`, code review, accessibility audit |
 | `prose` | Writing text | UX copy, PR descriptions, documentation |
 
+## Which Model Fits Which Task
+
+Claude now comes in four tiers. Each one is a good fit for a different kind of work, so assign roles by what the work needs, not by "the biggest model everywhere".
+
+| Model | What it is | Give it |
+|-------|------------|---------|
+| **Claude Fable** | The most capable and the most expensive. Best at the hardest reasoning and at long tasks it has to run on its own. | Architecture decisions, multi-phase plans, autonomous and autopilot runs, final review of risky changes |
+| **Claude Opus** | The strong all-rounder. Careful judgment at about half Fable's price. | Design decisions, `/critique`, code review, accessibility audits, large features and refactors, UX copy |
+| **Claude Sonnet** | Balanced speed, quality and cost. The everyday worker. | Figma-to-code, bug fixes, routine features, `/how-ui`, `/why-this-design`, research |
+| **Claude Haiku** | The fastest and by far the cheapest. | `/swarm` workers, codebase searches, quick lookups, bulk mechanical edits, changelog entries |
+
+Current versions as of December 2026: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5. The role file uses family names so it keeps working when versions change. If your tool needs an exact name, use the one it lists.
+
+### Role to model, at a glance
+
+| Role | Default | Step up when | Step down when |
+|------|---------|--------------|----------------|
+| `investigation` | Sonnet | The bug crosses many systems: Opus | A simple lookup or search: Haiku |
+| `implementation` | Sonnet | A large feature or refactor: Opus | Bulk mechanical edits: Haiku |
+| `judgment` | Opus | A hard or costly-to-reverse call, or a long autonomous run: Fable | Never below Sonnet |
+| `review` | Opus + Sonnet | A risky change: add Fable | A small change: Sonnet alone |
+| `prose` | Opus | Rarely needed | Short labels and changelog entries: Sonnet |
+| `swarm workers` | Haiku | Workers need judgment: Sonnet | Already the cheapest |
+| `arena runners` | Opus + Sonnet | The task is hard: add Fable | Generation-bound work: one model run several times |
+
+A stronger model on a lower effort setting often beats a weaker model on a high one. If your tool lets you set effort, try that before changing the model.
+
 ## Configuration Format
 
 ```markdown
@@ -56,38 +83,45 @@ When flash-mode delegates work, use these models:
 Model: claude-sonnet
 Use for: Understanding existing code, tracing behavior, research
 
-## Implementation  
+## Implementation
 Model: claude-sonnet
-Use for: Writing and modifying code
+Use for: Writing and modifying code. Step up to claude-opus for large features and refactors
 
 ## Judgment
 Model: claude-opus
-Use for: Design decisions, architecture choices, complex tradeoffs
+Use for: Design decisions, architecture choices, complex tradeoffs. Step up to claude-fable for the hardest calls and long autonomous runs
 
 ## Review
-Models: claude-opus, gpt-4, gemini-pro
+Models: claude-opus, claude-sonnet
 Use for: Multi-perspective critique (uses multiple models)
 
 ## Prose
 Model: claude-opus
 Use for: UX copy, documentation, PR descriptions
 
+## Parallel work
+swarm workers: claude-haiku
+arena runners: claude-opus, claude-sonnet
+
 ## Notes
 - `auto` or `inherit-parent` uses the chat's current model
 - Review role accepts multiple models for diverse perspectives
+- Use the exact model names your tool lists; the names here are family names
 - Adjust based on your model access and budget
 ```
 
 ## Default Recommendations
 
-### High Quality (More Expensive)
+### Highest Quality (Most Expensive)
 
 ```
 investigation: claude-opus
 implementation: claude-opus
-judgment: claude-opus
-review: [claude-opus, gpt-4o, gemini-1.5-pro]
+judgment: claude-fable
+review: [claude-fable, claude-opus]
 prose: claude-opus
+swarm workers: claude-sonnet
+arena runners: [claude-fable, claude-opus]
 ```
 
 ### Balanced (Recommended)
@@ -98,16 +132,20 @@ implementation: claude-sonnet
 judgment: claude-opus
 review: [claude-opus, claude-sonnet]
 prose: claude-opus
+swarm workers: claude-haiku
+arena runners: [claude-opus, claude-sonnet]
 ```
 
 ### Cost-Conscious
 
 ```
-investigation: claude-sonnet
+investigation: claude-haiku
 implementation: claude-sonnet
 judgment: claude-sonnet
 review: [claude-sonnet]
 prose: claude-sonnet
+swarm workers: claude-haiku
+arena runners: [claude-sonnet, claude-haiku]
 ```
 
 ### Speed-Optimized
@@ -118,7 +156,24 @@ implementation: claude-sonnet
 judgment: claude-sonnet
 review: [claude-sonnet]
 prose: claude-haiku
+swarm workers: claude-haiku
+arena runners: [claude-sonnet, claude-haiku]
 ```
+
+### Long Autonomous Runs
+
+For Autonomous Run, Multi Phase Plan, Orchestrate and the Autopilot playbooks, where the agent works for a long time without you:
+
+```
+judgment: claude-fable
+implementation: claude-opus
+review: [claude-fable, claude-opus]
+swarm workers: claude-haiku
+```
+
+### Other Providers
+
+A review panel catches more when its models differ. If you have a model from another provider, add it to `review` and `arena runners` alongside a Claude model. Use the name your tool lists for it.
 
 ## Setup Process
 
@@ -126,7 +181,7 @@ prose: claude-haiku
 
 Flash-mode works best with access to:
 - At least one capable model (Sonnet-class or better)
-- Ideally both a fast model and a powerful model
+- Ideally a fast model (Haiku), an everyday model (Sonnet) and a strong model (Opus or Fable)
 - Multiple models for review panels
 
 ### Step 2: Choose Your Strategy
@@ -157,7 +212,7 @@ After setup, start a new chat so the rule is loaded.
 | `auto` | Use chat's current model |
 | `inherit-parent` | Use parent chat's model |
 | Model name | Use that specific model |
-| `[model1, model2]` | Use multiple models (review only) |
+| `[model1, model2]` | Use multiple models (`review` and `arena runners` only) |
 
 ## Product file (optional)
 
@@ -211,17 +266,18 @@ It is opt-in. Write it when the user runs `/setup-fstack product` or says yes wh
 
 Emphasize judgment and prose:
 ```
-judgment: claude-opus
+judgment: claude-fable
 prose: claude-opus
 implementation: claude-sonnet
 ```
 
 ### Frontend-Heavy Projects
 
-Emphasize implementation:
+Emphasize implementation and review:
 ```
-implementation: claude-sonnet
+implementation: claude-opus
 review: [claude-opus, claude-sonnet]
+swarm workers: claude-haiku
 ```
 
 ### Maintenance/Bug Fix Projects
@@ -240,8 +296,8 @@ implementation: claude-sonnet
 - Fall back to `auto`
 
 ### "Too expensive"
-- Switch to Sonnet/Haiku for routine work
-- Reserve Opus for judgment and review
+- Switch to Sonnet for routine work and Haiku for searches and swarm workers
+- Reserve Opus for judgment and review, and Fable for the few calls that need it
 - Reduce review panel size
 
 ### "Too slow"
@@ -278,6 +334,10 @@ Models: [your-choice, optional-additional]
 
 ## Prose
 Model: [your-choice]
+
+## Parallel work
+swarm workers: [your-choice]
+arena runners: [your-choice, optional-additional]
 ```
 
 ## Integration with Flash-Mode
@@ -288,5 +348,7 @@ When flash-mode delegates work:
 2. Reads `fstack-models.mdc` for role assignment
 3. Delegates to specified model(s)
 4. Falls back to current chat model if no config found
+
+`/swarm` reads the `swarm workers` line and `/arena` reads the `arena runners` line from the same file.
 
 The configuration is optional — flash-mode works without it, using the current chat model for all work.

@@ -5,6 +5,7 @@ import RouterDemo from '../components/RouterDemo.astro';
 import Icon from '../components/Icon.astro';
 import GitFlow from '../components/GitFlow.astro';
 import UsageFlow from '../components/UsageFlow.astro';
+import SetupSkill from '../components/SetupSkill.astro';
 import { getSkills, counts, pkg, repoUrl, titleOf, roles } from '../lib/skills';
 
 const skills = getSkills();
@@ -200,6 +201,22 @@ const flow = [
       </div>
       <div class="reveal">
         <UsageFlow groups={playbookGroups} playbooks={c.playbooks} helpers={c.helpers} principles={c.principles} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup skill -->
+  <section class="sec" id="setup" aria-labelledby="setup-h">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <p class="eyebrow">The setup skill</p>
+          <h2 id="setup-h" class="heading-3 sec-h">Run setup-fstack once, so the<br class="br-d" /> right model does each job</h2>
+        </div>
+        <a class="btn btn-secondary button-sm" href="/skills/setup-fstack">Read the skill <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="reveal">
+        <SetupSkill />
       </div>
     </div>
   </section>
