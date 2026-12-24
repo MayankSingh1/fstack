@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CopyCommand from '../components/CopyCommand.astro';
 import RouterDemo from '../components/RouterDemo.astro';
 import Icon from '../components/Icon.astro';
+import GitFlow from '../components/GitFlow.astro';
 import { getSkills, counts, pkg, repoUrl, titleOf, roles } from '../lib/skills';
 
 const skills = getSkills();
@@ -77,6 +78,15 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
 };
+const flow = [
+  { lane: 'branch', short: 'Branch', title: 'Branch off main', body: 'Start a branch named for the change, like <code>skill/inline-validation</code> or <code>fix/readme-counts</code>.' },
+  { lane: 'branch', short: 'Commit', title: 'Commit your change', body: 'One logical change per commit. Run <code>npm test</code> before you push.' },
+  { lane: 'branch', short: 'Pull request', title: 'Open a pull request', body: 'Say what changed, why, and how you tested it. One topic per pull request.' },
+  { lane: 'branch', short: 'Checks', title: 'Automatic checks run', body: 'Four checks run on every pull request: validate, site, package, and CodeQL.' },
+  { lane: 'branch', short: 'Review', title: 'The maintainer reviews', body: 'They approve, request changes, or close with a reason. Nothing reaches main without approval.' },
+  { lane: 'main', short: 'Merge', title: 'Merge into main', body: 'Once checks pass and the review is approved, the branch merges and the website updates.' },
+  { lane: 'main', short: 'Release', title: 'Release to npm', body: 'When the merge carries a new version number, it is tagged and published to npm automatically.' },
+] as const;
 ---
 <Base active="home">
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
@@ -230,6 +240,22 @@ const faqLd = {
       <div class="helpers reveal">
         <h3 class="title-4"><Icon name="terminal" size={16} />Helpers <span class="caption-2 dim">commands you call directly</span></h3>
         <ul>{helpers.map((h) => <li><a class="chip" href={`/skills/${h.slug}`} title={h.short}>/{h.name}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contribution flow -->
+  <section class="sec" id="contribute" aria-labelledby="contribute-h">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <p class="eyebrow">Open source</p>
+          <h2 id="contribute-h" class="heading-3 sec-h">How a change gets from<br class="br-d" /> your branch to a release</h2>
+        </div>
+        <a class="btn btn-secondary button-sm" href={`${repoUrl}/blob/main/CONTRIBUTING.md`}>Contributing guide <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="reveal">
+        <GitFlow steps={[...flow]} />
       </div>
     </div>
   </section>
