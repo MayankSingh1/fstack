@@ -1,20 +1,33 @@
 # fstack Changelog
 
-## 2026-12-24 · Add a simple view to the diagram page
+## 2026-12-24 · Make the diagram page interactive, with a simple view
+
+**Pull request:** #17
 
 ### Summary
-The `/diagram` page has a "Simple view" toggle switch. Turned on, it replaces the architecture diagram
-with the same story in five plain-word steps a class 10 student can follow, each with an everyday
-comparison (fstack as a cookbook, a playbook as a recipe), plus four words to know: skill, playbook,
-helper and principle. The choice is remembered on the next visit, and `/diagram?view=simple` opens the
-simple view directly. Without JavaScript the page shows the detailed diagram.
+The `/diagram` page is now an interactive flow diagram with two views and a "Simple view" toggle switch.
+
+- **Detailed view:** connectors between the boxes are drawn as lines and curves. Hovering, focusing or
+  selecting a box lights up what it connects to with moving connectors and dims the rest. A selected box
+  opens an info panel with what it does, its connections as buttons you can follow, and a link to its
+  source on GitHub.
+- **Simple view:** the same story in five plain-word steps a class 10 student can follow, each with an
+  everyday comparison (fstack as a cookbook, a playbook as a recipe). One step is open at a time, with a
+  progress rail, Back and Next buttons, and four words to know: skill, playbook, helper and principle.
+- **Play the flow:** walks through the boxes or the steps in order, in whichever view is showing.
+
+The view choice is remembered, and `/diagram?view=simple` opens the simple view directly. Without
+JavaScript the page shows the detailed diagram with every box linking to its source. Motion is switched
+off for people who ask their system to reduce it. No new dependency.
 
 ### Files changed
 - `site/src/pages/diagram.astro`
+- `site/src/components/DiagramNode.astro` (new)
 
 ### Evidence
-- Site: `npm run build` in `site/` passes. In Chromium at 1280px and 390px, light and dark, the switch
-  swaps the two views by click and by keyboard, and the choice survives a reload.
+- Site: `npm run build` in `site/` passes. In Chromium at 1280px (light and dark) and 390px with touch:
+  selecting boxes by click, tap and keyboard, following connection buttons, Escape to close, Play, the
+  view switch and the step buttons all work, with no console errors and no horizontal overflow.
 
 ## 2026-12-24 · Port the unreleased October skills
 
