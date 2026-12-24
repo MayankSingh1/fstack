@@ -1,5 +1,30 @@
 # fstack Changelog
 
+## 2026-12-24 · Fix `npm test` on Windows
+
+**Pull request:** #12
+
+### Summary
+`npm test` failed on Windows even with Git Bash and Python installed. Two causes were in the scripts:
+`python3` is a Microsoft Store stub there, and `pathlib` returns backslash paths that never matched the
+forward-slash paths in `skill.json`, so every skill was reported as unlisted (146 false errors).
+`validate.sh` now uses `python3` when it works and falls back to `python`, and `scripts/check_skills.py`
+compares paths with `as_posix()`. Nothing changes on macOS, Linux or CI. The same pull request overrides
+`css-select` and `css-what` under `svgo` in the site, which clears the `npm audit` failure
+(`domutils` high, `css-what` moderate).
+
+One cause has to be fixed on each Windows machine: npm runs `bash` through `cmd`, which can resolve to
+WSL's `bash.exe`. Run once: `npm config set script-shell "C:\Program Files\Git\bin\bash.exe"`.
+
+### Files changed
+- `validate.sh`, `scripts/check_skills.py`
+- `site/package.json`, `site/package-lock.json`
+
+### Evidence
+- Windows 11, Git Bash, Python 3.14: `npm test` from PowerShell passes with 73 skills (146 errors before), as reported in #12.
+- Linux: `npm test` passes on `main` after the merge (73 skills: 36 playbooks, 29 helpers, 7 principles and the router).
+- Site: `npm audit` reports 0 vulnerabilities after the override, as reported in the commit.
+
 ## 2026-12-09 · v1.5.0: Design Harness
 
 **Playbooks:** authoring-a-skill, design-harness (dogfood run)
