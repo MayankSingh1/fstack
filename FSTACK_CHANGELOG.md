@@ -1,16 +1,22 @@
 # fstack Changelog
 
-## 2026-12-24 · Add the Git diagram to the site navigation
+## 2026-12-24 · Add an architecture diagram page to the site
+
+**Pull request:** #15
 
 ### Summary
-The site's top navigation bar and mobile menu now have a "Diagram" link to the interactive
-architecture diagram of this repository on GitDiagram (https://gitdiagram.com/mayanksingh1/fstack).
+The site has a new page, `/diagram`, with fstack's own flow diagram of how the repository fits together:
+the installer copying skills into a coding agent, the flash-mode router selecting playbooks, helpers and
+principles, the changelog record, and the manifest, package API and site catalogue that read the same
+files. Every box links to its source on GitHub, and the skill counts come from the skills folder at build
+time. The top navigation bar and the mobile menu have a "Diagram" link to it.
 
 ### Files changed
+- `site/src/pages/diagram.astro` (new)
 - `site/src/layouts/Base.astro`
 
 ### Evidence
-- Site: `npm run build` in `site/` passes, and the link renders in the desktop nav and the mobile menu.
+- Site: `npm run build` in `site/` passes with the new page, checked in Chromium at 1280px and 390px, light and dark.
 
 ## 2026-12-24 · Fix `npm test` on Windows
 

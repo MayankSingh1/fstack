@@ -4,7 +4,7 @@ import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { repoUrl, npmUrl, pkg } from '../lib/skills';
 
-interface Props { title?: string; description?: string; active?: 'home' | 'docs' | 'skills'; forceDark?: boolean; noindex?: boolean }
+interface Props { title?: string; description?: string; active?: 'home' | 'docs' | 'skills' | 'diagram'; forceDark?: boolean; noindex?: boolean }
 const {
   title = 'fstack: design and frontend skills for AI coding agents',
   description = 'fstack is a free, open source pack of agent skills for designers and frontend developers. One router picks the right playbook, works it step by step, and shows evidence before calling it done. Works in Claude Code, Cursor, Codex and more.',
@@ -18,7 +18,7 @@ const links = [
   { href: '/skills', label: 'Skills', key: 'skills' },
   { href: '/docs', label: 'Docs', key: 'docs' },
   { href: '/#faq', label: 'FAQ', key: 'faq' },
-  { href: 'https://gitdiagram.com/mayanksingh1/fstack', label: 'Diagram', key: 'diagram' },
+  { href: '/diagram', label: 'Diagram', key: 'diagram' },
 ];
 ---
 <!doctype html>
