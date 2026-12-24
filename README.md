@@ -154,6 +154,8 @@ npx fstack-skills init --platform cursor --global
 
 ## How It Works
 
+> Prefer diagrams? [docs/how-it-works.md](docs/how-it-works.md) shows the request flow, the learning loop and the repo architecture.
+
 ### The Flash-Mode Router
 
 fstack has one main command: **`/flash-mode`**
